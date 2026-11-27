@@ -1,0 +1,661 @@
+﻿@model IEnumerable<RCS_BackOffice.Models.IRCAMDBModels.CommunicationBOATT>
+@{
+    ViewBag.Title = "CommunicationToAttorney";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<link href="~/assets/HoldOn.min.css" rel="stylesheet" />
+<link href="~/assets/alert.min.css" rel="stylesheet" />
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-1.10.24/datatables.min.css" />
+<style>
+    .headCol {
+        color: #00a8df;
+    }
+</style>
+<h3>Email Correspondence</h3>
+
+<!-- .card -->
+<div class="card card-reflow">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-10"></div>
+            <div class="col-md-2">
+                <div class="dt-buttons text-right ">
+                    <button type="button" id="addingMessage" class="d-flex btn btn-primary btn-md pull-right">Compose</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <!-- .table -->
+            <table class="table table-sm mb-0 table-borderless">
+                <!-- thead -->
+                <!-- tbody -->
+                <tbody>
+                    <!-- tr -->
+                    <tr>
+                        <td><b>Application Number</b>:</td>
+                        <td> @ViewBag.ApplicationNumber </td>
+                    </tr><!-- /tr -->
+                    <!-- tr -->
+                    <tr>
+                        <td><b>Rate Number</b>:</td>
+                        <td> @ViewBag.rateNumber </td>
+                    </tr><!-- /tr -->
+                    <!-- tr -->
+                    <tr>
+                        <td><b>ERF Description</b>:</td>
+                        <td> @ViewBag.ERFDescription </td>
+                    </tr><!-- /tr -->
+                    <!-- tr -->
+                    <tr>
+                        <td><b>Attorney</b>:</td>
+                        <td> @ViewBag.Attorney </td>
+                    </tr><!-- /tr -->
+                </tbody><!-- /tbody -->
+            </table><!-- /.table -->
+        </div><!-- /.table-responsive -->
+
+    </div><!-- .card-body -->
+    <div class="card-body border-top">
+        <h4 class="card-title"> Messages </h4><!-- .timeline -->
+        <ul class="timeline timeline-dashed-line">
+            <!-- .timeline-item -->
+            @foreach (var item in Model)
+            {
+                <li class="timeline-item">
+                    <!-- .timeline-figure -->
+                    <div class="timeline-figure">
+                        <span class="tile tile-circle tile-xs bg-success"><i class="fa fa-check"></i></span>
+                    </div><!-- /.timeline-figure -->
+                    <!-- .timeline-body -->
+                    <div class="timeline-body">
+                        <h6 class="timeline-heading"> @item.Sender (@item.Role) </h6><span class="timeline-date">@item.TimeStampss</span>
+                        <br />
+                        @if (item.Message.StartsWith("http"))
+                        {
+                            <span><a href="" id="@item.Message" onclick="viewDocument(this.id); return false;"><button class="btn btn-primary" type="button">View Attachment</button></a></span>
+                        }
+                        else
+                        {
+                            <span>@HttpUtility.UrlDecode(item.Message, System.Text.Encoding.Default)</span>
+                        }
+
+                    </div><!-- /.timeline-body -->
+                </li><!-- /.timeline-item -->
+            }
+        </ul><!-- /.timeline -->
+    </div><!-- /.card-body -->
+</div><!-- /.card -->
+<div class="modal fade" id="AppCommDModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <!-- .modal-dialog -->
+    <div class="modal-dialog modal-lg" role="document">
+        <!-- .modal-content -->
+        <div class="modal-content">
+            <!-- .modal-header -->
+            <div class="modal-header">
+                <h5 id="exampleModalLabel" class="modal-title headCol"> Compose New Email </h5>
+            </div><!-- /.modal-header -->
+            <!-- .modal-body -->
+            <div class="modal-body">
+                <div class="form-group">
+                    <input type="hidden" id="AppToCommD">
+                    <div class="form-group row">
+                        <div class="col-sm-12">
+                            <dl>
+                                <dt> Recipients: </dt>
+                                <dd> @ViewBag.Attorney </dd>
+                                <dt> Subject: </dt>
+                                <dd> eThekwini RCS new message delivery for Reference No:@ViewBag.ApplicationNumber </dd>
+                            </dl>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-sm-12">
+                            <label>Message:</label>
+                            <textarea class="form-control" id="textarea1" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group row"> 
+                        <div class="col-sm-4"> 
+                            <!-- .form-group -->
+                            <div class="form-group">
+                                <label for="selectSubOfP"></label> <!-- .input-group -->
+                                <select class="custom-select" id="DocType1" required="">
+                                    <option value="">Select Document To Upload:</option>
+                                    <option class="CopyIDDoc" value="Copy of ID Document">Copy of ID Document</option>
+                                    <option class="LetAuthDoc" value="Letter of Authority">Letter of Authority</option>
+                                    <option class="LetExecDoc" value="Letter of Executor-ship (from Masters Office)">Letter of Executor-ship (from Masters Office)</option>
+                                    <option class="CIPCDoc" value="CIPC Document">CIPC Document</option>
+                                    <option class="CKDoc" value="CK Document">CK Document</option>
+                                    <option class="LetAuthBlack" value="Letter of Authority from Black-Administration Act">Letter of Authority from Black-Administration Act</option>
+                                    <option class="PartAgreeDoc" value="Partnership Agreement">Partnership Agreement</option>
+                                    <option class="PTODoc" value="PTO Certificate">PTO Certificate</option>
+                                    <option class="BankGuaranDoc" value="Bank Guarantee Letter">Bank Guarantee Letter</option>
+                                    <option class="SGDoc" value="SG Diagram">SG Diagram</option>
+                                    <option class="FLODoc" value="Final Liquidation Order">Final Liquidation Order</option>
+                                    <option class="LevyDoc" value="Levy Clearance Certificate">Levy Clearance Certificate</option>
+                                    <option class="ProxyDoc" value="Proxy Document">Proxy Document</option>
+                                    <option class="AddDocs" value="Additional Documents">Additional Documents</option>
+                                </select>
+                            </div><!-- /.form-group -->
+                        </div>
+                        <div class="col-sm-6" id="sortpicture-div">
+                            <label for="selectSubOfPx"></label>
+                            <div class="custom-file">
+                                <input type="file" name="sortpic" class="custom-file-input" id="sortpicture" multiple="">
+                                <label class="custom-file-label sortpicture" for="fileupload-customInput">Select files</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-2" id="uploadBOATT-div">
+                            <label for="selectSubOfPx"></label>
+                            <button type="button" id="uploadBOATT" class="d-flex btn btn-success btn-md pull-right">Upload</button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <table id="fileTable" class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Document</th>
+                                        <th>View</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div><!-- /.form-group -->
+            </div><!-- /.modal-body -->
+            <div class="modal-footer">
+                <button id="btnDiscard" type="button" class="btn btn-secondary">Discard</button>
+                <button id="sendEmailTo" type="button" class="btn btn-success">Send</button>
+            </div><!-- /.modal-footer -->
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<script src="~/assets/jquery.min.js"></script>
+<script src="https://cdn.datatables.net/1.10.23/js/jquery.dataTables.min.js" defer></script>
+<!--Crypto-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/3.1.9-1/crypto-js.js"></script>
+<script src="~/ImportedContents/crypto-js-develop/src/aes.js"></script>
+<script src="~/assets/HoldOn.min.js"></script>
+<script src="~/assets/javascript/RCSEncrytIndex.js"></script>
+<script src="~/assets/sweet.js"></script>
+
+<script src="~/assets/javascript\pages\dataTables.bootstrap.js"></script>
+<script src="~/assets/javascript\pages\datatables-demo.js"></script>
+<script>
+    $(document).ready(function () {
+
+        $("#btnDiscard").click(function () {
+
+            //fileTable
+            var rowCount = $('#fileTable tr').length;
+            if (rowCount > 1) {
+                swal("Please delete uploaded files before discard!");
+                return;
+            } else {
+                $('#AppCommDModal').modal('hide');
+            }
+        });
+
+        var rAppNo = "@ViewBag.ApplicationNumber";
+        var dataToBeSend = {
+            "applicationNumber": rAppNo
+        };
+        $.ajax({
+            url: "/Attorneys/UpdateBadgeCountBO",
+            type: "post",
+            data: JSON.stringify(dataToBeSend),
+            dataType: "json",
+            contentType: "application/json",
+            success: function (data) {
+
+                // new
+                $.ajax({
+                    url: '/BackOffice/MarkInboxAsRead',
+                    type: 'POST',
+                    data: {
+                        appNumber: rAppNo
+                    }
+                });
+                //end
+            }
+        });
+
+        $("#sortpicture-div").hide();
+        $("#uploadBOATT-div").hide();
+
+        $("#addingMessage").click(function () {
+            $("#sortpicture-div").hide();
+            $("#textarea1").val("");
+            $("#DocType1").prop('selectedIndex', 0);
+            $("#textarea1").html("");
+            $("#uploadBOATT-div").hide();
+            $("#AppCommDModal").modal('show');
+        });
+
+        //============================Documents===================//
+
+        $('#uploadBOATT').on('click', function () {
+        var file_data = $('#sortpicture').prop('files')[0];
+        if (!file_data) {
+            swal("Please select a file!");
+            return;
+    }
+
+    var doct = $("#DocType1 option:selected").text();
+
+    if (doct == "") {
+        swal("Please select a document type!");
+        return false;
+    }
+
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+
+
+    var form_data = new FormData();
+    form_data.append('files', file_data);
+
+	var optVal= $('#MpIDnoTxt').val();
+    var ref = "ICARM";
+    var refAppNum = "@ViewBag.ApplicationNumber";
+    //var doct = $("#DocType1 option:selected").text();
+
+	$.ajax({
+        url: '@Url.Action("AddFile2", "Attorneys")?folderName=' + ref + '&UploaderName=' + escape(doct),
+        dataType: 'text',
+        cache: false,
+        contentType: false,
+        processData: false,
+        data: form_data,
+        type: 'post',
+        success: function (php_script_response) {
+            HoldOn.close();
+            $('.sortpicture').text('Select file');
+            console.log("============HERE=========");
+
+            var jsonData = JSON.parse(php_script_response);
+            console.log(jsonData);
+
+            console.log("==========AFTER PARSE========");
+
+
+            if (php_script_response) {
+
+                console.log(jsonData);
+
+                var url = jsonData.destinationURL;
+                var filename = jsonData["UpladDetails"]["UploadResult"]["name"];
+                console.log(filename);
+                console.log(url);
+			var res = url.split("=");
+             //new
+                var row = $("<tr id='rowtr" + res[1] + "' />")
+                var viewUrl = '@Url.Action("ViewDocument2", "Attorneys")?q=' + RCSEncryt(url);
+			$("#fileTable").append(row);
+                row.append($("<td>" + jsonData["UpladDetails"]["UploadResult"]["name"] + "</td>"));
+                row.append($('<td><a href="' + viewUrl + '" class="btn btn-sm btn-primary" target="_blank">View</a></td>'));
+                row.append($('<td><button id="' + url + '" type="button" class="btn btn-sm waves-effect btn-danger deleteFileTwo"><font color="white">Delete</font></button></td>')); //new
+                SaveEmails(refAppNum, url, doct);
+			}
+			else{
+			swal("Please select a file!") //new
+			}
+        },error: function(php_script_response){
+		console.log(php_script_response);
+            if (php_script_response) {
+                alert(JSON.stringify(php_script_response));
+                var jsonData = JSON.parse(JSON.parse(php_script_response));
+
+                var row = $("<tr />")
+                $("#fileTable").append(row);
+                row.append($("<td>" + jsonData["UpladDetails"]["UploadResult"]["name"] + "</td>"));
+                row.append($('<td><a href="' + jsonData["destinationURL"]+'" class="btn btn-sm theme waves-effect waves-theme" target="_blank">View</a></td>'));
+			$('#dfaultModalLoad').hide();
+			}
+        }
+
+	 });
+
+	 $("#fileTable").show();
+     clearFileInput("sortpicture");
+});
+@*$(document).on('click', '#sendEmailTo', function(){
+    var message =   $("#textarea1").val();
+    var subj =      $("#EmailSub").val();
+    var emailAds = "@ViewBag.AttorneyEmail";
+    var ApplicationNumber = getUrlParameter('_q');
+
+    var sender =  "@Session["FirstName"].ToString()";
+    var role = "@Session["Role"].ToString()";
+
+    $("#AppCommDModal").modal("hide");
+
+    HoldOn.open({
+        message: 'Loading..Please Wait',
+        textColor: "white"
+    });
+
+ var obj = {
+            "Sender": escape(sender),
+			"Reciever":escape("@ViewBag.Attorney"),
+			"BadgeCountBO":"1",
+            "BadgeCountATT": "1",
+			"Message":escape(message),
+			"ApplicationNumber":ApplicationNumber,
+			"SenderEmailAddress":ApplicationNumber,
+            "RecieverEmailAddress": emailAds,
+			"Role":escape(role)
+			};
+
+var settings = {
+          'cache': false,
+          'dataType': "jsonp",
+          "async": true,
+          "crossDomain": true,
+          "url": "@Url.Action("AdministratorIRCAMsaveMail2", "BackOffice")",
+          "data": obj,
+          "method": "GET",
+          "headers": {
+              "accept": "application/json",
+              "Access-Control-Allow-Origin":"*"
+          }
+      }
+    $.ajax(settings).done(function (response) {
+        HoldOn.close();
+        if(response == 1){
+            location.reload();
+            }
+});
+
+
+
+});*@
+
+        // new
+        $(document).on('click', '#sendEmailTo', function () {
+
+    var message = $("#textarea1").val();
+
+    var emailAds = "@ViewBag.AttorneyEmail";
+
+    var ApplicationNumber = getUrlParameter('_q');
+
+    var sender = "@Session["FirstName"].ToString()";
+
+    var role = "@Session["Role"].ToString()";
+
+    $.ajax({
+
+        url: "@Url.Action("SaveMessage", "BackOffice")",
+
+        type: "POST",
+
+        data: {
+
+            Sender: sender,
+
+            Receiver: "@ViewBag.Attorney",
+
+            Message: message,
+
+            ApplicationNumber: ApplicationNumber,
+
+            SenderEmailAddress: ApplicationNumber,
+
+            ReceiverEmailAddress: emailAds,
+
+            Role: role
+        },
+
+        success: function (response) {
+
+            if (response.success) {
+
+                Swal.fire(
+                    'Success',
+                    'Message sent successfully',
+                    'success'
+                );
+
+                $("#textarea1").val("");
+
+                $("#AppCommDModal").modal("hide");
+
+                location.reload();
+            }
+        }
+
+    });
+
+});
+
+        //end new
+$(document).on("click", ".deleteFileTwo", function () {
+    var param = $(this).attr('id');
+    var params = param.split('|');
+    var id = params[0];
+    var row = params[1];
+
+    swal({
+        title: "",
+        text: "Are you sure you want to delete this document?",
+        icon: "warning",
+        buttons: true,
+        buttons: ['NO', 'YES'],
+        dangerMode: true,
+    }).then((willDelete) => {
+        if (willDelete) {
+            //deleteDocAttDB(id);
+            HoldOn.open({
+                message: 'Loading..Please Wait',
+                textColor: "white"
+            });
+
+             $.ajax({
+                url: "@Url.Action("RemoveDocs", "AttorneyServices")",
+                data: "q=" + RCSEncryt(id),
+                type: 'GET',
+                dataType: 'json',
+                success: function (res) {
+                    HoldOn.close();
+
+                    if (res = 200) {
+                        $('#rowtr' + row + '').remove();
+                    }
+                    else if (res = "Error") {
+                        swal("Something Went Wrong")
+
+                    }
+
+                }
+            });
+        }
+    });
+});
+
+
+  $(document).on("click", ".deleteFile", function () {
+
+    var param = $(this).attr('id');
+    var params = param.split('|');
+    var id = params[0];
+    var row = params[1];
+
+    swal({
+        title: "",
+        text: "Are you sure you want to delete this document?",
+        icon: "warning",
+        buttons: true,
+        buttons: ['NO', 'YES'],
+        dangerMode: true,
+    }).then((willDelete) => {
+        if (willDelete) {
+
+            HoldOn.open({
+                message: 'Loading..Please Wait',
+                textColor: "white"
+            });
+
+            $.ajax({
+                url: "@Url.Action("RemoveDocs", "AttorneyServices")",
+                data: "q=" + RCSEncryt(id),
+                type: 'GET',
+                dataType: 'json',
+                success: function (res) {
+                    deleteDocDB(id);
+                    $('#rowtr' + row + '').remove();
+                    HoldOn.close();
+                    if (res = 200) {
+
+                    }
+                    else if (res = "Error") {
+                        swal("Something Went Wrong")
+
+                    }
+
+                }
+            });
+        }
+    });
+});
+
+
+//===========================END==============================//
+
+$('#DocType1').on('change', function () {
+
+    if (this.value == '') {
+        $("#sortpicture-div").hide();
+        $("#uploadBOATT-div").hide();
+    } else {
+        $("#sortpicture-div").show();
+        $("#uploadBOATT-div").show();
+    }
+});
+
+    });
+ function deleteDocDB(id) {
+      $.ajax({
+          url: "@Url.Action("deleteDocDATT", "BackOffice")?objectID=" + id,
+              type: 'GET',
+              contentType: 'application/json;charset=utf-8',
+              dataType: 'json',
+              success: function (response) {
+                  HoldOn.close();
+                  console.log(response);
+              }
+          });
+    }
+
+    $.ajax(settings).done(function (response) {
+        console.log(JSON.stringify(response));
+    });
+
+     function deleteDocAttDB(id) {
+     $.ajax({
+         url: "@Url.Action("deleteDocAttDB", "BackOffice")?objectID=" + id,
+             type: 'GET',
+             contentType: 'application/json;charset=utf-8',
+             dataType: 'json',
+             success: function (response) {
+                 HoldOn.close();
+                 console.log(response);
+             }
+         });
+ }
+
+function SaveEmails(APP_NUMBER, message){
+
+    var sender =  "@Session["FirstName"].ToString()";
+    var role = "@Session["Role"].ToString()";
+
+clearFileInput("sortpicture");
+ var obj = {
+            "Sender": escape(sender),
+            "Reciever": escape("@ViewBag.Attorney"),
+			"BadgeCountBO":"0",
+			"BadgeCountATT":"1",
+			"Message":escape(message),
+			"ApplicationNumber":APP_NUMBER,
+			"SenderEmailAddress":APP_NUMBER,
+            "RecieverEmailAddress": APP_NUMBER,
+            "Role": role
+			};
+
+    var settings = {
+        'cache': false,
+        'dataType': "jsonp",
+        "async": true,
+        "crossDomain": true,
+        "url": "@Url.Action("AdministratorIRCAMsaveMail2", "BackOffice")",
+        "data": obj,
+        "method": "GET",
+        "headers": {
+            "accept": "application/json",
+            "Access-Control-Allow-Origin": "*"
+        }
+    }
+$.ajax(settings).done(function (response) {
+console.log(JSON.stringify(response));
+});
+    }
+
+     function removeFile(button) {
+        var row = button.parentNode.parentNode; // Get the row containing the button
+        row.parentNode.removeChild(row); // Remove the row from the table
+    }
+
+    function deleteDocAttDB(id) {
+        $.ajax({
+            url: "@Url.Action("deleteDocAttDB", "BackOffice")?objectID=" + id,
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                }
+            });
+    }
+
+function clearFileInput(id) {
+        var oldInput = document.getElementById(id);
+        var newInput = document.createElement("input");
+
+        newInput.type = "file";
+        newInput.id = oldInput.id;
+        newInput.name = oldInput.name;
+        newInput.className = oldInput.className;
+        newInput.style.cssText = oldInput.style.cssText;
+        oldInput.parentNode.replaceChild(newInput, oldInput);
+    }
+function getUrlParameter(name) {
+        name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+        var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+        var results = regex.exec(location.search);
+        return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+    }
+    function viewDocument(idx) {
+
+        $.ajax({
+            url: "@Url.Action("IsSharePointDocument", "Attorneys")",
+            data: { isSharePointDocument: true },
+            type: 'GET',
+            contentType: 'application/json;charset=utf-8',
+            dataType: 'json',
+            success: function (response) {
+                HoldOn.open({ message: 'Loading..Please Wait', textColor: "white" });
+
+                location.href = '@Url.Action("ViewDocument2", "Attorneys")?q=' + RCSEncryt(idx);
+                HoldOn.close();
+            }
+        });
+    }
+</script>
+

@@ -1,0 +1,134 @@
+﻿
+@{
+    ViewBag.Title = "VerifiedLawFirm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<table id="ticketsTableDF" class="table table-md mb-0 table-striped table-bordered">
+    <thead style="background: #245DAA; color: #ffffff;">
+        <tr>
+
+            <th>ID Number</th>
+            <th>FFC Number</th>
+            <th>Full Name</th>
+            <th>Law Firm</th>
+            <th>Date Added</th>
+            <th>Email</th>
+            <th>Cellphone</th>
+            <th>comment</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody class="list">
+    </tbody>
+</table>
+<!-- Bootstrap Modal -->
+<!-- Bootstrap Modal -->
+<div class="modal fade" id="commentModal" tabindex="-1" role="dialog" aria-labelledby="commentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <!-- modal-lg makes it larger -->
+        <div class="modal-content">
+            <!-- Blue header -->
+            <div class="modal-header text-white" style="background-color: #245DAA; ">
+                <h5 class="modal-title" id="commentModalLabel">Comment Details</h5>
+               
+            </div>
+            <div class="modal-body">
+                <p><strong>Commented By:</strong> <span id="commentedBy"></span></p>
+                <p><strong>Comment:</strong> <span id="commentText"></span></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="~/assets/jquery.min.js"></script>
+<!----SESSION---->
+<script src="~/assets/jquery.session.js"></script>
+<script src="~/assets/vendor/parsleyjs/parsley.min.js"></script>
+<script>
+$(document).ready(function () {
+
+ HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+       $.ajax({
+           url: "@Url.Action("GetAllverifiedAttorney", "BackOffice")",
+            type: 'GET',
+            contentType: 'application/json;charset=utf-8',
+            dataType: 'jsonp',
+            success: function (response) {
+                HoldOn.close();
+                console.log(response);
+                if (response.length > 0) {
+                    for (var i = 0; i < response.length; i++) {
+                        drawSearchAddressRow(response[i], i);
+                    }
+                    $("#ticketsTableDF").fancyTable({
+                        sortColumn: 0,
+                        sortable: true,
+                        perPage: 7,
+                        pagination: true,
+                        paginationClass: "btnTBC btn-lightTBC",
+                        paginationClassActive: "activeTBC",
+                        searchable: true,
+                        globalSearch: true
+                    });
+                }
+            },
+            error: function (xhr, status, error) {
+                HoldOn.close();
+                console.error("Error fetching data: " + error);
+            }
+        });
+    });
+
+    function drawSearchAddressRow(rowData, i) {
+        var yourdate = new Date(); // Adjust based on actual date format from your data
+
+        var row = $("<tr />");
+        row.append($('<td>' + String(rowData.SubIdNum) + '</td>'));
+        row.append($('<td>' + rowData.SubFcc + '</td>'));
+        row.append($("<td>" + rowData.SubFirst + " " + rowData.SubLast + "</td>"));
+        row.append($('<td>' + rowData.LawFirmName.replace(/%20/g, ' ') + '</td>'));
+        row.append($("<td>" + rowData.CreatedDate + "</td>")); // Replace with actual date if available
+        row.append($("<td>" + rowData.SubEmail + "</td>"));
+        row.append($("<td>" + rowData.SubCellNum + "</td>"));
+
+        // View Comment Button with onclick event
+        row.append($("<td><span class='btn btn-sm btn-primary' style='cursor:pointer;' onclick='viewComment(\"" + rowData.SubEmail + "\")'>View Comment</span></td>"));
+       // class="btn btn-sm btn-primary"
+        row.append($("<td><span class='badge badge-success'>Verified</span></td>"));
+
+        $("#ticketsTableDF tbody").append(row);
+    }
+
+
+    function viewComment(email) {
+        $.ajax({
+            url: "@Url.Action("GetLawFirmComment", "BackOffice")",
+            type: 'GET',
+            data: { email: email },
+            success: function (response) {
+                if (response.commentText === "No Comment") {
+                    $("#commentedBy").text("N/A"); // No commenter
+                    $("#commentText").text("No Comment");
+                } else {
+                    $("#commentedBy").text(response.commentedBy);
+                    $("#commentText").text(response.commentText);
+                }
+                $("#commentModal").modal("show"); // Show the modal
+            },
+            error: function () {
+                alert("Error retrieving comment. Please try again.");
+            }
+        });
+    }
+
+
+
+</script>

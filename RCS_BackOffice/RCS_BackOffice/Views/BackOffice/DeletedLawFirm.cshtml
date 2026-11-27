@@ -1,0 +1,96 @@
+﻿
+@{
+    ViewBag.Title = "DeletedLawFirm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<table id="ticketsTableDF" class="table table-md mb-0 table-striped table-bordered">
+    <thead style="background: #245DAA; color: #ffffff;">
+        <tr>
+            <th>Law Firm Name</th>
+            <th>Contact Person</th>
+            <th>Cell Number</th>
+            <th>Work Number</th>
+            <th>Email</th>
+            <th>Physical Address</th>
+            <th>Date/Time</th>
+        </tr>
+    </thead>
+    <tbody class="list"></tbody>
+</table>
+
+<script src="~/assets/jquery.min.js"></script>
+<!-- Include SweetAlert -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
+
+<script>
+$(document).ready(function () {
+    HoldOn.open({
+        message: 'Loading..Please Wait',
+        textColor: "white"
+    });
+
+    // AJAX request to fetch deleted law firms
+    $.ajax({
+        url: "@Url.Action("GetDeletedFirms", "BackOffice")",
+        type: 'GET',
+        contentType: 'application/json;charset=utf-8',
+        dataType: 'json',
+        success: function (response) {
+            HoldOn.close();
+            console.log(response);
+
+            if (response.length > 0) {
+                for (var i = 0; i < response.length; i++) {
+                    drawSearchAddressRow(response[i], i);
+                }
+
+                $("#ticketsTableDF").fancyTable({
+                    sortColumn: 0,
+                    sortable: true,
+                    perPage: 7,
+                    pagination: true,
+                    paginationClass: "btnTBC btn-lightTBC",
+                    paginationClassActive: "activeTBC",
+                    searchable: true,
+                    globalSearch: true
+                });
+            }
+        },
+        error: function (error) {
+            HoldOn.close();
+            console.error("Error fetching data:", error);
+        }
+    });
+});
+
+function formatDotNetDate(dotNetDate) {
+    if (!dotNetDate) return '';
+    // Extract the number between parentheses
+    var match = /Date\((\d+)\)/.exec(dotNetDate);
+    if (match) {
+        var timestamp = parseInt(match[1], 10);
+        var dateObj = new Date(timestamp);
+        return dateObj.toLocaleDateString() + ' ' + dateObj.toLocaleTimeString();
+    }
+    return dotNetDate; // fallback if no match
+}
+
+function drawSearchAddressRow(rowData, i) {
+    var row = $("<tr />");
+    $("#ticketsTableDF tbody").append(row);
+
+    // Format deleted date
+    var deletedDateFormatted = formatDotNetDate(rowData.DeletedAt);
+
+    // Populate row with data from response
+    row.append($('<td>' + (rowData.law_Firm_Name || '').replace(/%20/g, ' ') + '</td>'));
+    row.append($('<td>' + (rowData.contactPerson || '') + '</td>'));
+    row.append($('<td>' + (rowData.cell_no || '') + '</td>'));
+    row.append($('<td>' + (rowData.work_no || '') + '</td>'));
+    row.append($('<td>' + (rowData.email_no || '') + '</td>'));
+    row.append($('<td>' + (rowData.Physical_address || '') + '</td>'));
+    row.append($('<td>' + deletedDateFormatted + '</td>'));
+}
+</script>

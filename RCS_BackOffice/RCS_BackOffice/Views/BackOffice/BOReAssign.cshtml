@@ -1,0 +1,576 @@
+﻿
+@{
+    ViewBag.Title = "BOReAssign";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<style>
+    .headCol {
+        color: #00a8df;
+    }
+    .checkbox label:after,
+    .radio label:after {
+        content: '';
+        display: table;
+        clear: both;
+    }
+
+    .checkbox .cr,
+    .radio .cr {
+        position: relative;
+        display: inline-block;
+        border: 1px solid #a9a9a9;
+        border-radius: .25em;
+        width: 1.3em;
+        height: 1.3em;
+        float: left;
+        margin-right: .5em;
+    }
+
+    .radio .cr {
+        border-radius: 50%;
+    }
+
+        .checkbox .cr .cr-icon,
+        .radio .cr .cr-icon {
+            position: absolute;
+            font-size: .8em;
+            line-height: 0;
+            top: 50%;
+            left: 20%;
+        }
+
+        .radio .cr .cr-icon {
+            margin-left: 0.04em;
+        }
+
+    .checkbox label input[type="checkbox"],
+    .radio label input[type="radio"] {
+        display: none;
+    }
+
+        .checkbox label input[type="checkbox"] + .cr > .cr-icon,
+        .radio label input[type="radio"] + .cr > .cr-icon {
+            transform: scale(3) rotateZ(-20deg);
+            opacity: 0;
+            transition: all .3s ease-in;
+        }
+
+        .checkbox label input[type="checkbox"]:checked + .cr > .cr-icon,
+        .radio label input[type="radio"]:checked + .cr > .cr-icon {
+            transform: scale(1) rotateZ(0deg);
+            opacity: 1;
+        }
+
+        .checkbox label input[type="checkbox"]:disabled + .cr,
+        .radio label input[type="radio"]:disabled + .cr {
+            opacity: .5;
+        }
+</style>
+<div class="table-responsive table-wrapper">
+    <table id="ApplicationTicketsTable" class="table table-md mb-0 table-striped table-bordered">
+        <thead style="background: #245DAA; color: #ffffff;">
+            <tr>
+                <th data-sort="id">Check.</th>
+                <th data-sort="id">Application Number</th>
+                <th data-sort="id">Attorney Name</th>
+                <th data-sort="subject1">Rate Number</th>
+                <th data-sort="status">Property Address</th>
+                <th data-sort="subject">Transfer Type</th>
+                <th data-sort="subject">Application Date</th>
+                <th data-sort="due-date">Application Status</th>
+                <th data-sort="agent">Assigned To</th>
+                <th data-sort="reallo">Action</th>
+            </tr>
+        </thead>
+        <tbody class="list" id="tableApendData">
+        </tbody>
+    </table>
+    <ul class="pagination no-arrows pull-right mr20 mt20"></ul>
+</div>
+<button type="button" id="SendbacktoQueue" class="btn btn-md btn-primary waves-effect waves-light modal-trigger">
+    Send back to the Round Robin Queue
+</button>
+<button type="button" id="BulkReassign" class="btn btn-md btn-primary waves-effect waves-light modal-trigger">
+    Bulk Reallocate
+</button>
+<div id="Re_AllocatedefaultModal" class="modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title headCol">Re-allocate Application To New User</h5>
+            </div><!-- /.modal-header -->
+            <div class="modal-body">
+                <form id="Reallocateform" data-parsley-required-message="<span class='badge red waves-effect waves-light'>This value is required</span>" name="Reallocateform" class="p-lg-1 p-sm-3 p-0">
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-sm-1"><span></span></div>
+                            <div class="col-sm-10">
+
+                                <div>
+                                    <!-- wrapper div -->
+                                    <label for="terms">
+                                        Please select user to Re-allocate Application
+                                    </label>
+                                    <br>
+                                </div>
+                                <select class="custom-select" id="ReallocateAgentData" data-parsley-group="ReallocateformV" data-parsley-required-message="<span class='badge badge-danger'>Principal Clerk is required.</span>" required="">
+                                    <option value="">Select User:</option>
+                                    <!-- <option value="Steve Johnson">Steve Johnson</option> -->
+                                    <!-- <option value="Denise Williams">Denise Williams</option> -->
+                                    <!-- <option value="Kenneth Perez">Kenneth Perez</option> -->
+                                    <!-- <option value="Andrew Miller">Andrew Miller</option> -->
+                                    <!-- <option value="Nicole Smith">Nicole Smith</option> -->
+
+
+                                </select>
+                                <input type="hidden" id="linkedTableDAtaToGet" />
+                                <input type="hidden" id="IdOfPersonSelected" />
+                                <input type="hidden" id="IdApplicationNo" />
+                            </div>
+                            <div class="col-sm-1"><span></span></div>
+                        </div><!-- /.form-group -->
+
+
+
+
+                    </div><!-- /.modal-body -->
+                    <div class="modal-footer">
+                        <button class="btn btn-primary waves-effect waves-theme" id="reSubData">Re-allocate</button>
+                        <button class="btn-secondary btn waves-effect waves-theme" data-dismiss="modal">Close</button>
+                    </div><!-- /.modal-footer -->
+                </form>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+</div>
+<div id="BulkRe_AllocatedefaultModal" class="modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title headCol">Bulk Re-allocate Applications To New User</h5>
+            </div><!-- /.modal-header -->
+            <div class="modal-body">
+                <form id="BulkReallocateform" data-parsley-required-message="<span class='badge red waves-effect waves-light'>This value is required</span>" name="BulkReallocateform" class="p-lg-1 p-sm-3 p-0">
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-sm-1"><span></span></div>
+                            <div class="col-sm-10">
+
+                                <div>
+                                    <!-- wrapper div -->
+                                    <label for="terms">
+                                        Please select User to Bulk Re-allocate Applications
+                                    </label>
+                                    <br>
+                                </div>
+                                <select class="custom-select" id="BulkReallocateAgentData" data-parsley-group="BulkReallocateformV" data-parsley-required-message="<span class='badge badge-danger'>User is required.</span>" required="">
+                                    <option value="">Select User:</option>
+                                    <!-- <option value="Steve Johnson">Steve Johnson</option> -->
+                                    <!-- <option value="Denise Williams">Denise Williams</option> -->
+                                    <!-- <option value="Kenneth Perez">Kenneth Perez</option> -->
+                                    <!-- <option value="Andrew Miller">Andrew Miller</option> -->
+                                    <!-- <option value="Nicole Smith">Nicole Smith</option> -->
+
+
+                                </select>
+                                <input type="hidden" id="BulklinkedTableDAtaToGet" />
+                                <input type="hidden" id="BulkIdOfPersonSelected" />
+                                <input type="hidden" id="BulkIdApplicationNo" />
+                            </div>
+                            <div class="col-sm-1"><span></span></div>
+                        </div><!-- /.form-group -->
+
+
+
+
+                    </div><!-- /.modal-body -->
+                    <div class="modal-footer">
+                        <button class="btn btn-primary waves-effect waves-theme" id="BulkreSubData">Re-allocate</button>
+                        <button class="btn-secondary btn waves-effect waves-theme" data-dismiss="modal">Close</button>
+                    </div><!-- /.modal-footer -->
+                </form>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+</div>
+<script src="~/assets/jquery.min.js"></script>
+<!----SESSION---->
+<script src="~/assets/jquery.session.js"></script>
+<script src="~/assets/vendor/parsleyjs/parsley.min.js"></script>
+<!--END SESSION-->
+<script>
+    $(document).ready(function () {
+
+            $('#BulkreSubData').click(function () {
+
+        if (!$('#BulkReallocateform').parsley().validate("BulkReallocateformV")) {
+            return false;
+        }
+
+        $("#BulkRe_AllocatedefaultModal").modal('hide');
+                var serviceNumber = $('#BulkReallocateAgentData :selected').val();
+                 var ar = [];
+ $('.checkedforbulk').each(function () {
+     if ($(this).is(':checked')) {
+         ar.push({ ApplicationNumber: $(this).attr('id') });
+     }
+ });
+                if (ar.length >= 1) {
+
+
+                    var myObj = {
+                        "OverrideRequest": {
+                            "ApplicationList": ar,
+                            "Reassignee": serviceNumber
+                        }
+                    };
+                }
+
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+
+         $.ajax({
+ url: "@Url.Action("BulkReallocate", "BackOffice")?myr=" + escape(JSON.stringify(myObj)),
+ type: 'GET',
+ contentType: 'application/json;charset=utf-8',
+ dataType: 'json',
+ success: function (response) {
+     HoldOn.close();
+     console.log(response);
+     if (response) {
+         location.reload();
+     }
+   }
+         });
+    });
+
+        $('#reSubData').click(function () {
+
+            if (!$('#Reallocateform').parsley().validate("ReallocateformV")) {
+                return false;
+            }
+
+            $("#Re_AllocatedefaultModal").modal('hide');
+            var serviceNumber = $('#ReallocateAgentData :selected').val();
+            //alert(serviceNumber+','+$("#IdApplicationNo").val());
+            HoldOn.open({
+                message: 'Loading..Please Wait',
+                textColor: "white"
+            });
+
+            $.ajax({
+                url: "@Url.Action("ReAllocation", "BackOffice")?ServiceNo=" + serviceNumber + "&AppNo=" + $("#IdApplicationNo").val(),
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    if (response == 1) {
+                        location.reload();
+                    }
+                }
+            });
+        });
+
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+        $.ajax({
+                url: "@Url.Action("displayAllApps", "BackOffice")?id=" + @Session["DepartmentID"],
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log("========response=========");
+                    console.log(response);
+                    //alert("the day");
+                    if (response.length > 0) {
+
+                        for (var i = 0; i < response.length; i++) {
+                            if (response[i].isArchived == false && response[i].App_Status != 'Deleted' && response[i].App_Status != 'Withdrawn' && response[i].App_Status != 'RCC Issued') {
+                                drawSearchAddressRowZ(response[i]);
+                            }
+                           // alert(response[i]);
+                        }
+                        $("#ApplicationTicketsTable").fancyTable({
+                            sortColumn: 0,
+                            sortable: true,
+                            perPage: 7,
+                            pagination: true, // default: false
+                            paginationClass: "btnTBC btn-lightTBC",
+                            paginationClassActive: "activeTBC",
+                            searchable: true,
+                            globalSearch: true
+                        });
+                    }
+          }
+        });
+            $('#SendbacktoQueue').click(function () {
+            $('#pleaseWaitModal').modal('show');
+            var ar = [];
+            $('.checkedforbulk').each(function () {
+                if ($(this).is(':checked')) {
+                    ar.push({ ApplicationNumber: $(this).attr('id') });
+                }
+            });
+            if (ar.length >= 1) {
+
+
+                var myObj = {
+                    "OverrideRequest": {
+                        "ApplicationList": ar,
+                        "Reassignee": '@Session["ServiceNo"].ToString()'
+                    }
+                };
+
+
+                console.log("==================");
+                console.log("myr=" + escape(JSON.stringify(myObj)));
+
+                $.ajax({
+                url: "@Url.Action("OvrRRB", "BackOffice")?myr=" + escape(JSON.stringify(myObj)),
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    if (response) {
+                        location.reload();
+                    }
+                  }
+                });
+
+            }
+            else {
+                $('#pleaseWaitModal').modal('hide');
+
+                swal({
+                    title: "Error no application selected.",
+                    text: "Please select an application to send back to the Round Robin.",
+                    icon: "error",
+                    dangerMode: false,
+                })
+            }
+        });
+        $('#BulkReassign').click(function () {
+            $('#pleaseWaitModal').modal('show');
+            var ar = [];
+            $('.checkedforbulk').each(function () {
+                if ($(this).is(':checked')) {
+                    ar.push({ ApplicationNumber: $(this).attr('id') });
+                }
+            });
+            if (ar.length >= 1) {
+                $("#BulkRe_AllocatedefaultModal").modal('show');
+            }
+            else {
+                $('#pleaseWaitModal').modal('hide');
+
+                swal({
+                    title: "Error no application selected.",
+                    text: "Please select an application to for bulk reallocation.",
+                    icon: "error",
+                    dangerMode: false,
+                })
+            }
+        });
+
+        $(document).on('click', '.realloc', function () {
+
+            $('#Reallocateform').parsley().destroy();
+
+            var applicationNo = $(this).attr('id');
+            $("#IdApplicationNo").val(applicationNo);
+            $("#Re_AllocatedefaultModal").modal('show');
+        });
+
+
+        $.ajax({
+                url: "@Url.Action("GetAllClerks", "BackOffice")",
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    //alert(response);
+                    if (response.length > 0) {
+                        for (var i = 0; i < response.length; i++) {
+                            drawSearchAddressRowClerks(response[i]);
+                            bulkdrawSearchAddressRowClerks(response[i]);
+                            //drawSearchAddressRowZ(response[i]);
+                        }
+                    }
+          }
+        });
+
+    });
+
+
+    function drawSearchAddressRowClerks(rowData) {
+        var o = new Option(rowData.FirstName + " " + rowData.LastName, rowData.ServiceNo);
+        $(o).html(rowData.FirstName + " " + rowData.LastName);
+        $("#ReallocateAgentData").append(o);
+    }
+    function bulkdrawSearchAddressRowClerks(rowData) {
+        var o = new Option(rowData.FirstName + " " + rowData.LastName, rowData.ServiceNo);
+        $(o).html(rowData.FirstName + " " + rowData.LastName);
+        $("#BulkReallocateAgentData").append(o);
+    }
+
+    function drawSearchAddressRowZ(rowData) {
+        console.log(rowData);
+        LoggedUser = rowData.LastName + " " + rowData.FirstName;
+        var transtype = "";
+        var endDate = rowData.Timestamp;
+       // alert(rowData.endDate);
+        var CName = rowData.sub_First + ' ' + rowData.sub_Last;
+
+        if (rowData.transferType == 'NM') {
+            transtype = "Normal";
+        } else if (rowData.transferType == 'H_HS') {
+            transtype = "Housing/Human Settlements";
+        } else if (rowData.transferType == 'LAI') {
+            transtype = "Liquidations And Insolvency";
+        } else if (rowData.transferType == 'FOL') {
+            transtype = "Follow On Linked";
+        } else if (rowData.transferType == 'S45') {
+            transtype = "Sec 45";
+        } else if (rowData.transferType == 'DevRights') {
+            transtype = "Developer Rights";
+        } else if (rowData.transferType == 'RT') {
+            transtype = "Rectification";
+        } else if (rowData.transferType == 'NSD') {
+            transtype = "New Sub Division";
+        } else {
+            transtype = rowData.transferType;
+        }
+
+        var row = $("<tr />")
+        $("#ApplicationTicketsTable").append(row);
+        row.append($('<td class="subject">' +
+            '<div class="checkbox">' +
+            '<label style="font-size: 1.5em">' +
+            '<input id="' + rowData.ApplicationNumber + '" name="bulkCheckin" class="rem checkedforbulk" type="checkbox" value="">' +
+            '<span class="cr"><i class="cr-icon fa fa-check"></i></span>' +
+            '</label>' +
+            '</div>' +
+            '</td>'));
+        row.append($('<td class="id"><a href="/Attorneys/ViewDetails?_q=' + rowData.ApplicationNumber + '" id="' + rowData.ApplicationNumber + '" class="modal-trigger openApp">' + rowData.ApplicationNumber + '</a></td>'));
+        row.append($('<td class="subject">' + CName + '</td>'));
+        row.append($('<td class="subject">' + rowData.RateNumber + '</td>'));
+        row.append($('<td class="status">' + rowData.physicalAddress + '</td>'));
+        row.append($('<td class="priority">' + transtype + '</td>'));
+
+
+        const date = extractDate(rowData.ApplicationNumber);
+        row.append($('<td>' + date + '</td>'));
+
+        //var myt = "";
+        //try {
+        //    var splittedString = endDate.split(":");
+        //    myt = splittedString[0] + ":" + splittedString[1];
+        //    row.append($("<td>" + splittedString[0] + ":" + splittedString[1] + "</td>"));
+        //} catch (e) {
+        //    var res = rowData.Timestamp.split('T');
+        //    myt = res[0];
+        //    row.append($("<td>" + res[0] + "</td>"));
+        //    console.log(e);
+        //}
+         row.append($('<td class="due-date">' + rowData.App_Status + '</td>'));
+       // row.append($('<td class="due-date">' + (rowData.App_Status ? rowData.App_Status : "") + '</td>'));
+
+        row.append($('<td>' + LoggedUser + '</td>'));
+        row.append($('<td> <button style="text-transform: none !important;" class="btn btn-sm btn-block btn-primary modal-trigger realloc" id="' + rowData.ApplicationNumber + '"><span style="font-size: 10px;">ReAllocate</span></button></td>'));
+    }
+
+
+    //function drawSearchAddressRowZ(rowData) {
+    //    console.log(rowData);
+    //   // alert('gooo');
+    //    LoggedUser = rowData.LastName + " " + rowData.FirstName;
+    //    var transtype = "";
+    //    var endDate = rowData.Timestamp.date;
+    //    var CName = rowData.sub_First + ' ' + rowData.sub_Last;
+    //    //alert(CName);
+    //    if (rowData.transferType == 'NM') {
+    //        transtype = "Normal";
+    //    } else if (rowData.transferType == 'H_HS') {
+    //        transtype = "Housing/Human Settlements";
+    //    } else if (rowData.transferType == 'LAI') {
+    //        transtype = "Liquidations And Insolvency";
+    //    } else if (rowData.transferType == 'FOL') {
+    //        transtype = "Follow On Linked";
+    //    } else if (rowData.transferType == 'S45') {
+    //        transtype = "Sec 45";
+    //    } else if (rowData.transferType == 'DevRights') {
+    //        transtype = "Developer Rights";
+    //    } else if (rowData.transferType == 'RT') {
+    //        transtype = "Rectification";
+    //    } else if (rowData.transferType == 'NSD') {
+    //        transtype = "New Sub Division";
+    //    } else {
+    //        transtype = rowData.transferType;
+
+    //   // alert(transtype);
+    //    var row = $("<tr />")
+    //    $("#ApplicationTicketsTable").append(row);
+    //    row.append($('<td class="subject">' +
+    //        '<div class="checkbox">' +
+    //        '<label style="font-size: 1.5em">' +
+    //        '<input id="' + rowData.ApplicationNumber + '" name="bulkCheckin" class="rem checkedforbulk" type="checkbox" value="">' +
+    //        '<span class="cr"><i class="cr-icon fa fa-check"></i></span>' +
+    //        '</label>' +
+    //        '</div>' +
+    //        '</td>'));
+    //    //row.append($('<td class="id"><a href="#" class="modal-trigger" data-toggle="modal" data-target="#detailsModal">' + rowData.ApplicationNumber + '</a></td>'));
+    //    row.append($('<td class="id"><a href="/Attorneys/ViewDetails?_q=' + rowData.ApplicationNumber + '" id="' + rowData.ApplicationNumber + '" class="modal-trigger openApp">' + rowData.ApplicationNumber + '</a></td>'));
+    //    row.append($('<td class="subject">' + CName + '</td>'));
+    //    row.append($('<td class="subject">' + rowData.RateNumber + '</td>'));
+    //    alert("here");
+    //    row.append($('<td class="status">' + rowData.physicalAddress + '</td>'));
+    //    row.append($('<td class="priority">' + transtype + '</td>'));
+    //    var myt = "";
+    //    try {
+    //        var splittedString = endDate.split(":");
+    //        myt = splittedString[0] + ":" + splittedString[1];
+    //        row.append($("<td>" + splittedString[0] + ":" + splittedString[1] + "</td>"));
+    //    } catch (e) {
+    //        var res = rowData.Timestamp.split('T');
+    //        myt = res[0];
+    //        row.append($("<td>" + res[0] + "</td>"));
+    //        console.log(e);
+    //    }
+    //    row.append($('<td class="due-date">' + rowData.App_Status + '</td>'));
+    //    row.append($('<td>' + LoggedUser + '</td>'));
+    //    row.append($('<td> <button style="text-transform: none !important;" class="btn btn-sm btn-block btn-primary modal-trigger realloc" id="' + rowData.ApplicationNumber + '"><span style="font-size: 10px;">ReAllocate</span></button></td>'));
+    //    //onclick='addAddress("+rowData.GISId+")'
+
+    //}
+    function extractDate(input) {
+        // Regular expression to match the date part (YYYYMMDD)
+        const regex = /RCS(\d{4})(\d{2})(\d{2})\d{6}/;
+        const match = input.match(regex);
+
+        if (match) {
+            // Extract year, month, and day from the match groups
+            const year = match[1];
+            const month = match[2];
+            const day = match[3];
+
+            // Format the date as YYYY-MM-DD
+            const formattedDate = `${year}-${month}-${day}`;
+            return formattedDate;
+        } else {
+            return null; // or handle the error as needed
+        }
+    }
+</script>

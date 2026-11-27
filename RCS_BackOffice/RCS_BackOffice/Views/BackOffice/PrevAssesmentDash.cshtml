@@ -1,0 +1,190 @@
+﻿
+@{
+    ViewBag.Title = "PrevAssesmentDash";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<style>
+    .headCol {
+        color: #00a8df;
+    }
+</style>
+<p id="APP_REF" class="headCol"></p>
+<hr />
+<table id="ticketsTableDF" class="table table-md mb-0 table-striped table-bordered">
+    <thead style="background: #245DAA; color: #ffffff;">
+        <tr>
+            <!--th>No.</th-->
+            <th>Application No.</th>
+            <th>Attorney</th>
+            <th>Rate No.</th>
+            <th>Property Address</th>
+            <th>App. Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody class="list">
+    </tbody>
+</table>
+<form style="display: none" action="/BackOffice/PrevassessmentPDFViewer" method="POST" id="PrevAssesmentDashPDFViewer">
+    <input type="hidden" id="applicationNo" name="applicationNo" value="" />
+</form>
+<script src="~/assets/jquery.min.js"></script>
+<!----SESSION---->
+<script src="~/assets/jquery.session.js"></script>
+<script src="~/assets/vendor/parsleyjs/parsley.min.js"></script>
+<script>
+    $(document).ready(function () {
+        //urlBOAssess0
+        $('#APP_REF').html('<h5>' + "@ViewBag.ApplicationNumber" + '</h5>');
+
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+        $.ajax({
+                url: "@Url.Action("displayAllApps", "BackOffice")?id=" + @Session["DepartmentID"],
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    if (response.length > 0) {
+
+                        for (var i = 0; i < response.length; i++) {
+                            if (response[i].Water == 1 && response[i].Electricity == 1 && response[i].SIE == 1 && response[i].RealEstates == 1 && response[i].Accounts == 1 ) {
+                                if (response[i].ApplicationNumber == "@ViewBag.ApplicationNumber") {
+                                    drawSearchAddressRow(response[i], i);
+                                }
+                            }
+                        }
+                        $("#ticketsTableDF").fancyTable({
+                            sortColumn: 0,
+                            sortable: true,
+                            perPage: 7,
+                            pagination: true, // default: false
+                            paginationClass: "btnTBC btn-lightTBC",
+                            paginationClassActive: "activeTBC",
+                            searchable: true,
+                            globalSearch: true
+                        });
+                    }
+          }
+        });
+
+        $(document).on("click", ".moreAP", function () {
+            $("#moreBottomSheet").html("");
+            var dataId = $(this).attr('id');
+            var arr = dataId.split(';');
+            var app_number = arr[0];
+            var app_ratenumber = arr[1];
+            var app_status = arr[2];
+            var app_id = arr[3];
+
+            $("#applicationNumber_").val(app_number);
+            $("#attorneyname_").val(arr[1]);
+            $("#attorneyemail_").val(arr[5]);
+
+            $("#erfdesc_").val(arr[3]);
+            $("#rateno_").val(arr[2]);
+            $("#assignedto_").val(arr[4]);
+
+            $("#moreBottomSheet").html(
+                '<button type="button" class="btn btn-primary btn-lg" id ="iViewPrevAssessmentReport"> <span class="menu-icon fa fa-clipboard"></span> View Assessment Report</button>');
+            $("#bottomSheetModal").modal('show');
+            console.log(dataId);
+        });
+
+    });
+
+    function drawSearchAddressRow(rowData, i) {
+        var status = "";
+        var pending = [];
+        var Approved = [];
+        var addr = "";
+        var Attorney = "";
+        var transtype = "";
+
+        if (rowData.Water == "0") {
+            pending.push("Water");
+            status = "In-Progress";
+        } else {
+            Approved.push("Water");
+        }
+
+        if (rowData.Electricity == "0") {
+            pending.push("Electricity");
+            status = "In-Progress";
+        } else {
+            Approved.push("Electricity");
+        }
+
+        if (rowData.SIE == "0") {
+            pending.push("SIE");
+            status = "In-Progress";
+        } else {
+            Approved.push("SIE");
+        }
+
+        if (rowData.RealEstates == "0") {
+            pending.push("Real Estates");
+            status = "In-Progress";
+        } else {
+            Approved.push("Real Estates");
+        }
+
+        if (rowData.Accounts == "0") {
+            pending.push("Accounts");
+            status = "In-Progress";
+        } else {
+            Approved.push("Accounts");
+        }
+        status = "Awaiting Assessment Payment";
+        if (rowData.transferType == 'NM') {
+            transtype = "Normal";
+        } else if (rowData.transferType == 'H_HS') {
+            transtype = "Housing/Human Settlements";
+        } else if (rowData.transferType == 'LAI') {
+            transtype = "Liquidations And Insolvency";
+        } else if (rowData.transferType == 'FOL') {
+            transtype = "Follow On Linked";
+        } else if (rowData.transferType == 'S45') {
+            transtype = "Sec 45";
+        } else if (rowData.transferType == 'DevRights') {
+            transtype = "Developer Rights";
+        } else if (rowData.transferType == 'RT') {
+            transtype = "Rectification";
+        } else if (rowData.transferType == 'NSD') {
+            transtype = "New Sub Division";
+        } else {
+            transtype = rowData.transferType;
+        }
+        var endDate = new Date(rowData.Timestamp);
+        LoggedUser = rowData.LastName + " " + rowData.FirstName;
+        var d = new Date(rowData.Timestamp);
+        var CName = rowData.sub_First + ' ' + rowData.sub_Last;
+        var AttEmail = rowData.sub_Email;
+        var row = $("<tr />")
+        $("#ticketsTableDF").append(row);
+        //row.append($("<td>"+(i+1)+"</td>"));
+
+        row.append($('<td>' + rowData.ApplicationNumber + '</td>'));
+        row.append($('<td>' + CName + '</td>'));
+        row.append($("<td>" + rowData.RateNumber + "</td>"));
+        row.append($("<td>" + rowData.physicalAddress.replace('000000000', '') + "</td>"));
+        row.append($("<td>" + formatDateToISO(endDate) + "</td>"));
+       
+        row.append($('<td><button id="' + rowData.ApplicationNumber + ';' + CName + ';' + rowData.RateNumber + ';' + rowData.physicalAddress + ';' + LoggedUser + ';' + AttEmail + '" class="btn btn-sm btn-primary waves-effect waves-light modal-trigger moreAP buttontext"  data-toggle="modal">More...</button></td>'));
+        //onclick='addAddress("+rowData.GISId+")'
+
+    }
+
+
+    function formatDateToISO(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are zero-based, so add 1
+        const day = String(date.getDate()).padStart(2, '0'); // Ensure day is 2 digits
+
+        return `${year}-${month}-${day}`;
+    }
+</script>

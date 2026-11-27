@@ -1,0 +1,329 @@
+﻿
+@{
+    ViewBag.Title = "AllCommunication";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+    <style>
+        .headCol {
+            color: #00a8df;
+        }
+    </style>
+<p id="APP_REF" class="headCol"></p>
+
+<table id="ticketsTableDF" class="table table-md mb-0 table-striped table-bordered">
+    <thead style="background: #245DAA; color: #ffffff;">
+        <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Message/Attachments</th>
+            @*<th>Attachments</th>*@
+        </tr>
+    </thead>
+    <tbody class="list">
+    </tbody>
+</table>
+<script src="~/assets/jquery.min.js"></script>
+<!----SESSION---->
+<script src="~/assets/jquery.session.js"></script>
+<script src="~/assets/vendor/parsleyjs/parsley.min.js"></script>
+<script>
+    $(document).ready(function () {
+        var refAppNum = getUrlParameter('_q');
+
+        $('#APP_REF').html('<h5>' + refAppNum+'</h5>');
+
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+
+        $.ajax({
+                url: "@Url.Action("GetAllCommunications", "BackOffice")?APP_REF=" + refAppNum,
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    for (var i = 0; i < response.length; i++) {
+
+                        console.log(response[i]);
+                        var thm = response[i].TimeStampss.date;
+                        var splittedString = thm.split(" ");
+
+                        //var tymo =
+                        var tym = splittedString[1].split(":");
+
+                        var rec = "";
+                        if (response[i].Role == 'Conveyancer') {
+                            rec = "BO";
+                        } else {
+                            rec = response[i].Reciever.split("%20").join(" ");
+                        }
+
+                        var msg = null;
+                        var me = "http:/";
+                        var attachments = "";
+                        if (decodeURIComponent(response[i].Message).indexOf(me) >= 0) {
+
+                            var url = decodeURIComponent(response[i].Message);
+
+                            // Check if the URL has an opening parenthesis without a corresponding closing parenthesis
+                            if (url.includes('(') && !url.includes(')')) {
+                                // Find the last dot (.) in the URL to locate the file extension
+                                var lastDotPosition = url.lastIndexOf('.');
+
+                                // If a dot is found and there's an opening parenthesis, insert the closing parenthesis before the extension
+                                if (lastDotPosition !== -1) {
+                                    url = url.slice(0, lastDotPosition) + ')' + url.slice(lastDotPosition);
+                                }
+                            }
+
+                            console.log(url);  // The URL should now have the correct format
+
+                            //var filename = response[i].filename;
+                         var filename = url.substring(url.lastIndexOf('/') + 1);
+
+
+                        var viewUrl = '@Url.Action("ViewDocument", "Attorneys")?address=' + url + "&fileName=" + filename;
+                            attachments = '<p style="color:#fff;"><a href="' + viewUrl + '" target="_blank"><button type="button" class="btn btn-sm btn-success"><font color="white"><i class="fa fa-folder-open-o"></i> View file</font></button></a>' +
+                                ' &nbsp;&nbsp;</p>';
+                        } else {
+                            msg = response[i].Message.split("%20").join(" ");
+                        }
+
+                        if (msg == null) {
+                            msg = "";
+                        }
+
+                        $("#ticketsTableDF").append('<tr class="BOATT">' +
+                            '<td>' + splittedString[0] + '</td>' +
+                            '<td>' + tym[0] + ':' + tym[1] + '</td>' +
+                            '<td>' + response[i].Sender.split("%20").join(" ") + ' (' + response[i].Role.split("%20").join(" ") + ')</td>' +
+                            '<td>' + rec + '</td>' +
+                            '<td>' + msg + attachments+ '</td>' +
+                            //'<td>' + attachments + '</td>' +
+                            '</tr>');
+                    }
+
+                   displayDepartmentAtt(refAppNum);
+
+
+                }
+            });
+    });
+    function displayDepartmentAtt(refAppNum) {
+
+        $.ajax({
+                url: "@Url.Action("DepartmentandAttorney", "BackOffice")?APP_REF=" + refAppNum,
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response1) {
+                    HoldOn.close();
+                    console.log(response1);
+                    for (var i = 0; i < response1.length; i++) {
+
+                        console.log(response1[i]);
+
+                        var thm = response1[i].TimeStampss.date;
+                        var splittedString = thm.split(" ");
+
+                        //var tymo =
+                        var tym = splittedString[1].split(":");
+
+                        var msg = "";
+                         var me = "http:/";
+                        var attachments = "";
+                        if (decodeURIComponent(response[i].Message).indexOf(me) >= 0) {
+
+                            //var url = decodeURIComponent(response[i].Message);
+
+                            var url = decodeURIComponent(response[i].Message);
+
+                            // Check if the URL has an opening parenthesis without a corresponding closing parenthesis
+                            if (url.includes('(') && !url.includes(')')) {
+                                // Find the last dot (.) in the URL to locate the file extension
+                                var lastDotPosition = url.lastIndexOf('.');
+
+                                // If a dot is found and there's an opening parenthesis, insert the closing parenthesis before the extension
+                                if (lastDotPosition !== -1) {
+                                    url = url.slice(0, lastDotPosition) + ')' + url.slice(lastDotPosition);
+                                }
+                            }
+
+                            console.log(url);  // The URL should now have the correct format
+
+                            //var filename = response[i].filename;
+                         var filename = url.substring(url.lastIndexOf('/') + 1);
+
+
+                        var viewUrl = '@Url.Action("ViewDocument", "Attorneys")?address=' + url + "&fileName=" + filename;
+                            attachments = '<p style="color:#fff;"><a href="' + viewUrl + '" target="_blank"><button type="button" class="btn btn-sm btn-success"><font color="white"><i class="fa fa-folder-open-o"></i> View file</font></button></a>' +
+                                ' &nbsp;&nbsp;</p>';
+                        } else {
+                            msg = response1[i].Message.split("%20").join(" ");
+                        }
+
+                        $("#ticketsTableDF").append('<tr class="BOATT">' +
+                            '<td>' + splittedString[0] + '</td>' +
+                            '<td>' + tym[0] + ':' + tym[1] + '</td>' +
+                            '<td>' + response1[i].Sender.split("%20").join(" ") + ' (' + response1[i].Role.split("%20").join(" ") + ')</td>' +
+                            '<td>' + response1[i].Reciever.split("%20").join(" ") + '</td>' +
+                            //'<td>' + msg + '</td>' +
+                           '<td>' +msg+ attachments + '</td>' +
+                            //'<td>' + attachments + '</td>' +
+                            '</tr>');
+                    }
+
+                    displayBoDepartment(refAppNum);
+                }
+            });
+    }
+
+    function displayBoDepartment(refAppNum) {
+        $.ajax({
+                url: "@Url.Action("BOandDepartment", "BackOffice")?APP_REF=" + refAppNum,
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response1) {
+                    HoldOn.close();
+                    console.log(response1);
+                    for (var i = 0; i < response1.length; i++) {
+
+                        console.log(response1[i]);
+
+                        var thm = response1[i].TimeStampss.date;
+                        var splittedString = thm.split(" ");
+
+                        //var tymo =
+                        var tym = splittedString[1].split(":");
+
+                        var msg = "";
+                         var me = "http:/";
+                        var attachments = "";
+                        if (decodeURIComponent(response[i].Message).indexOf(me) >= 0) {
+
+                            var url = decodeURIComponent(response[i].Message);
+
+                            // Check if the URL has an opening parenthesis without a corresponding closing parenthesis
+                            if (url.includes('(') && !url.includes(')')) {
+                                // Find the last dot (.) in the URL to locate the file extension
+                                var lastDotPosition = url.lastIndexOf('.');
+
+                                // If a dot is found and there's an opening parenthesis, insert the closing parenthesis before the extension
+                                if (lastDotPosition !== -1) {
+                                    url = url.slice(0, lastDotPosition) + ')' + url.slice(lastDotPosition);
+                                }
+                            }
+
+                            console.log(url);  // The URL should now have the correct format
+
+                            //var filename = response[i].filename;
+                         var filename = url.substring(url.lastIndexOf('/') + 1);
+
+
+                        var viewUrl = '@Url.Action("ViewDocument", "Attorneys")?address=' + url + "&fileName=" + filename;
+                            attachments = '<p style="color:#fff;"><a href="' + viewUrl + '" target="_blank"><button type="button" class="btn btn-sm btn-success"><font color="white"><i class="fa fa-folder-open-o"></i> View file</font></button></a>' +
+                                ' &nbsp;&nbsp;</p>';
+                        } else {
+                            msg = response1[i].Message.split("%20").join(" ");
+                        }
+
+                        $("#ticketsTableDF").append('<tr class="BOATT">' +
+                            '<td>' + splittedString[0] + '</td>' +
+                            '<td>' + tym[0] + ':' + tym[1] + '</td>' +
+                            '<td>' + response1[i].Sender.split("%20").join(" ") + ' (' + response1[i].Role.split("%20").join(" ") + ')</td>' +
+                            '<td>' + response1[i].Reciever.split("%20").join(" ") + '</td>' +
+                            //'<td>' + msg + '</td>' +
+                            '<td>' + msg + attchments + '</td>' +
+                            //'<td>' + attchments + '</td>' +
+                            '</tr>');
+                    }
+
+                    displayDepartmentToDepartment(refAppNum);
+
+                    $("#ticketsTableDF").fancyTable({
+                        sortColumn: 0,
+                        sortable: true,
+                        perPage: 8,
+                        pagination: true, // default: false
+                        paginationClass: "btnTBC btn-lightTBC",
+                        paginationClassActive: "activeTBC",
+                        searchable: true,
+                        globalSearch: true
+                    });
+                }
+            });
+    }
+    function displayDepartmentToDepartment(refAppNum) {
+        $.ajax({
+                url: "@Url.Action("DepartmenttoDepartment", "BackOffice")?APP_REF=" + refAppNum,
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    for (var i = 0; i < response1.length; i++) {
+
+                        console.log(response1[i]);
+
+                        var thm = response1[i].AddedTime.date;
+                        var splittedString = thm.split(" ");
+
+                        //var tymo =
+                        var tym = splittedString[1].split(":");
+
+                        var dpSender = "";
+
+                        if (response1[i].senderDepartment == 1) {
+                            dpSender = "Real Estate";
+                        } else if (response1[i].senderDepartment == 2) {
+                            dpSender = "Water";
+                        } else if (response1[i].senderDepartment == 3) {
+                            dpSender = "Electricity";
+                        } else if (response1[i].senderDepartment == 4) {
+                            dpSender = "SIE";
+                        } else if (response1[i].senderDepartment == 5) {
+                            dpSender = "Accounts Management";
+                        }
+                        //==============================================================
+                        var dpReciever = "";
+
+                        if (response1[i].DepartmentID == 1) {
+                            dpReciever = "Real Estate";
+                        } else if (response1[i].DepartmentID == 2) {
+                            dpReciever = "Water";
+                        } else if (response1[i].DepartmentID == 3) {
+                            dpReciever = "Electricity";
+                        } else if (response1[i].DepartmentID == 4) {
+                            dpReciever = "SIE";
+                        } else if (response1[i].DepartmentID == 5) {
+                            dpReciever = "Accounts Management";
+                        }
+
+
+                        $("#ticketsTableDF").append('<tr class="BOATT">' +
+                            '<td>' + splittedString[0] + '</td>' +
+                            '<td>' + tym[0] + ':' + tym[1] + '</td>' +
+                            '<td>' + dpSender.split("%20").join(" ") + '</td>' +
+                            '<td>' + dpReciever.split("%20").join(" ") + '</td>' +
+                            '<td>' + response1[i].Msg.split("%20").join(" ") + '</td>' +
+                            '<td></td>' +
+                            '</tr>');
+                    }
+                }
+            });
+    }
+
+    function getUrlParameter(name) {
+        name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+        var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+        var results = regex.exec(location.search);
+        return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+    }
+</script>

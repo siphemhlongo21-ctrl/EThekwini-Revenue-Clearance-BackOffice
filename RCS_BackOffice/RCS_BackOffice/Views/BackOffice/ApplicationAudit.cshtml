@@ -1,0 +1,484 @@
+﻿@{
+    ViewBag.Title = "Application Audit Trail";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<link href="~/assets/HoldOn.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+
+    body {
+        background: #f4f6f9;
+    }
+
+    /* =========================================
+       MAIN CARD
+    ========================================= */
+    .main-card {
+        border-radius: 12px;
+        border: none;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    /* =========================================
+       HEADER
+    ========================================= */
+    .page-header {
+        background: linear-gradient(90deg, #007bff, #00a8df);
+        color: white;
+        padding: 18px;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+    }
+
+        .page-header h3 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+    /* =========================================
+       TABLE
+    ========================================= */
+    .table td {
+        vertical-align: middle !important;
+    }
+
+    /* =========================================
+       TIMELINE
+    ========================================= */
+    .timeline-stage {
+        position: relative;
+        padding: 15px;
+        margin-bottom: 14px;
+        background: #fff;
+        border-left: 6px solid #ddd;
+        border-radius: 8px;
+        transition: 0.3s;
+        box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+    }
+
+        .timeline-stage:hover {
+            transform: translateY(-2px);
+        }
+
+    /* =========================================
+       COMPLETED
+    ========================================= */
+    .stage-complete {
+        border-left-color: #007bff;
+        color: #007bff;
+    }
+
+    /* =========================================
+       CURRENT
+    ========================================= */
+    .stage-active {
+        border-left-color: #28a745;
+        color: #28a745;
+    }
+
+    /* =========================================
+       PENDING
+    ========================================= */
+    .stage-pending {
+        border-left-color: grey;
+        color: grey;
+        opacity: 0.8;
+    }
+
+    /* =========================================
+       STAGE TITLE
+    ========================================= */
+    .stage-title {
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    /* =========================================
+       OWNER TEXT
+    ========================================= */
+    .stage-owner {
+        margin-top: 5px;
+        font-size: 13px;
+        opacity: 0.8;
+    }
+
+    /* =========================================
+       ICONS
+    ========================================= */
+    .stage-icon {
+        margin-right: 8px;
+    }
+
+    /* =========================================
+       TRACKER TITLE
+    ========================================= */
+    .tracker-title {
+        font-weight: 700;
+        color: #444;
+    }
+</style>
+
+<div class="card main-card">
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+    <div class="page-header">
+        <h3>
+            <i class="fa fa-history"></i>
+            Application Audit Trail
+        </h3>
+    </div>
+
+    <div class="card-body">
+
+        <!-- =====================================
+             APPLICATION INFO
+        ====================================== -->
+        <table class="table table-bordered table-striped">
+
+            <tr>
+                <td width="25%">
+                    <b>Application Number</b>
+                </td>
+
+                <td id="appNo">
+                    @ViewBag.ApplicationNumber
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <b>Rate Number</b>
+                </td>
+
+                <td>
+                    @ViewBag.RateNumber
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <b>ERF Description</b>
+                </td>
+
+                <td>
+                    @ViewBag.ERFDescription
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <b>Current Status</b>
+                </td>
+
+                <td id="appStatus">
+                    @ViewBag.Status
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <b>Archived</b>
+                </td>
+
+                <td id="isArchived">
+                    @(ViewBag.IsArchived == true ? "YES" : "NO")
+                </td>
+            </tr>
+
+        </table>
+
+        <hr />
+
+        <!-- =====================================
+             TIMELINE CONTAINER
+        ====================================== -->
+        <div id="timelineContainer"></div>
+
+    </div>
+
+</div>
+
+<script src="~/assets/jquery.min.js"></script>
+
+<script>
+
+    $(document).ready(function () {
+
+        loadTimeline();
+
+    });
+
+
+
+
+
+    function loadTimeline() {
+
+        // =========================================
+        // STATUS FROM PAGE
+        // =========================================
+
+        var currentStatus =
+            ($("#appStatus").text() || "")
+                .toLowerCase()
+                .trim();
+
+        var isArchived =
+            ($("#isArchived").text().trim() === "YES");
+
+
+
+
+
+        // =========================================
+        // STAGES
+        // =========================================
+
+        var stages = [
+
+            {
+                name: "Submitted",
+                owner: "Attorney"
+            },
+
+            {
+                name: "In-Progress",
+                owner: "Departments"
+            },
+
+            {
+                name: "Awaiting Assessment Report",
+                owner: "System"
+            },
+
+            {
+                name: "Awaiting Assessment Payment",
+                owner: "Attorney"
+            },
+
+            {
+                name: "RCC Issued",
+                owner: "Attorney"
+            },
+
+            {
+                name: "Archived",
+                owner: "System"
+            }
+
+        ];
+
+
+
+
+
+        // =========================================
+        // NORMALIZE
+        // =========================================
+
+        function normalize(text) {
+
+            return (text || "")
+                .toLowerCase()
+                .replace(/\s+/g, "");
+
+        }
+
+
+
+
+
+        // =========================================
+        // FIND CURRENT INDEX
+        // =========================================
+
+        var currentIndex = -1;
+
+        for (var i = 0; i < stages.length; i++) {
+
+            if (
+                normalize(stages[i].name)
+                === normalize(currentStatus)
+            ) {
+
+                currentIndex = i;
+                break;
+            }
+        }
+
+
+
+
+
+        // =========================================
+        // FALLBACK MATCHING
+        // =========================================
+
+        if (currentIndex === -1) {
+
+            if (currentStatus.includes("submitted")) {
+
+                currentIndex = 0;
+            }
+
+            else if (currentStatus.includes("in-progress")) {
+
+                currentIndex = 1;
+            }
+
+            else if (
+                currentStatus.includes("assessment report")
+            ) {
+
+                currentIndex = 2;
+            }
+
+            else if (
+                currentStatus.includes("payment")
+            ) {
+
+                currentIndex = 3;
+            }
+
+            else if (
+                currentStatus.includes("rcc")
+            ) {
+
+                currentIndex = 4;
+            }
+
+            else {
+
+                currentIndex = 0;
+            }
+        }
+
+
+
+
+
+        // =========================================
+        // BUILD UI
+        // =========================================
+
+        var html = '';
+
+        html += '<div class="card">';
+        html += '<div class="card-header bg-light">';
+        html += '<h4 class="tracker-title">';
+        html += '<i class="fa fa-tasks"></i> ';
+        html += 'Application Progress Tracker';
+        html += '</h4>';
+        html += '</div>';
+
+        html += '<div class="card-body">';
+
+
+
+
+
+        // =========================================
+        // LOOP STAGES
+        // =========================================
+
+        for (var i = 0; i < stages.length; i++) {
+
+            var cls = "";
+            var icon = "";
+
+            var stageName = stages[i].name;
+            var owner = stages[i].owner;
+
+
+
+
+
+            // =====================================
+            // ARCHIVED SPECIAL RULE
+            // =====================================
+
+            if (stageName === "Archived") {
+
+                if (isArchived) {
+
+                    cls = "stage-complete";
+                    icon = "fa-check-circle";
+
+                }
+                else {
+
+                    cls = "stage-pending";
+                    icon = "fa-times-circle";
+                }
+
+            }
+
+            // =====================================
+            // COMPLETED
+            // =====================================
+
+            else if (i < currentIndex) {
+
+                cls = "stage-complete";
+                icon = "fa-check-circle";
+            }
+
+            // =====================================
+            // ACTIVE
+            // =====================================
+
+            else if (i === currentIndex) {
+
+                cls = "stage-active";
+                icon = "fa-play-circle";
+            }
+
+            // =====================================
+            // PENDING
+            // =====================================
+
+            else {
+
+                cls = "stage-pending";
+                icon = "fa-clock-o";
+            }
+
+
+
+
+
+            // =====================================
+            // CARD
+            // =====================================
+
+            html += '<div class="timeline-stage ' + cls + '">';
+
+            html += '<div class="stage-title">';
+            html += '<i class="fa ' + icon + ' stage-icon"></i>';
+            html += stageName;
+            html += '</div>';
+
+            html += '<div class="stage-owner">';
+            html += 'Action By: ';
+            html += '<b>' + owner + '</b>';
+            html += '</div>';
+
+            html += '</div>';
+
+        }
+
+        html += '</div>';
+        html += '</div>';
+
+
+
+
+        $("#timelineContainer").html(html);
+
+    }
+
+</script>

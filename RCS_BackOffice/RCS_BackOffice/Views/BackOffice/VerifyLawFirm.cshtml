@@ -1,0 +1,438 @@
+﻿
+@{
+    ViewBag.Title = "VerifyLawFirm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<style>
+    .headCol {
+        color: #00a8df;
+    }
+</style>
+<table id="ticketsTableDF" class="table table-md mb-0 table-striped table-bordered">
+    <thead style="background: #245DAA; color: #ffffff;">
+        <tr>
+            <th>ID Number</th>
+            <th>FFC Number</th>
+            <th>Full Name</th>
+            <th>Date Added</th>
+            <th>Email</th>
+            <th>Cellphone</th>
+            <th>View FFC</th>
+            <th>Verify</th>
+            <th>Decline</th>
+
+        </tr>
+    </thead>
+    <tbody class="list">
+    </tbody>
+</table>
+
+<div class="modal fade" id="ProfileModal2" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="exampleModalLabel" class="modal-title headCol"> <center>FFC Uploads</center> </h5>
+            </div><!-- /.modal-header -->
+            <div class="modal-body">
+                <hr />
+                <div class="row">
+                    <div class="col-sm-12">
+                        <table class="table table-md mb-0 table-striped table-bordered" id="documentTable">
+                            <thead style="background: #245DAA; color: #ffffff;">
+                                <tr>
+                                    <th>Document Type</th>
+                                    <th>Document Name</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="DocTableID">
+                            </tbody>
+                        </table>
+                        <p id="DocTableFound"></p>
+
+
+                        <div id="fileViewer"></div>
+                    </div>
+                </div>
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div><!-- /.modal-footer -->
+        </div><!-- /.form-group -->
+    </div><!-- /.modal-body -->
+
+</div>
+
+<script src="~/assets/jquery.min.js"></script>
+<!----SESSION---->
+<script src="~/assets/jquery.session.js"></script>
+<script src="~/assets/vendor/parsleyjs/parsley.min.js"></script>
+<script>
+$(document).ready(function () {
+
+ HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+ });
+
+        $.ajax({
+                url: "@Url.Action("GetAllUnverifyAttorney", "BackOffice")?id=" + @Session["DepartmentID"],
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    if (response.length > 0) {
+
+                        for (var i = 0; i < response.length; i++) {
+                                drawSearchAddressRow(response[i], i);
+                        }
+                        $("#ticketsTableDF").fancyTable({
+                            sortColumn: 0,
+                            sortable: true,
+                            perPage: 7,
+                            pagination: true, // default: false
+                            paginationClass: "btnTBC btn-lightTBC",
+                            paginationClassActive: "activeTBC",
+                            searchable: true,
+                            globalSearch: true
+                        });
+                    }
+          }
+    });
+
+    $(document).on("click", ".doViewFFC", function () {
+        var id = $(this).attr('id');
+        var params = id.split(';');
+
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+
+
+        $("#DocTableID").empty();
+        $("#DocTableID").append();
+
+
+        $.ajax({
+            url: "@Url.Action("GetDocumentsByID", "BackOffice")?folderName=" + params[0],
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    var verifyButtonName = params[0] + "_" + params[1];
+                    if (response.SearchDetails.length > 0) {
+                        for (var i = 0; i < response.SearchDetails.length; i++) {
+                            UploadResponseDiv8(response.SearchDetails[i], verifyButtonName);
+                        }
+                        $('#DocTableFound').html('');
+                        $('#ProfileModal2').modal('show');
+
+
+                       // $("button[name='" + params[0] + "_" + params[1] + "']").prop('disabled', false);
+                    } else {
+                        $('#DocTableFound').html('<center>No Documents Found</center>');
+                        $('#ProfileModal2').modal('show');
+                    }
+          }
+    });
+
+
+    });
+
+});
+
+    var totalBadgeCount = 0;
+    function drawSearchAddressRow(rowData, i) {
+        var yourdate = rowData.Date.date.split(" ");
+        var UserID = rowData.Sub_IdNum;
+        var emailuser = rowData.email;
+        var fullName = rowData.sub_First + " " + rowData.sub_Last;
+
+
+        var row = $("<tr />");
+        $("#ticketsTableDF").append(row);
+
+        row.append($('<td>' + rowData.Sub_IdNum + '</td>'));
+        row.append($('<td>' + rowData.sub_Fcc + '</td>'));
+        row.append($("<td>" + rowData.sub_First + "  " + rowData.sub_Last + "</td>"));
+        row.append($("<td>" + yourdate[0] + "</td>"));
+        row.append($("<td>" + emailuser + "</td>"));
+        row.append($("<td>" + rowData.cellphone + "</td>"));
+
+        row.append($("<td><button type='button' class='btn btn-sm btn-primary modal-trigger doViewFFC buttontext' name='" + rowData.sub_Fcc + "' id='" + UserID + ";" + i + "'>View FFC</button></td>"));
+
+        row.append($("<td><button type='button' disabled title='FFC Required to verify!' class='btn btn-sm btn-primary modal-trigger' id='" + UserID + ";" + i + "' name='" + UserID + "_" + i + "' onClick='reply_click(\"" + fullName + "\", \"" + UserID + "\", \"" + emailuser + "\")'>Verify</button></td>"));
+        row.append($("<td><button type='button' disabled title='FFC Required to decline!' class='btn btn-sm btn-danger modal-trigger' id='" + UserID + ";" + i + "' name='" + UserID + "_" + i + "' onClick='Decline_click(\"" + fullName + "\", \"" + UserID + "\", \"" + emailuser + "\")'>Decline</button></td>"));
+
+        // row.append($("<td><button type='button' disabled title='FFC Required to decline!' class='btn btn-sm btn-danger modal-trigger' id='" + UserID + ";" + i + "' name='" + UserID + "_" + i + "' onClick=' Decline_click(\"" + UserID + "\", \"" + emailuser + "\")'>Decline</button></td>"));
+
+    }
+
+    function UploadResponseDiv8(rowData, verifyButtonName) {
+
+        var viewUrl = '@Url.Action("ViewDocument", "Attorneys")?address=' + rowData.Link_URL + "&fileName=" + rowData.NAME;
+        var docType2 = "FFC Document";
+        var rowDataId = rowData.OBJECT_ID;
+        $('#documentTable').show();
+        var d = new Date();
+        var row = $("<tr id='RemoverowID" + rowDataId.replace('##', '') + "'>")
+        $("#documentTable").append(row);
+        row.append($("<td>" + docType2 + "</td>"));
+        row.append($("<td>" + rowData.NAME + "</td>"));
+        row.append($("<td>" + '<a href="' + viewUrl + '" title="View" class="btn btn-sm btn-primary" onclick="openDocument(\'' + verifyButtonName + '\')">Open Document</a>' + "</td>"));
+
+    }
+    function openDocument(verifyButtonName) {
+
+
+        $("button[name='" + verifyButtonName + "']").prop('disabled', false);
+        $("button[name='" + verifyButtonName + "']").prop('disabled', false);
+    }
+@*function reply_click(UserID, emailuser) {
+    swal({
+        title: "Are you sure?",
+        text: "You want to verify this user with email: " + emailuser,
+        icon: "warning",
+        buttons: true,
+        dangerMode: true,
+    }).then((willVerify) => {
+        if (willVerify) {
+            // Create a div to hold the textarea
+            var div = document.createElement('div');
+            var textarea = document.createElement('textarea');
+            textarea.placeholder = "Enter the reason here...";
+            textarea.rows = 5;
+            textarea.cols = 50;
+            textarea.style = "width: 100%; padding: 10px; font-size: 14px;";
+            div.appendChild(textarea);
+
+            swal({
+                title: "Reason for Verification",
+                content: div,
+                buttons: {
+                    cancel: "Cancel",
+                    confirm: {
+                        text: "Submit",
+                        closeModal: false // Prevent auto-closing of modal
+                    }
+                }
+            }).then(() => {
+                var reason = textarea.value.trim();
+
+                if (!reason) {
+                    swal("Verification reason is required to proceed.", {
+                        icon: "warning",
+                    });
+                    return; // Stop further execution
+                }
+
+                HoldOn.open({
+                    message: 'Loading..Please Wait',
+                    textColor: "white"
+                });
+
+                // Send AJAX request with the reason
+                $.ajax({
+                    url: "@Url.Action("UpdateLawCheck", "BackOffice")?idx=" + UserID + "&email=" + encodeURIComponent(emailuser),
+                    type: 'POST',
+                    contentType: 'application/json;charset=utf-8',
+                    data: JSON.stringify({
+                        reason: reason
+                    }),
+                    success: function (data) {
+                        HoldOn.close();
+                        if (data === "1") {
+                            swal("User Verified!", {
+                                icon: "success",
+                            }).then(() => {
+                                location.reload();
+                            });
+                        } else {
+                            swal("Error verifying the user.", {
+                                icon: "error",
+                                dangerMode: true,
+                            }).then(() => {
+                                location.reload();
+                            });
+                        }
+                    }
+                });
+            });
+        } else {
+            swal("No changes have been made to this task.");
+        }
+    });
+}*@
+
+    function reply_click(fullName, UserID, emailuser) {
+    var serviceNumber = "@Session["ServiceNo"].ToString()";
+
+    swal({
+        title: "Are you sure?",
+        text: "You want to verify this user with email: " + emailuser,
+        icon: "warning",
+        buttons: true,
+        dangerMode: true,
+    }).then((willVerify) => {
+        if (willVerify) {
+            // Create a div to hold the textarea
+            var div = document.createElement('div');
+            var textarea = document.createElement('textarea');
+            textarea.placeholder = "Enter the reason here...";
+            textarea.rows = 5;
+            textarea.cols = 50;
+            textarea.style = "width: 100%; padding: 10px; font-size: 14px;";
+            div.appendChild(textarea);
+
+            swal({
+                title: "Reason for Verification",
+                content: div,
+                buttons: {
+                    cancel: "Cancel",
+                    confirm: {
+                        text: "Submit",
+                        closeModal: false // Prevent auto-closing of modal
+                    }
+                }
+            }).then(() => {
+                var reason = textarea.value.trim();
+
+                if (!reason) {
+                    swal("Verification reason is required to proceed.", {
+                        icon: "warning",
+                    });
+                    return; // Prevent further execution
+                }
+
+                HoldOn.open({
+                    message: 'Loading..Please Wait',
+                    textColor: "white"
+                });
+
+                // Send AJAX request with the reason
+                $.ajax({
+                    url: "@Url.Action("UpdateLawCheck", "BackOffice")?userID=" + encodeURIComponent(UserID),
+                    type: 'POST',
+                    contentType: 'application/json;charset=utf-8',
+                    data: JSON.stringify({
+                        email: emailuser,
+                        reason: reason,
+                        serviceNumber: serviceNumber,
+                        fullname: fullName
+                    }),
+                    success: function (data) {
+                        HoldOn.close();
+                        if (data === "1") {
+                            swal("User Verified!", {
+                                icon: "success",
+                            }).then(() => {
+                                location.reload();
+                            });
+                        } else {
+                            swal("Error verifying the user.", {
+                                icon: "error",
+                                dangerMode: true,
+                            }).then(() => {
+                                location.reload();
+                            });
+                        }
+                    }
+                });
+            });
+        } else {
+            swal("No changes have been made to this task.");
+        }
+    });
+    }
+ function Decline_click(fullName, UserID, emailuser) {
+    var serviceNumber = "@Session["ServiceNo"].ToString()";
+
+    swal({
+        title: "Are you sure?",
+        text: "You want to decline this user with email: " + emailuser,
+        icon: "warning",
+        buttons: true,
+        dangerMode: true,
+    }).then((willDecline) => {
+        if (willDecline) {
+            // Create a div to hold the textarea
+            var div = document.createElement('div');
+            var textarea = document.createElement('textarea');
+            textarea.placeholder = "Enter the reason here...";
+            textarea.rows = 5;
+            textarea.cols = 50;
+            textarea.style = "width: 100%; padding: 10px; font-size: 14px;";
+            div.appendChild(textarea);
+
+            swal({
+                title: "Reason for Declining",
+                content: div,
+                buttons: {
+                    cancel: "Cancel",
+                    confirm: {
+                        text: "Submit",
+                        closeModal: false // Prevent auto-closing of modal
+                    }
+                }
+            }).then(() => {
+                var reason = textarea.value.trim();
+
+                if (!reason) {
+                    swal("Decline reason is required to proceed.", {
+                        icon: "warning",
+                    });
+                    return; // Prevent further execution
+                }
+
+                HoldOn.open({
+                    message: 'Loading..Please Wait',
+                    textColor: "white"
+                });
+
+                // Send AJAX request with the reason
+                $.ajax({
+                    url: "@Url.Action("UpdateDeclinedLawCheck", "BackOffice")?userID=" + encodeURIComponent(UserID),
+                    type: 'POST',
+                    contentType: 'application/json;charset=utf-8',
+                    data: JSON.stringify({
+                        email: emailuser,
+                        reason: reason,
+                        serviceNumber: serviceNumber,
+                        fullname: fullName
+                    }),
+                    success: function (data) {
+                        HoldOn.close();
+                        if (data === "1") {
+                            swal("User Declined!", {
+                                icon: "success",
+                            }).then(() => {
+                                location.reload();
+                            });
+                        } else {
+                            swal("Error declining the user.", {
+                                icon: "error",
+                                dangerMode: true,
+                            }).then(() => {
+                                location.reload();
+                            });
+                        }
+                    }
+                });
+            });
+        } else {
+            swal("No changes have been made to this task.");
+        }
+    });
+}
+
+
+
+
+
+
+</script>

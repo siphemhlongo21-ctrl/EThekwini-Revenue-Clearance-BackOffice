@@ -1,0 +1,79 @@
+﻿@{
+    ViewBag.Title = "Declined";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<table id="ticketsTableDF" class="table table-md mb-0 table-striped table-bordered">
+    <thead style="background: #245DAA; color: #ffffff;">
+        <tr>
+            <th>User ID</th>
+            <th>ID Number</th>
+            <th>Full Name</th>
+            @*<th>Law Firm</th>*@
+            <th>Date Added</th>
+            <th>Email</th>
+            <th>Cellphone</th>
+            <th>Commnent</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody class="list">
+    </tbody>
+</table>
+<script src="~/assets/jquery.min.js"></script>
+<!----SESSION---->
+<script src="~/assets/jquery.session.js"></script>
+<script src="~/assets/vendor/parsleyjs/parsley.min.js"></script>
+<script>
+    $(document).ready(function () {
+    HoldOn.open({
+        message: 'Loading..Please Wait',
+        textColor: "white"
+    });
+
+    $.ajax({
+        url: "@Url.Action("GetAllDeclinedAttorney", "BackOffice")",
+        type: 'GET',
+        contentType: 'application/json;charset=utf-8',
+        dataType: 'json',
+        success: function (response) {
+            HoldOn.close();
+            if (response.length > 0) {
+                for (var i = 0; i < response.length; i++) {
+                    drawSearchAddressRow(response[i], i);
+                }
+                $("#ticketsTableDF").fancyTable({
+                    sortColumn: 0,
+                    sortable: true,
+                    perPage: 7,
+                    pagination: true,
+                    paginationClass: "btnTBC btn-lightTBC",
+                    paginationClassActive: "activeTBC",
+                    searchable: true,
+                    globalSearch: true
+                });
+            }
+        },
+        error: function (xhr, status, error) {
+            HoldOn.close();
+            console.error("Error fetching data: " + error);
+        }
+    });
+});
+
+function drawSearchAddressRow(rowData, i) {
+    var row = $("<tr />");
+    row.append($('<td>' + rowData.UserID + '</td>'));
+    row.append($('<td>' + rowData.SubIdNum + '</td>'));
+    row.append($('<td>' + rowData.SubFirst + ' ' + rowData.SubLast + '</td>'));
+  /*  row.append($('<td>' + rowData.LawFirmName + '</td>'));*/
+    row.append($('<td>' + rowData.DateAdded + '</td>'));
+    row.append($('<td>' + rowData.SubEmail + '</td>'));
+    row.append($('<td>' + rowData.SubCellNum + '</td>'));
+    row.append($('<td>' + rowData.Comment + '</td>'));
+    row.append($("<td><span class='badge badge-danger'>Declined</span></td>"));
+
+    $("#ticketsTableDF tbody").append(row);
+}
+
+</script>

@@ -1,0 +1,91 @@
+﻿@model IEnumerable<RCS_BackOffice.Models.InboxViewModel>
+
+<link rel="stylesheet"
+      href="https://cdn.datatables.net/1.10.24/css/jquery.dataTables.min.css" />
+
+<h3>Inbox</h3>
+
+<table id="InboxTable" class="table table-bordered table-striped">
+
+    <thead style="background:#245DAA;color:white;">
+        <tr>
+            <th>RCS Number</th>
+            <th>Sender</th>
+            <th>Message</th>
+            <th>Date</th>
+            <th>Status</th>
+       
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            bool isUnread =
+                item.ReadStatus == "Unread"
+                || item.ReadStatus == null;
+
+            <tr style="@(isUnread ? "font-weight:bold;background-color:#f5f9ff;" : "")">
+
+                <td>
+                    <a href="/BackOffice/OpenMessage?applicationNumber=@item.ApplicationNumber"
+                       style="@(isUnread ? "font-weight:bold;" : "")">
+                        @item.ApplicationNumber
+                    </a>
+                </td>
+
+                <td>@item.Sender</td>
+
+                <td>
+                    @(item.Message.Length > 80
+                    ? item.Message.Substring(0, 80) + "..."
+                    : item.Message)
+                </td>
+
+                <td>
+                    @(item.TimeStamp.HasValue
+                    ? item.TimeStamp.Value.ToString("yyyy-MM-dd HH:mm")
+                    : "")
+                </td>
+
+                <td>
+                    @if (isUnread)
+                    {
+                        <span class="badge badge-danger">
+                            Unread
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge badge-success">
+                            Read
+                        </span>
+                    }
+                </td>
+
+               
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+<script src="~/assets/jquery.min.js"></script>
+
+<script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+
+        $('#InboxTable').DataTable({
+            "pageLength": 10,
+            "ordering": true,
+            "searching": true,
+            "lengthMenu": [5, 10, 20, 50]
+        });
+
+    });
+</script>

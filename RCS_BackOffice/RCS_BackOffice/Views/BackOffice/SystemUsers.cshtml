@@ -1,0 +1,721 @@
+﻿
+@{
+    ViewBag.Title = "SystemUsers";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<style>
+    .headCol {
+        color: #00a8df;
+    }
+</style>
+<div class="row">
+    <div class="col-md-2">
+        <div class="dt-buttons text-right ">
+            <button type="button" id="btnNewUsers" class="d-flex btn btn-info btn-md btn-block">
+                + Add User
+            </button>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="dt-buttons text-right ">
+            <a href="/BackOffice/SystemUsersCurator"><button type="button" id="addingMessage" class="d-flex btn btn-info btn-md pull-right">+ Manage Curators</button></a>
+        </div>
+    </div>
+</div>
+    </p>
+<table id="addedUsers" class="table table-md mb-0 table-striped table-bordered">
+    <thead style="background: #245DAA; color: #ffffff;">
+        <tr>
+            <!--th>No.</th-->
+            <th>User Role</th>
+            <th>Last Name</th>
+            <th>First Name</th>
+            <th>User Name</th>
+            <!--th>Cell No</th-->
+            <th>Email Address</th>
+            <th>Service No</th>
+            <!--th>Assigned To</th-->
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody class="list">
+        <tr></tr>
+    </tbody>
+</table>
+<div id="dfaultModal" class="modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title headCol"><center>Create New Sub-User Account</center></h5>
+            </div>
+            <!-- /.modal-header -->
+            <form id="createUserform" data-parsley-required-message="<span class='badge badge-danger'>This value is required</span>">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label><b>Sub-User Details</b></label>
+                        <br>
+                        <div class="form-row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <font color="red">*</font><label> Service No</label>
+                                    <input type="text" id="ServiceNumber" name="ServiceNumber" data-parsley-group="createUserformV" required="" onkeypress="return blockSpecialChar(event)" data-parsley-minlength="7" maxlength="7" data-parsley-maxlength="7" data-parsley-minlength="7" data-parsley-type="digits" onkeyup="this.value = this.value.replace(/[^0-9]/, '')" class="form-control" placeholder="Service No">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="sel2">
+                                        <font color="red">*</font> Select User Role
+                                    </label> <select class="custom-select" id="subUsersRole" data-parsley-group="createUserformV" required="">
+                                        <option value="">Select User Role</option>
+
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <font color="red">*</font><label> Email Address</label>
+                                    <input type="text" id="servEmail" name="servEmail" data-parsley-type="email" data-parsley-group="createUserformV" required="" class="form-control" placeholder="Email Address" />
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <font color="red">*</font><label> Last Name</label>
+                                    <input type="text" id="sLastName" name="sLastName" class="form-control" placeholder="Last Name" data-parsley-group="createUserformV" required="" data-parsley-pattern="^[a-zA-Z ]+$" onkeyup="this.value = this.value.replace(/[^a-z\s]/gi, '')" />
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <font color="red">*</font><label> First Name</label>
+                                    <input type="text" id="sFirstName" name="sFirstName" class="form-control" placeholder="First Name" data-parsley-group="createUserformV" required="" data-parsley-pattern="^[a-zA-Z ]+$" onkeyup="this.value = this.value.replace(/[^a-z\s]/gi, '')"  />
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <font color="red">* </font><label>Username</label>
+                                    <input type="text" id="sID" name="sID" class="form-control" data-parsley-group="createUserformV" required="" placeholder="Username" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /.form-group -->
+                </div>
+                <!-- /.modal-body -->
+                <div class="modal-footer">
+                    <!--id="updateSuperFirm"-->
+                    <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" id="cSubUser">
+                        Create
+                    </button>
+                    <button class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+                </div>
+            </form>
+            <!-- /.modal-footer -->
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div id="ManageModal" class="modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <form id="UpdateUsersform1" name="UpdateUsersform1" data-parsley-required-message="<span class='badge badge-danger'>This value is required</span>" data-validate="UpdateUsersformV1">
+
+                <div class="modal-header">
+                    <h5 class="modal-title headCol">Manage Users</h5>
+                </div><!-- /.modal-header -->
+                <div class="modal-body">
+                    <div class="form-group">
+                        <input type="hidden" id="getIdOfcur" value="">
+                        <label><b>Sub-User Details</b></label>
+                        <hr />
+                        <div class="AllFeildsToAppendForC">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label> Service No</label>
+                                        <input type="text" id="serviceNumberOfStaff" class="form-control" name="serviceNumberOfStaff" disabled>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="hidden" id="getiD2" value="">
+                                    <div class="form-group">
+                                        <label for="sel2">
+                                            <font color="red">*</font> Select User Role
+                                        </label> <select class="custom-select" id="rolesOfDep" data-parsley-group="UpdateUsersformV1" required="">
+                                            <option value="">Select User Role</option>
+
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col-sm-3">
+                                    <div class="input-highlight"></div>
+                                    <div class="form-group">
+                                        <font color="red">*</font><label> Email Address</label>
+                                        <input type="text" id="emailAdOfStaff" name="emailAdOfStaff" data-parsley-type="email" data-parsley-group="UpdateUsersformV1" required="" class="form-control" placeholder="Email Address" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label>Last Name</label>
+                                        <input type="text" id="lastNameOfStaff" name="lastNameOfStaff" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label> First Name</label>
+                                        <input type="text" id="firstNameOfStaff" name="firstNameOfStaff" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label>Username</label>
+                                        <input type="text" id="IDnoOfStaff" name="IDnoOfStaff" class="form-control" disabled readonly />
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                        </div>
+                    </div><!-- /.form-group -->
+                </div><!-- /.modal-body -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary waves-theme" id="updateSelectedSubForC">
+                        Update
+                    </button>
+                    <button type="button" class="btn btn-secondary waves-theme" data-dismiss="modal">Close</button>
+                </div><!-- /.modal-footer -->
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<script src="~/assets/jquery.min.js"></script>
+<!----SESSION---->
+<script src="~/assets/jquery.session.js"></script>
+<script src="~/assets/vendor/parsleyjs/parsley.min.js"></script>
+<script>
+    $(document).ready(function () {
+
+        $(document).on("click", "#updateSelectedSubForC", function () {
+
+            if (!$('#UpdateUsersform1').parsley().validate("UpdateUsersformV1")) {
+                return false;
+            }
+
+            $('#ManageModal').modal('hide');
+
+            var EmailAddress = $("#emailAdOfStaff").val();
+            var ServiceNo = $("#serviceNumberOfStaff").val();
+            var UserRole = $("#rolesOfDep option:selected").val();
+            var id = $('#getIdOfcur').val();
+            var lastName = $('#lastNameOfStaff').val();
+            var FirstName = $('#firstNameOfStaff').val();
+            var $username = $('#IDnoOfStaff').val();
+
+            HoldOn.open({
+                message: 'Loading..Please Wait',
+                textColor: "white"
+            });
+
+            $.ajax({
+                url: "@Url.Action("UpdateSystemUser11", "BackOffice")?EmailAddress=" + EmailAddress + "&UserRole=" + UserRole + "&id=" + id + "&ServiceNo=" + ServiceNo + "&LastName=" + lastName + "&Firstname=" + FirstName,
+                type: 'POST',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    if (response) {
+                        swal({
+                            title: "",
+                            text: "User Updated Successfully",
+                            icon: "success",
+                        }).then((willDelete) => {
+                            if (willDelete) {
+                                location.reload();
+
+                            } else {
+                                location.reload();
+                            }
+                        });
+                    }
+
+
+
+                },
+                error: function (xhr, status, error) {
+
+                    // handle any error here
+                    HoldOn.close();
+                    swal({
+                        title: "",
+                        text: "User Updated Successfully",
+                        icon: "success",
+                    }).then((willDelete) => {
+                        if (willDelete) {
+                            location.reload();
+
+                        } else {
+                            location.reload();
+                        }
+                    });
+                }
+
+
+            });
+
+            var ar = [];
+
+              // Trigger the displayAllApps AJAX request to get all applications
+            $.ajax({
+                url: "@Url.Action("displayAllApps", "BackOffice")?id=" + @Session["DepartmentID"],
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log("========response=========");
+                    console.log(response);
+
+                    // Check the response to filter and select the applications
+                    if (response.length > 0) {
+                        for (var i = 0; i < response.length; i++) {
+                            if (response[i].isArchived === false &&
+                                response[i].App_Status !== 'Deleted' &&
+                                response[i].App_Status !== 'Withdrawn' &&
+                                response[i].App_Status !== 'RCC Issued') {
+                                // Push the application number to the array
+                                ar.push({ ApplicationNumber: response[i].ApplicationNumber });
+                            }
+                        }
+
+                        if (ar.length >= 1) {
+                            var myObj = {
+                                "OverrideRequest": {
+                                    "ApplicationList": ar,
+
+                                     "Reassignee": '@Session["ServiceNo"].ToString()'
+                                }
+                            };
+
+                            console.log("==================");
+                            console.log("myr=" + escape(JSON.stringify(myObj)));
+
+                            var myr = JSON.stringify(myObj);
+
+                            $.ajax({
+                                url: "@Url.Action("OvrRRB", "BackOffice")",  // Use the URL without query string parameters
+                                type: 'POST',
+                                contentType: 'application/json;charset=utf-8',
+                                dataType: 'json',
+                                data: JSON.stringify({ myr: myr }),
+                                success: function (response) {
+                                    HoldOn.close();
+                                    console.log(response);
+                                    if (response) {
+                                        location.reload();
+                                    }
+                                },
+                                //error: function (xhr, status, error) {
+                                //    HoldOn.close();
+                                //    console.error("Error: " + error);
+                                //    swal({
+                                //        title: "Error",
+                                //        text: "An error occurred while processing the request.",
+                                //        icon: "error",
+                                //        dangerMode: false,
+                                //    });
+                                //}
+                            });
+
+
+                        } else {
+                            $('#pleaseWaitModal').modal('hide');
+                            swal({
+                                title: "Error: No valid application found.",
+                                text: "No applications found that can be sent back to the Round Robin.",
+                                icon: "error",
+                                dangerMode: false,
+                            });
+                        }
+                    }
+                    else {
+                        $('#pleaseWaitModal').modal('hide');
+                        swal({
+                            title: "Error: No applications found.",
+                            text: "There are no applications to process.",
+                            icon: "error",
+                            dangerMode: false,
+                        });
+                    }
+                }
+            });
+        });
+
+        $("#ServiceNumber").focusout(function () {
+            var username = $("#ServiceNumber").val();
+            $.ajax({
+                url: "@Url.Action("CheckServiceNumber", "BackOffice")?ServiceNumber=" + username,
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    if (typeof response != 'undefined') {
+
+                        $("#sLastName").val(response.SURNAME);
+                        $("#sFirstName").val(response.FIRSTNAME);
+                        $("#sID").val(response.USERID);
+                        $("#ServiceNumber").val(response.SERVICENO);
+                        $("#servEmail").val(response.EMAIL)
+                    } else {
+                        alert("Incorrect Service Number");
+                    }
+                }
+            });
+
+        });
+
+    $('#btnNewUsers').click(function () {
+       $('#createUserform').parsley().destroy();
+       $("#sLastName").val("");
+       $("#sFirstName").val("");
+       $("#sID").val("");
+       $("#ServiceNumber").val("");
+        $("#servEmail").val("");
+        $("#subUsersRole").prop('selectedIndex', 0);
+   $('#dfaultModal').modal('show');
+});
+
+    $(document).on("click", "#cSubUser", function () {
+
+        if (!$('#createUserform').parsley().validate("createUserformV")) {
+            return false;
+        }
+
+        var LName = $("#sLastName").val();
+        var FName = $("#sFirstName").val();
+        var IdNo = $("#sID").val();
+        var NetID = "00100";
+        var sNo = $("#ServiceNumber").val();
+        var servCell = "0000000000";
+        var servEmail = $("#servEmail").val();
+        var Role = $("#subUsersRole option:selected").val();
+        var dpid = '@Session["DepartmentID"]';
+        var dabbr = '@Session["DepartmentName"]';
+        var Username = FName + "." + LName;
+        var optVal = $("#subUsersRole option:selected").val();
+
+        if (LName.length >= 2 && FName.length >= 2 && IdNo.length >= 2 && sNo.length >= 2 && (optVal != 0) && (servEmail.length > 3) && (validateEmail(servEmail))) {
+
+            HoldOn.open({
+                message: 'Loading..Please Wait',
+                textColor: "white"
+            });
+
+            $.ajax({
+                url: "@Url.Action("AddBOuser", "BackOffice")?sLN=" + LName + "&sFN=" + FName + "&sID=" + IdNo + "&NID=" + NetID + "&SNO=" + sNo + "&Cell=" + servCell + "&Email=" + servEmail + "&DIP=" + dpid + "&UserRole=" + Role + "&dabbr=" + dabbr,
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+
+                   // Check if response contains different error messages
+                    if (response.includes("User Not Added") || !response.includes("Successfully")) {
+                        let errorMessage = "";
+
+                        if (response.includes("Service number already exists") || response.includes("Service Number Already exists")) {
+                            errorMessage = "Service Number already exists in the system";
+                        }
+                        else if (response.includes("Email address already exists")) {
+                            errorMessage = "Email address already exists in the system";
+                        }
+                        else if (response.includes("ID number already exists") || response.includes("Username already exists")) {
+                            errorMessage = "Username already exists in the system";
+                        }
+                        else if (response.includes("Temp user not found")) {
+                            errorMessage = "Temporary user record not found. Please contact support.";
+                        }
+                        else if (response.includes("Failed to create temp user")) {
+                            errorMessage = "Failed to create user account. Please try again.";
+                        }
+                        else if (response.includes("User Not Added") && response.includes("ServiceNo")) {
+                            errorMessage = "Service Number already exists";
+                        }
+                        else {
+                            errorMessage = "An error occurred while adding the user. Please try again.";
+                        }
+
+                    
+                        swal({
+                            title: "Error",
+                            text: errorMessage,
+                            icon: "error",
+                            button: "OK"
+                        });
+                    } else {
+                        swal({
+                            title: "",
+                            text: "User Added Successfully",
+                            icon: "success",
+                            }).then((willDelete) => {
+                                if (willDelete) {
+                                    location.reload();
+
+                                } else {
+                                    location.reload();
+                                }
+                            });
+                    }
+                }
+            });
+
+        } else {
+            swal({
+                title: "",
+                text: "Please Fill All Details",
+                icon: "error",
+                buttons: true,
+                dangerMode: false,
+            });
+        }
+
+    });
+
+            //load Roles
+var DepartmentName = '@Session["DepartmentName"]';
+
+$.ajax({
+    url: '/BackOffice/GetUserRoles?departmentName=' + encodeURIComponent(DepartmentName),
+    method: 'GET',
+    success: function (data) {
+        var $rolesOfDep = $('#rolesOfDep');
+        var $subUsersRole = $('#subUsersRole');
+        $.each(data, function (i, role) {
+
+            $rolesOfDep.append($('<option>', {
+                value: role.Name,
+                text: role.Name
+            }));
+
+            $subUsersRole.append($('<option>', {
+                value: role.Name,
+                text: role.Name
+            }));
+        });
+    },
+    error: function () {
+        alert('Failed to load roles');
+    }
+});
+        //end Load Roles
+
+
+
+ HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+ });
+
+        $.ajax({
+                url: "@Url.Action("GetSubUsersByID", "BackOffice")?DPID=" + @Session["DepartmentID"],
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                   // alert(response);
+                    if (response.length > 0) {
+
+                        for (var i = 0; i < response.length; i++) {
+                            drawSearchAddressRow(response[i], i);
+                            //alert(response[i]);
+                        }
+                        $("#addedUsers").fancyTable({
+                            sortColumn: 0,
+                            sortable: true,
+                            perPage: 7,
+                            pagination: true, // default: false
+                            paginationClass: "btnTBC btn-lightTBC",
+                            paginationClassActive: "activeTBC",
+                            searchable: true,
+                            globalSearch: true
+                        });
+                    }
+          }
+        });
+
+
+$(document).on("click", ".user-update", function () {
+
+            $('#UpdateUsersform1').parsley().destroy();
+
+    var idOfBoStaff = $(this).attr("id");
+    $('#getIdOfcur').val(idOfBoStaff);
+
+
+            $.ajax({
+                url: "@Url.Action("SystemUserDetails", "BackOffice")?id=" + idOfBoStaff,
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (data) {
+                    HoldOn.close();
+                    console.log(data);
+
+
+                    $('#lastNameOfStaff').val("");
+                    $('#getiD2').val(" ");
+                    $('#firstNameOfStaff').val("");
+                    $('#IDnoOfStaff').val("");
+                    $('#CellNoOfStaff').val("");
+                    $('#serviceNumberOfStaff').val("");
+                    $('#emailAdOfStaff').val("");
+                    $('#getiD3').val("");
+
+                    var su1 = data[0].UserRole;
+                    var su2 = data[0].LastName;
+                    var su3 = data[0].FirstName;
+                    var su4 = data[0].IDNo;
+                    var su5 = data[0].CellNo;
+                    var su6 = data[0].EmailAddress;
+                    var su7 = data[0].ServiceNo;
+                    var su8 = data[0].DepartmentID;
+
+
+                    $('#lastNameOfStaff').val(data[0].LastName);
+                    $('#getiD2').val(data[0].UserRole);
+                    $('#firstNameOfStaff').val(data[0].FirstName);
+                    $('#IDnoOfStaff').val(data[0].Username);
+
+                    $('#serviceNumberOfStaff').val(data[0].ServiceNo);
+
+                    $('#emailAdOfStaff').val(data[0].EmailAddress);
+
+                    $('#getiD3').val(data[0].DepartmentID);
+                    $('#rolesOfDep').val(data[0].UserRole);
+
+                    $('#ManageModal').modal('show');
+          }
+        });
+    });
+});
+    function drawSearchAddressRow(rowData, i) {
+
+        const email = rowData.EmailAddress;
+        let username = "";
+
+        if (email) {
+            username = email.substring(0, email.indexOf("@@"));
+        }
+        var row = $("<tr />")
+        $("#addedUsers").append(row);
+        row.append($("<td>" + rowData.UserRole + "</td>"));
+        row.append($("<td>" + rowData.LastName + "</td>"));
+        row.append($("<td>" + rowData.FirstName + "</td>"));
+        row.append($("<td>" + username + "</td>"));
+        //row.append($("<td>" + rowData.CellNo + "</td>"));
+        row.append($("<td>" + rowData.EmailAddress + "</td>"));
+        row.append($("<td>" + rowData.ServiceNo + "</td>"));
+        row.append($('<td><button id="' + rowData.id + '" value = "' + rowData.EmailAddress + ',' + rowData.UserRole + ' " class="btn btn-sm btn-primary waves-effect waves-light modal-trigger user-update" style="color:white;" data-toggle="modal" data-target="#ManageModal" e)">Update</button>' +
+            '&nbsp;&nbsp;<button id="' + rowData.id + '" data-id="' + rowData.ServiceNo+'" class="btn btn-sm btn-danger waves-effect waves-light modal-trigger user-delete" style="color:white;">Delete</button></td>'));
+	//onclick='addAddress("+rowData.GISId+")'
+    }
+
+    $(document).on("click", ".user-delete", function () {
+        var id = $(this).attr("id");
+        var serviceNo = $(this).data("id");
+
+        HoldOn.open({
+            message: 'Checking applications..Please Wait',
+            textColor: "white"
+        });
+
+         $.ajax({
+             url: "@Url.Action("CheckUserApplications", "BackOffice")?serviceNo=" + serviceNo,
+             type: 'GET',
+             contentType: 'application/json;charset=utf-8',
+             dataType: 'json',
+             success: function (response) {
+                 HoldOn.close();
+                 console.log("******");
+                 console.log(response);
+                 if (response.length > 0) {
+                     swal({
+                         title: "Warning",
+                         text: "Please Re-allocate all applications assigned to this user before delete.",
+                         icon: "warning",
+                         //buttons: true,
+                         //dangerMode: false,
+                     })
+                 } else {
+                     swal({
+                           title: "Are you sure you want to delete this User?",
+                           text: "",
+                           icon: "warning",
+                           buttons: true,
+                           buttons: ['NO', 'YES'],
+                           dangerMode: true,
+                       })
+                       .then((willDelete) => {
+                         if (willDelete) {
+
+                             HoldOn.open({
+                                 message: 'Loading..Please Wait',
+                                 textColor: "white"
+                             });
+
+                             $.ajax({
+                                     url: "@Url.Action("DeleteSubUsersByID", "BackOffice")?id=" + id,
+                                     type: 'GET',
+                                     contentType: 'application/json;charset=utf-8',
+                                     dataType: 'json',
+                                     success: function (response) {
+                                         HoldOn.close();
+                                         console.log(response);
+                                         swal({
+                                             title: "",
+                                             text: "User Deleted Successfully",
+                                             icon: "success",
+                                         }).then((willDelete) => {
+                                             if (willDelete) {
+                                                 location.reload();
+
+                                             } else {
+                                                 location.reload();
+                                             }
+                                         });
+                                     }
+                             });
+
+                         } else {
+                             swal.close();
+                         }
+                     });
+                 }
+
+
+              },
+              error: function (error) {
+                  console.log(error);
+                  HoldOn.close();
+              }
+         });
+
+    });
+
+ function validateEmail($email) {
+  var emailReg = /^([\w-\.]+@@([\w-]+\.)+[\w-]{2,4})?$/;
+  return emailReg.test( $email );
+}
+
+</script>
+
+

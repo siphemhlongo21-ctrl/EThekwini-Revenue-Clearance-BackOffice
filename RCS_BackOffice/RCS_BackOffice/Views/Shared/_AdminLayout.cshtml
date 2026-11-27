@@ -1,0 +1,2879 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><!-- End Required meta tags -->
+    <!-- Begin SEO tag -->
+    <title> RCS </title>
+    <meta property="og:title" content="Dashboard">
+    <meta name="author" content="Beni Arisandi">
+    <meta property="og:locale" content="en_US">
+    <meta name="description" content="Responsive admin theme build on top of Bootstrap 4">
+    <meta property="og:description" content="Responsive admin theme build on top of Bootstrap 4">
+    <link rel="canonical" href="index.htm">
+    <meta property="og:url" content="https://uselooper.com">
+    <meta property="og:site_name" content="Looper - Bootstrap 4 Admin Theme">
+    <style>
+
+        .btn-lightTBC :not(:disabled):not(.disabled).activeTBC, .btn-light:not(:disabled):not(.disabled):activeTBC, .show > .btn-light.dropdown-toggle {
+            color: #212529 !Important;
+            background-color: #dae0e5 !Important;
+            border-color: black !important;
+        }
+
+        .activeTBC {
+            color: #212529 !Important;
+            background-color: #dae0e5 !Important;
+            border-color: black !important;
+        }
+
+        .btnTBC :not(:disabled):not(.disabled) {
+            cursor: pointer;
+        }
+
+        .btn-lightTBC :hover {
+            color: #212529 !Important;
+            background-color: #e2e6ea !Important;
+            border-color: #fff !Important;
+        }
+
+        .btnTBC :focus, .btnTBC :hover {
+            text-decoration: none;
+        }
+
+        .btn-lightTBC {
+            color: #fff !important;
+            background-color: #4681e2;
+            border-color: transparent !important;
+        }
+
+        .btnTBC {
+            display: inline-block;
+            font-weight: 400;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: middle;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            border: 1px solid transparent;
+            border-top-color: transparent;
+            border-right-color: transparent;
+            border-bottom-color: transparent;
+            border-left-color: transparent;
+            padding: .375rem .75rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            border-radius: .25rem;
+            transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+        }
+
+        .modal-bottom .modal-dialog {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 100% !important;
+            margin: 0;
+        }
+
+            .modal-bottom .modal-dialog .modal-content {
+                border-radius: 0.3rem 0.3rem 0 0;
+            }
+
+        .modal-p-bottom .modal-dialog {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 100% !important;
+            margin: 0;
+            transform: translateY(100%) !important;
+        }
+
+            .modal-p-bottom .modal-dialog .modal-content {
+                border-radius: 0.3rem 0.3rem 0 0;
+            }
+
+        .modal-p-bottom.show {
+            overflow: hidden;
+        }
+
+            .modal-p-bottom.show .modal-dialog {
+                transform: translateY(0%) !important;
+                min-height: 80px;
+            }
+
+        .highnote {
+            background-color: #ff5959;
+            border-radius: 3px;
+            font-size: 14px;
+            font-weight: 400;
+            font-style: italic;
+            display: block;
+        }
+
+        .modal {
+            overflow: auto !important;
+        }
+
+        .buttontext {
+            width: 95px;
+            overflow: hidden;
+            white-space: nowrap;
+            display: block;
+            text-overflow: ellipsis;
+        }
+
+        .headCol {
+            color: #00a8df;
+        }
+    </style>
+    <link href="~/assets/datatables.min.css" rel="stylesheet" />
+    <script type="application/ld+json">
+        {
+        "name": "Looper - Bootstrap 4 Admin Theme",
+        "description": "Responsive admin theme build on top of Bootstrap 4",
+        "author":
+        {
+        "@@type": "Person",
+        "name": "Beni Arisandi"
+        },
+        "@@type": "WebSite",
+        "url": "",
+        "headline": "Dashboard",
+        "@@context": "http://schema.org"
+        }
+    </script><!-- End SEO tag -->
+    <!-- FAVICONS -->
+    <link rel="apple-touch-icon" sizes="144x144" href="/assets\apple-touch-icon.png">
+    <link rel="shortcut icon" href="/assets\ethekwini_ico.ico">
+    <meta name="theme-color" content="#3063A0"><!-- End FAVICONS -->
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css?family=Fira+Sans:400,500,600" rel="stylesheet"><!-- End GOOGLE FONT -->
+    <!-- BEGIN PLUGINS STYLES -->
+    <link rel="stylesheet" href="/assets\vendor\open-iconic\font\css\open-iconic-bootstrap.min.css">
+    <link rel="stylesheet" href="/assets\vendor\fortawesome\fontawesome-free\css\all.min.css">
+    <link rel="stylesheet" href="/assets\vendor\flatpickr\flatpickr.min.css"><!-- END PLUGINS STYLES -->
+    <!-- BEGIN THEME STYLES -->
+    <link rel="stylesheet" href="/assets\stylesheets\theme.min.css" data-skin="default">
+    <link rel="stylesheet" href="/assets\stylesheets\theme-dark.min.css" data-skin="dark">
+    <link rel="stylesheet" href="/assets\stylesheets\custom.css">
+    <link href="~/assets/HoldOn.min.css" rel="stylesheet" />
+    <link href="~/assets/alert.min.css" rel="stylesheet" />
+    <script>
+        var skin = localStorage.getItem('skin') || 'default';
+        var disabledSkinStylesheet = document.querySelector('link[data-skin]:not([data-skin="' + skin + '"])');
+        // Disable unused skin immediately
+        disabledSkinStylesheet.setAttribute('rel', '');
+        disabledSkinStylesheet.setAttribute('disabled', true);
+        // add loading class to html immediately
+        document.querySelector('html').classList.add('loading');</script><!-- END THEME STYLES -->
+</head>
+
+
+<body>
+    <!-- .app -->
+    <div class="app">
+        <!--[if lt IE 10]>
+        <div class="page-message" role="alert">You are using an <strong>outdated</strong> browser. Please <a class="alert-link" href="http://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</div>
+        <![endif]-->
+        <!-- .app-header -->
+        <header class="app-header app-header-dark">
+            <!-- .top-bar -->
+            <div class="top-bar">
+                <!-- .top-bar-brand -->
+                <div class="top-bar-brand">
+                    <!-- toggle aside menu -->
+                    <!-- /toggle aside menu -->
+                    <img src="~/assets/images/logo.png" style="width: 23%;">
+                    <h2>RCS BO</h2>
+                </div><!-- /.top-bar-brand -->
+                <!-- .top-bar-list -->
+                <div class="top-bar-list">
+                    <!-- .top-bar-item -->
+                    <!-- /.top-bar-item -->
+                    <!-- .top-bar-item -->
+                    <div class="top-bar-item top-bar-item-full">
+                        <!-- .top-bar-search -->
+                    </div><!-- /.top-bar-item -->
+                    <!-- .top-bar-item -->
+                    <div class="top-bar-item top-bar-item-right px-0 d-none d-sm-flex">
+                        <!-- .nav -->
+                        <ul class="header-nav nav">
+                            <li class="nav-item dropdown">
+
+                                <a class="nav-link"
+                                   href="/BackOffice/Inbox">
+
+                                    <i class="fa fa-envelope"></i>
+
+                                    Inbox
+
+                                    <span id="inboxBadge"
+                                          class="badge badge-danger">
+                                        0
+                                    </span>
+
+                                </a>
+
+                            </li>
+                            <!--<li class="nav-item dropdown has-notified">
+                                <a class="nav-link" href="#" aria-haspopup="true" aria-expanded="false"><span class="oi oi-bell"></span></a>--> <!-- .dropdown-menu -->
+                            <!--</li>--><!-- /.nav-item -->
+                            <!-- .nav-item -->
+                            <li class="nav-item dropdown header-nav-dropdown">
+                                <a class="nav-link" href="#" aria-haspopup="true" aria-expanded="false" id="logoutID"><button class="btn btn-secondary btn-sm" type="button"><span class="oi oi-account-logout"></span> Logout</button></a>
+                                <!-- .dropdown-menu -->
+                            </li><!-- /.nav-item -->
+                        </ul><!-- /.nav -->
+                        @if (Session["DepartmentName"] != null)
+                        {
+                            <div class="dropdown d-none d-md-flex">
+                                <button class="btn-account" type="button" aria-haspopup="true" aria-expanded="false" style="pointer-events:none;">
+                                    <span class="account-summary pr-lg-4 d-none d-lg-block">
+                                        <span class="account-name">@Session["FirstName"] @Session["LastName"]</span> <span class="account-description">@Session["Role"]</span>
+                                    </span>
+                                </button> <!-- .dropdown-menu -->
+                            </div><!-- /.btn-account -->
+                        }
+                        else
+                        {
+                            Session.Clear();
+                            //Session.Abondon();
+                            Response.Redirect("~/Account/Index");
+                        }
+                    </div><!-- /.top-bar-item -->
+                </div><!-- /.top-bar-list -->
+            </div><!-- /.top-bar -->
+        </header><!-- /.app-header -->
+        <!-- .app-aside -->
+        <aside class="app-aside app-aside-expand-md app-aside-light">
+            <!-- .aside-content -->
+            <div class="aside-content">
+                <!-- .aside-header -->
+                <header class="aside-header d-block d-md-none">
+                    <!-- .btn-account -->
+                    <button class="btn-account" type="button" data-toggle="collapse" data-target="#dropdown-aside"><span class="user-avatar user-avatar-lg"><img src="/assets\images\avatars\profile.jpg" alt=""></span> <span class="account-icon"><span class="fa fa-caret-down fa-lg"></span></span> <span class="account-summary"><span class="account-name">Beni Arisandi</span> <span class="account-description">Marketing Manager</span></span></button> <!-- /.btn-account -->
+                    <!-- .dropdown-aside -->
+                    <div id="dropdown-aside" class="dropdown-aside collapse">
+                        <!-- dropdown-items -->
+                        <div class="pb-3">
+                            <a class="dropdown-item" href="user-profile.html"><span class="dropdown-icon oi oi-person"></span> Profile</a> <a class="dropdown-item" href="auth-signin-v1.html"><span class="dropdown-icon oi oi-account-logout"></span> Logout</a>
+                            <div class="dropdown-divider"></div><a class="dropdown-item" href="#">Help Center</a> <a class="dropdown-item" href="#">Ask Forum</a> <a class="dropdown-item" href="#">Keyboard Shortcuts</a>
+                        </div><!-- /dropdown-items -->
+                    </div><!-- /.dropdown-aside -->
+                </header><!-- /.aside-header -->
+                <!-- .aside-menu -->
+                <div class="aside-menu overflow-hidden">
+                    <!-- .stacked-menu -->
+                    <nav id="stacked-menu" class="stacked-menu">
+                        <!-- .menu -->
+                        @if (Session["Role"] != null)
+                        {
+                            if (Session["Role"].ToString().Equals("supervisor", StringComparison.OrdinalIgnoreCase) ||
+                                Session["Role"].ToString().Equals("Manager", StringComparison.OrdinalIgnoreCase) ||
+                                Session["Role"].ToString().Equals("Controllers", StringComparison.OrdinalIgnoreCase)
+
+                                )
+                            {
+                                <ul class="menu">
+                                    <li class="menu-item" id="adminozInboxItem">
+                                        <a href="/BackOffice/Dashboard" class="menu-link"><span class="menu-icon fas fa-inbox"></span> <span class="menu-text">Inbox</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="assessmentdashItem">
+                                        <a href="/BackOffice/AssesmentDash" class="menu-link"><span class="menu-icon fa fa-clipboard"></span> <span class="menu-text">Assessment</span></a>
+                                    </li><!-- /.menu-item -->
+
+                                    <li class="menu-item" id="issuedrccItem">
+                                        <a href="/BackOffice/IssuedRcc" class="menu-link"><span class="menu-icon fa fa-check-square"></span> <span class="menu-text">Issued RCCs</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="boreassignItem">
+                                        <a href="/BackOffice/BOReAssign" class="menu-link"><span class="menu-icon fa fa-clipboard"></span> <span class="menu-text">Re-Allocate Applications</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="manageroundrobinItem">
+                                        <a href="/BackOffice/ManageRoundRobin" class="menu-link"><span class="menu-icon fa fa-clipboard"></span> <span class="menu-text">Manage Round Robin</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item">
+                                        <a href="/RoundRobinExclusionsReasons/Index" class="menu-link"><span class="menu-icon fa fa-clipboard"></span> <span class="menu-text">Manage Leave Reasons</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="systemusersItem">
+                                        <a href="/BackOffice/SystemUsers" class="menu-link"><span class="menu-icon fa fa-clipboard"></span> <span class="menu-text">System Users</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="readonlyviewItem">
+                                        <a href="/BackOffice/ReadOnlyView" class="menu-link"><span class="menu-icon fa fa-clipboard"></span> <span class="menu-text">View All Applications</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="archiveviewItem">
+                                        <a href="/BackOffice/ArchivedView" class="menu-link"><span class="menu-icon fa fa-archive"></span> <span class="menu-text">Archived Applications</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="verifylawfirmItem">
+                                        <a href="/BackOffice/VerifyLawFirm" class="menu-link"><span class="menu-icon fa fa-gavel"></span> <span class="menu-text">Verify Law Firm</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="verifiedlawfirmItem">
+                                        <a href="/BackOffice/VerifiedLawFirm" class="menu-link"><span class="menu-icon fa fa-check"></span> <span class="menu-text">Verified Law Firm</span></a>
+                                    </li>
+
+                                    <li class="menu-item" id="deletedfirms">
+                                        <a href="/BackOffice/DeletedLawFirm" class="menu-link"><span class="menu-icon fa fa-trash"></span> <span class="menu-text">Deleted Law Firm</span></a>
+                                    </li>
+                                    <li class="menu-item" id="declined">
+                                        <a href="/BackOffice/Declined" class="menu-link"><span class="menu-icon fa fa-ban"></span> <span class="menu-text">Declined Law Firm</span></a>
+                                    </li>
+                                    <!-- /.menu-item -->
+                                </ul><!-- /.menu -->
+                            }
+                            else if (
+                                Session["Role"].ToString().Equals("Principal Clerk", StringComparison.OrdinalIgnoreCase) ||
+                                Session["Role"].ToString().Equals("Clerk", StringComparison.OrdinalIgnoreCase)
+
+                                )
+                            {
+                                <ul class="menu">
+                                    <li class="menu-item" id="adminozInboxItem">
+                                        <a href="/BackOffice/Dashboard" class="menu-link"><span class="menu-icon fas fa-inbox"></span> <span class="menu-text">Inbox</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="assessmentdashItem">
+                                        <a href="/BackOffice/AssesmentDash" class="menu-link"><span class="menu-icon fa fa-clipboard"></span> <span class="menu-text">Assessment</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="verifiedlawfirmItem">
+                                        <a href="/BackOffice/VerifiedLawFirm" class="menu-link"><span class="menu-icon fa fa-check"></span> <span class="menu-text">Verified Law Firm</span></a>
+                                    </li>
+                                    <li class="menu-item" id="declined">
+                                        <a href="/BackOffice/Declined" class="menu-link"><span class="menu-icon fa fa-ban"></span> <span class="menu-text">Declined Law Firm</span></a>
+                                    </li>
+                                    <li class="menu-item" id="verifylawfirmItem">
+                                        <a href="/BackOffice/VerifyLawFirm" class="menu-link"><span class="menu-icon fa fa-gavel"></span> <span class="menu-text">Verify Law Firm</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <!-- /.menu-item -->
+                                    <li class="menu-item" id="issuedrccItem">
+                                        <a href="/BackOffice/IssuedRcc" class="menu-link"><span class="menu-icon fa fa-check-square"></span> <span class="menu-text">Issued RCCs</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="readonlyviewItem">
+                                        <a href="/BackOffice/ReadOnlyView" class="menu-link"><span class="menu-icon fa fa-clipboard"></span> <span class="menu-text">View All Applications</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="archiveviewItem">
+                                        <a href="/BackOffice/ArchivedView" class="menu-link"><span class="menu-icon fa fa-archive"></span> <span class="menu-text">Archived Applications</span></a>
+                                    </li><!-- /.menu-item -->
+                                </ul><!-- /.menu -->
+                            }
+                            else if (Session["Role"].ToString().Equals("View Only", StringComparison.OrdinalIgnoreCase))
+                            {
+                                <ul class="menu">
+                                    <li class="menu-item" id="readonlyviewItem">
+                                        <a href="/BackOffice/ReadOnlyView" class="menu-link"><span class="menu-icon fa fa-clipboard"></span> <span class="menu-text">View All Applications</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="assessmentdashItem">
+                                        <a href="/BackOffice/AssesmentDash" class="menu-link"><span class="menu-icon fa fa-clipboard"></span> <span class="menu-text">Assessment</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="archiveviewItem">
+                                        <a href="/BackOffice/ArchivedView" class="menu-link"><span class="menu-icon fa fa-archive"></span> <span class="menu-text">Archived Applications</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="issuedrccItem">
+                                        <a href="/BackOffice/IssuedRcc" class="menu-link"><span class="menu-icon fa fa-check-square"></span> <span class="menu-text">Issued RCCs</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="verifylawfirmItem">
+                                        <a href="/BackOffice/VerifyLawFirm" class="menu-link"><span class="menu-icon fa fa-gavel"></span> <span class="menu-text">Verify Law Firm</span></a>
+                                    </li><!-- /.menu-item -->
+                                    <li class="menu-item" id="verifiedlawfirmItem">
+                                        <a href="/BackOffice/VerifiedLawFirm" class="menu-link"><span class="menu-icon fa fa-gavel"></span> <span class="menu-text">Verified Law Firm</span></a>
+                                    </li><!-- /.menu-item -->
+                                </ul><!-- /.menu -->
+                            }
+                        }
+                    </nav><!-- /.stacked-menu -->
+                </div><!-- /.aside-menu -->
+
+            </div><!-- /.aside-content -->
+        </aside><!-- /.app-aside -->
+        <!-- .app-main -->
+        <main class="app-main">
+            <!-- .wrapper -->
+            <div class="wrapper">
+                <!-- .page -->
+                <div class="page">
+                    <!-- .page-inner -->
+                    <div class="page-inner">
+                        @RenderBody()
+                    </div><!-- /.page-inner -->
+                </div><!-- /.page -->
+            </div><!-- .app-footer -->
+            <center><img src="~/assets/images/eThekwini_footer.jpg" style="width: 60%;" /></center>
+            <footer class="app-footer">
+                This site is best viewed in Firefox, Chrome and Edge.
+                @*<ul class="list-inline">
+                        <li class="list-inline-item">
+                            <a class="text-muted" href="#">Support</a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a class="text-muted" href="#">Help Center</a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a class="text-muted" href="#">Privacy</a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a class="text-muted" href="#">Terms of Service</a>
+                        </li>
+                    </ul>*@
+
+            </footer><!-- /.app-footer -->
+            <!-- /.wrapper -->
+        </main><!-- /.app-main -->
+    </div><!-- /.app -->
+    <!-- BEGIN BASE JS -->
+    <!-- Modal -->
+    <div class="modal fade modal-p-bottom" id="bottomSheetModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body py-5" style="padding-bottom: 0.2rem !important; padding-top: 1rem !important;">
+                    <div class="form-group row">
+                        <div class="card-body">
+                            <!-- example block -->
+                            <input type="hidden" id="applicationNumber_">
+                            <input type="hidden" id="applicationID_">
+                            <input type="hidden" id="attorneyname_">
+                            <input type="hidden" id="attorneyemail_">
+
+                            <input type="hidden" id="erfdesc_">
+                            <input type="hidden" id="rateno_">
+                            <input type="hidden" id="assignedto_">
+
+                            <div class="el-example" id="moreBottomSheet">
+                                <!--
+                                    <button type="button" class="btn btn-primary btn-lg" id="ManageQueries"><span class="menu-icon fa fa-file-text-o"></span><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Manage Queries</button>
+                                    <button type="button" class="btn btn-primary btn-lg" id="BoComms"><i class="fa fa-envelope" aria-hidden="true"></i> Email's to BO</button>
+                                    <button type="button" class="btn btn-primary btn-lg" id="ReAllocateApp"><i class="fa fa-undo" aria-hidden="true"></i> Reallocate</button>
+                                    <button type="button" class="btn btn-primary btn-lg" id="WithdrawApp"><i class="fa fa-minus-circle" aria-hidden="true"></i> Withdraw</button>
+                                    <button type="button" class="btn btn-primary btn-lg" id="DeleteApp"><i class="fa fa-trash" aria-hidden="true"></i> Delete</button>
+                                    <button type="button" class="btn btn-primary btn-lg" id="EmaliDApp"><i class="fa fa-envelope" aria-hidden="true"></i> Email's to Department</button>
+                                    <button type="button" class="btn btn-primary btn-lg" id="EmaliDApp"><i class="fa fa-list-alt" aria-hidden="true"></i> Continue Application</button>
+                                    <button type="button" class="btn btn-primary btn-lg" id="EmaliDApp"><i class="fa fa-list-alt" aria-hidden="true"></i> View Assessment Report</button>
+                                -->
+                            </div><!-- /example block -->
+                        </div><!-- /.card-body -->
+                    </div><!-- /.row -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="addUserEditModal" tabindex="-1" role="dialog" aria-labelledby="clientBillingEditModalLabel" aria-hidden="true">
+        <!-- .modal-dialog -->
+        <div class="modal-dialog  modal-xl" role="document">
+            <!-- .modal-content -->
+            <div class="modal-content">
+                <!-- .modal-header -->
+                <div class="modal-header">
+                    <h6 id="clientBillingEditModalLabel" class="modal-title inline-editable" style="font-size:24px;font-weight:bold;color:#4681e2;text-align:center;margin-bottom:-25px">
+                        <center>Create New User Account</center>
+                    </h6>
+                </div><!-- /.modal-header -->
+                <!-- .modal-body -->
+                <form id="mmform" name="mmform" data-parsley-required-message="<span class='badge badge-danger'>This value is required</span>" data-validate="addNewUserV">
+                    <div class="modal-body">
+                        <!-- .form-row -->
+                        <br />
+                        <label><b>User Details</b></label>
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ceCountry"><font color="red">*</font>User Role</label> <select id="subUserRole" data-parsley-group="addNewUserV" required="" class="custom-select d-block w-100">
+                                        <option value="">Select User Role</option>
+                                        <option value="Paralegal"> Paralegal </option>
+                                        <option value="Conveyancer"> Conveyancer </option>
+                                    </select>
+                                    <input type="hidden" id="subUserRoleData" value="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row" id="userFormId">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="ceCountry"><font color="red">*</font>Title</label> <select id="subUserTitle" data-parsley-group="addNewUserV" required="" class="custom-select d-block w-100">
+                                        <option value="">Select Title</option>
+                                        <option value="DR">Dr</option>
+                                        <option value="MISS">Miss</option>
+                                        <option value="MR">Mr</option>
+                                        <option value="MRS">Mrs</option>
+                                        <option value="MS">Ms</option>
+                                        <option value="PROF">Prof.</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="subUserLastName"><font color="red">*</font>Last Name</label> <input type="text" id="subUserLastName" name="subUserLastName" data-parsley-pattern="^[a-zA-Z]+$" data-parsley-group="addNewUserV" required="" class="form-control" placeholder="Last Name">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="subUserFirstName"><font color="red">*</font>First Name</label> <input type="text" id="subUserFirstName" name="subUserFirstName" data-parsley-pattern="^[a-zA-Z ]+$" data-parsley-group="addNewUserV" required="" class="form-control" placeholder="First Name">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="subUserId"><font color="red">*</font>ID Number</label> <input type="text" id="subUserId" name="subUserId" class="form-control" placeholder="ID Number" maxlength="13" data-parsley-maxlength="13" data-parsley-minlength="13" data-parsley-type="digits" onkeypress="return blockSpecialChar(event)" data-parsley-group="addNewUserV" required="" onkeyup="this.value = this.value.replace(/[^0-9]/, '')">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="subUserCell"><font color="red">*</font>Cell Number</label> <input type="text" required="" id="subUserCell" name="subUserCell" class="form-control" placeholder="Cell Number" data-parsley-type="digits" data-parsley-maxlength="10" data-parsley-minlength="10" data-parsley-group="addNewUserV" maxlength="10" onkeyup="this.value = this.value.replace(/[^0-9]/, '')">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="subUserWork"><font color="red">*</font>Work Number</label> <input type="text" required="" id="subUserWork" name="subUserWork" class="form-control" placeholder="Work Number" data-parsley-type="digits" data-parsley-maxlength="10" data-parsley-minlength="10" data-parsley-group="addNewUserV" maxlength="10" onkeyup="this.value = this.value.replace(/[^0-9]/, '')">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="subUserEmail"><font color="red">*</font>Email Address</label> <input type="text" id="subUserEmail" name="subUserEmail" class="form-control" placeholder="Email Address" onkeyup="ValidateEmail(this)" data-parsley-group="addNewUserV" data-parsley-type="email" required="">
+                                </div>
+                            </div>
+                            <div class="col-md-3" id="subUserComFccNo1">
+                                <div class="form-group">
+                                    <label for="subUserComFccNo"><font color="red">*</font>FFC Number</label> <input type="text" maxlength="5" data-parsley-type="digits" required="" id="subUserComFccNo" name="subUserComFccNo" class="form-control" placeholder="FFC No" onkeyup="this.value = this.value.replace(/[^0-9]/, '')">
+                                </div>
+                            </div>
+                        </div><!-- /.form-row -->
+                        <div class="row">
+                            <input type="hidden" id="GoToFirmChangeOrNot" />
+                        </div>
+                        <p />
+                        <div class="form-row" id="uploadFeatures">
+                            <div class="col-sm-4">
+                                <div class="custom-file">
+                                    <input class="custom-file-input" id="sortpictureX" type="file" name="sortpic" />
+                                    <label class="custom-file-label" for="sortpictureX"> Select file</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                            </div>
+                            <div class="col-sm-4">
+                                <button type="button" class="btn btn-sm btn-success" id="uploadBOATTX">Upload</button>
+                            </div>
+                        </div>
+                        <div class="row" id="uploadFeaturesGrid">
+                            <div class="col-sm-12">
+                                <hr />
+                                <table id="fileTableX" class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Document</th>
+                                            <th>View</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div><!-- /.modal-body -->
+                    <!-- .modal-footer -->
+                    <div class="modal-footer">
+                        <button type="button" id="createSubUser" data-validate="addNewUserV" class="btn btn-primary">Create</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div><!-- /.modal-footer -->
+                </form>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="ManageUserEditModal" tabindex="-1" role="dialog" aria-labelledby="clientBillingEditModalLabel" aria-hidden="true">
+        <!-- .modal-dialog -->
+        <div class="modal-dialog modal-xl" role="document">
+            <!-- .modal-content -->
+            <div class="modal-content">
+                <form id="mUv" data-parsley-required-message="<span class='badge badge-danger'>This value is required</span>" data-validate="ManageUserModalV">
+                    <!-- .modal-header -->
+                    <div class="modal-header">
+                        <h6 id="clientBillingEditModalLabel" class="modal-title inline-editable" style="font-size:24px;font-weight:bold;color:#4681e2;text-align:center;margin-bottom:-25px">
+                            <center>Manage Users</center>
+                        </h6>
+                    </div><!-- /.modal-header -->
+                    <!-- .modal-body -->
+                    <div class="modal-body">
+                        <!-- .form-row -->
+                        <br />
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ceCountry">Please select user to manage their account. </label>
+                                    <select id="allAgentsToMan" class="custom-select d-block w-100">
+                                        <option value="Select_Agent" selected="selected">Select User</option>
+                                    </select>
+                                    <input type="hidden" id="subUserRoleData" value="">
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="AllFeildsToAppend">
+                            <label><b>User Details</b></label>
+                            <div class="form-row" id="userFormId">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="ceCountry"><font color="red">*</font>Title</label> <select id="titleOFA" data-parsley-group="ManageUserModalV" required="" class="custom-select d-block w-100">
+                                            <option value="">Select Title:</option>
+                                            <option value="DR">Dr</option>
+                                            <option value="MISS">Miss</option>
+                                            <option value="MR">Mr</option>
+                                            <option value="MRS">Mrs</option>
+                                            <option value="MS">Ms</option>
+                                            <option value="PROF">Prof.</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="getiD3" value="">
+                                <input type="hidden" id="userIDtoManage" value="">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="lastNameOfA"><font color="red">*</font>Last Name</label> <input type="text" data-parsley-pattern="^[a-zA-Z]+$" data-parsley-group="ManageUserModalV" required="" id="lastNameOfA" name="lastNameOfA" class="form-control" placeholder="Last Name">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="firstNameOfA"><font color="red">*</font>First Name</label> <input type="text" data-parsley-pattern="^[a-zA-Z]+$" data-parsley-group="ManageUserModalV" required="" id="firstNameOfA" name="firstNameOfA" class="form-control" placeholder="First Name">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="IDnoOfA">ID Number</label> <input type="text" id="IDnoOfA" data-parsley-group="ManageUserModalV" required="" name="IDnoOfA" data-parsley-type="digits" data-parsley-maxlength="13" data-parsley-minlength="13" class="form-control" placeholder="ID Number" disabled>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="CellNoOfA"><font color="red">*</font>Cell Number</label> <input data-parsley-group="ManageUserModalV" required="" type="text" data-parsley-type="digits" data-parsley-maxlength="10" data-parsley-minlength="10" id="CellNoOfA" name="CellNoOfA" class="form-control" placeholder="Cell Number">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="WorkNoOfA"><font color="red">*</font>Work Number</label> <input type="text" id="WorkNoOfA" name="WorkNoOfA" data-parsley-type="digits" data-parsley-maxlength="10" data-parsley-minlength="10" class="form-control" placeholder="Work Number">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="emailAdOfA"><font color="red">*</font>Email Address</label> <input type="text" data-parsley-group="ManageUserModalV" required="" id="emailAdOfA" name="emailAdOfA" class="form-control" data-parsley-type="email" placeholder="Email Address">
+                                    </div>
+                                </div>
+                                <div class="col-md-3" id="ColManFcc">
+                                    <div class="form-group">
+                                        <label for="ManFccTextBox">@*<font color="red">*</font>*@FFC Number</label> <input type="text" id="ManFccTextBox" name="ManFccTextBox" class="form-control" placeholder="FFC No" disabled>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="userTitle">Role</label> <input type="text" id="userManageReRole" name="userManageReRole" class="form-control" placeholder="Role" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><!-- /.form-row -->
+                    </div><!-- /.modal-body -->
+                    <!-- .modal-footer -->
+                    <div class="modal-footer">
+                        <button id="upDateData" data-validate="ManageUserModalV" type="button" class="btn btn-primary">Update</button>
+                        <button id="deLeteData" type="button" class="btn btn-danger">Delete</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div><!-- /.modal-footer -->
+                </form>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+
+    <div class="modal fade" id="ReinstateModal" tabindex="-1" role="dialog" aria-labelledby="clientBillingEditModalLabel" aria-hidden="true">
+        <!-- .modal-dialog -->
+        <div class="modal-dialog modal-xl" role="document">
+            <!-- .modal-content -->
+            <div class="modal-content">
+                <!-- .modal-header -->
+                <div class="modal-header">
+                    <h6 id="clientBillingEditModalLabel" class="modal-title inline-editable" style="font-size:24px;font-weight:bold;color:#4681e2;text-align:center;margin-bottom:-25px">
+                        <center>Reinstate Users</center>
+                    </h6>
+                </div><!-- /.modal-header -->
+                <!-- .modal-body -->
+                <div class="modal-body">
+                    <!-- .form-row -->
+                    <br />
+                    <div class="form-row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="ceCountry">Please select user to manage their account. </label>
+                                <select id="allAgentsToMand" class="custom-select d-block w-100">
+                                    <option value="Select_Agent" selected="selected">Select User</option>
+                                </select>
+                                <input type="hidden" id="subUserRoleData" value="">
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="AllFeildsToAppendd">
+                        <label><b>User Details</b></label>
+                        <div class="form-row" id="userFormId">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="ceCountry">Title</label>
+                                    <input type="text" id="getiD22" name="getiD22" class="form-control" placeholder="Title" disabled>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="lastNameOfA2">Last Name</label> <input type="text" id="lastNameOfA2" name="lastNameOfA" class="form-control" placeholder="Last Name" disabled>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="firstNameOfA2">First Name</label> <input type="text" id="firstNameOfA2" name="firstNameOfA" class="form-control" placeholder="First Name" disabled>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="IDnoOfA2">ID Number</label> <input type="text" id="IDnoOfA2" name="IDnoOfA2" pattern="[\d]{13,13}" class="form-control" placeholder="ID Number" disabled>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="CellNoOfA2">Cell Number</label> <input type="text" id="CellNoOfA2" name="CellNoOfA2" class="form-control" placeholder="Cell Number" disabled>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="WorkNoOfA2">Work Number</label> <input type="text" id="WorkNoOfA2" name="WorkNoOfA2" class="form-control" placeholder="Work Number" disabled>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="emailAdOfA2">Email Address</label> <input type="text" id="emailAdOfA2" name="emailAdOfA2" class="form-control" placeholder="Email Address" disabled>
+                                </div>
+                            </div>
+                            <div class="col-md-3" id="CountIssOfA2Model">
+                                <div class="form-group">
+                                    <label for="ManFccTextBox">FFC Number</label> <input type="text" id="CountIssOfA2" name="CountIssOfA2" class="form-control" placeholder="FFC No" disabled>
+                                </div>
+                            </div>
+                            <input type="hidden" id="deledIDUser">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="userTitle">Role</label> <input type="text" id="userReRole" name="userTitle" class="form-control" placeholder="Role" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label for="tf6">Reason for Deletion</label>
+                                    <textarea id="Reason_for_Deletion" class="form-control" rows="3" disabled></textarea>
+                                </div><!-- /.form-group -->
+                            </div>
+                        </div><!-- /.col- -->
+                    </div><!-- /.form-row -->
+
+                </div><!-- /.modal-body -->
+                <!-- .modal-footer -->
+                <div class="modal-footer">
+                    <button id="UserCallBack" type="button" class="btn btn-primary">Reinstate</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div><!-- /.modal-footer -->
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+
+    <div class="modal fade" id="AppManageQueriesDModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <!-- .modal-dialog -->
+        <div class="modal-dialog modal-lg" role="document">
+            <!-- .modal-content -->
+            <div class="modal-content">
+                <!-- .modal-header -->
+                <div class="modal-header">
+                    <h5 id="exampleModalLabel" class="modal-title headCol"> <center>Manage Queries for this Application</center> </h5>
+                </div><!-- /.modal-header -->
+                <!-- .modal-body -->
+                <div class="modal-body">
+                    <div class="form-group">
+                        <input type="hidden" id="AppToCommD">
+                        <div class="col-md-12">
+                            <!-- .form-group -->
+                            <div class="form-group">
+                                <div class="table-responsive">
+                                    <!-- .table -->
+                                    <table id="listManagedQueries" class="table table-sm mb-0">
+                                        <!-- thead -->
+                                        <thead class="thead" style="background: #245DAA; color: #ffffff;">
+                                            <tr>
+                                                <th> Select </th>
+                                                <th> Query</th>
+                                                <th> Description </th>
+
+                                                <th></th>
+                                            </tr>
+                                        </thead><!-- /thead -->
+                                        <!-- tbody -->
+                                        <tbody>
+                                        </tbody><!-- /tbody -->
+                                    </table><!-- /.table -->
+                                </div><!-- /.table-responsive -->
+                                <center><p id="QueryStatus"></p></center>
+                            </div><!-- /.form-group -->
+                        </div><!-- /grid column -->
+                    </div><!-- /.form-group -->
+                </div><!-- /.modal-body -->
+                <div class="modal-footer">
+                    <button id="btnResolveSelected" class="btn btn-success" style="display: none;">
+                        Resolve Selected
+                    </button>
+                </div>
+
+
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+    <div class="modal fade" id="addNewAppModal" tabindex="-1" role="dialog" aria-labelledby="clientBillingEditModalLabel" aria-hidden="true">
+        <!-- .modal-dialog -->
+        <div class="modal-dialog modal-lg" role="document">
+            <!-- .modal-content -->
+            <div class="modal-content">
+                <!-- .modal-header -->
+                <div class="modal-header">
+                    <h6 id="clientBillingEditModalLabel" class="modal-title inline-editable" style="font-size:24px;font-weight:bold;color:#4681e2;text-align:center;margin-bottom:-25px">
+                        <center>To Start The Application</center>
+                    </h6>
+                </div><!-- /.modal-header -->
+                <!-- .modal-body -->
+                <br />
+                <div class="modal-body">
+                    <p class="col-12">
+                        Please enter a rate number below:
+                    </p>
+
+                    <p class="form-group">
+                        <div class="col-sm-12">
+                            <center>
+                                <input type="text" class="form-control" onkeyup="this.value = this.value.replace(/[^0-9]/, '')" maxlength="8" id="RatesModel" style="margin-top:0px;" name="RatesModel" placeholder="Rates Number" />
+                            </center>
+
+                        </div>
+                    </p>
+                    <!-- .form-row -->
+                </div><!-- /.modal-body -->
+                <!-- .modal-footer -->
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Ok</button> <button type="button" class="btn btn-light" data-dismiss="modal">Close</button>
+                </div><!-- /.modal-footer -->
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+    <div class="modal fade" id="MaintenanceModal" tabindex="-1" role="dialog" aria-labelledby="clientBillingEditModalLabel" aria-hidden="true">
+        <!-- .modal-dialog -->
+        <div class="modal-dialog modal-lg" role="document">
+            <!-- .modal-content -->
+            <div class="modal-content">
+                <!-- .modal-header -->
+                <div class="modal-body border border-primary">
+                    <center>
+                        <img class="img-fluid w-75" style="width: 60%;" src="~/assets/images/dummy/img-4.jpg" />
+                        <h3 class="state-header"> We're working on some updates </h3>
+                        <p class="state-description"> We apologize for any inconvenience, This part is under maintenance. Check back soon! </p>
+                    </center>
+                </div><!-- /.modal-body -->
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div>
+    <div id="deleteModelSubUsers" class="modal" tabindex="-1" role="dialog" style=" opacity: 1;width: 50%;margin-left: 25%;">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <form id="ReasonDeletionform" data-parsley-required-message="<span class='badge badge-danger'>This value is required</span>">
+                    <div class="modal-header">
+                        <!-- <button type="button" class="btn-close modal-close"  data-dismiss="modal" aria-label="Close"></button> -->
+                        <h5 class="modal-title headCol"><center>Reason for Deletion</center></h5>
+                    </div><!-- /.modal-header -->
+                    <div class="modal-body">
+                        <div id="textarea" class="section">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="form-group">
+                                        <label for="tf6"><span style="color:red"><b>*</b></span> Comment</label>
+                                        <textarea id="DeSubUsers" data-parsley-group="deleteUserV" required="" data-parsley-minlength="5" class="form-control" rows="3"></textarea>
+                                    </div><!-- /.form-group -->
+                                </div>
+                            </div><!-- /.col- -->
+                        </div><!-- /.row -->
+                        <input type="hidden" id="_q">
+                    </div><!-- /.modal-body -->
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button id="DeleteSelectedSub" data-validate="deleteUserV" class="btn btn-primary waves-effect waves-theme" data-dismiss="modal">Submit</button>
+                    </div><!-- /.modal-footer -->
+                </form>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+    <div id="updateModelSubUsers" class="modal" tabindex="-1" role="dialog" style=" opacity: 1;width: 50%;margin-left: 25%;">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <!-- <button type="button" class="btn-close modal-close"  data-dismiss="modal" aria-label="Close"></button> -->
+                    <h5 class="modal-title headCol"><center>Reason For Updating</center></h5>
+                </div><!-- /.modal-header -->
+                <div class="modal-body">
+                    <div id="textarea" class="section">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label for="upSubUsers">Comment</label>
+                                    <textarea id="upSubUsers" class="form-control" rows="3"></textarea>
+                                </div><!-- /.form-group -->
+                            </div><!-- /.col- -->
+                        </div><!-- /.row -->
+                        <input type="hidden" id="_g">
+                    </div><!-- /.modal-body -->
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary waves-effect waves-theme" id="closeDeleteSub" data-dismiss="modal">Cancel</button>
+                        <button id="updateSelectedSub" class="btn btn-primary waves-effect waves-theme">Submit</button>
+                    </div><!-- /.modal-footer -->
+                </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+        </div><!-- /.modal -->
+    </div><!-- /.col- -->
+
+    <div id="ManageFirmModal" class="modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title headCol"><center>Firm and Super-User Details</center></h5>
+                </div>
+                <!-- /.modal-header -->
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label><b>Manage Firm Details</b></label>
+                        <br>
+                        <div class="form-row">
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <font color="red">*</font><label>Law Firm Name</label>
+                                    <input type="text" id="lawName" name="lawName" class="form-control" placeholder="Law Firm Name">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <font color="red">*</font><label>Contact Person</label>
+                                    <input type="text" id="Headcontact" name="Headcontact" class="form-control" placeholder="Main Partner or Head of Firm Name">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <font color="red">*</font><label>Cellphone Number</label>
+                                    <input type="text" id="HeadCellNumber" name="HeadCellNumber" class="form-control" placeholder="Main Partner or Head of Firm ID No" maxlength="10" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <font color="red">*</font><label>Work Number</label>
+                                    <input type="text" id="HeadWorkNumber" name="HeadWorkNumber" class="form-control" placeholder="Work Number" maxlength="10" />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <font color="red">*</font><label>Email Address</label>
+                                    <input type="text" id="HeadEmailAddress" name="HeadEmailAddress" class="form-control" placeholder="Email Address" />
+                                </div>
+                            </div>
+                            @*<div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Physical Address</label>
+                                        <input type="text" id="HeadPhycialAddress" name="HeadPhycialAddress" class="form-control" placeholder="Physical Address" disabled />
+                                    </div>
+                                </div>*@
+                        </div>
+                        @*<p><label>Physical Address</label></p>*@
+                        <div class="form-group row">
+                            <div class="col-sm-3">
+                                <div id="">
+                                    <label><span style="color:red"><b>*</b></span> Street Address</label>
+                                    <input type="text" class="form-control" id="AddOfP1" style="text-transform:uppercase" name="AddOfP1" placeholder="Street Address:" />
+                                    <div class="input-highlight"></div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label for="sel2">
+                                        <font color="red">*</font> Select Suburb/Postal Area
+                                    </label> <select class="custom-select" id="selectSubOfPs" required="">
+                                        <option value="">Select Suburb/Postal Area </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label for="selectSubOfPs">City/Town</label> <!-- .input-group -->
+                                    @*<select class="custom-select" id="selectCityOfPs" required="" disabled>
+                                            <option value=""> Select City/Tow</option>
+                                        </select>*@
+                                    <input type="text" class="form-control" id="selectCityOfPs" placeholder="Postal Code" disabled>
+                                </div><!-- /.form-group -->
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <label for="PostOfPerCode">
+                                        Postal Code
+                                    </label>
+                                    <div>
+                                        <input type="text" class="form-control" id="PostCodeOfP" placeholder="Postal Code" disabled>
+                                    </div><!-- /.input-group -->
+                                </div>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="form-group">
+                            <div class="AllFeildsToAppendSuperUser">
+                                <label><b>Conveyancer Details</b></label>
+                                <br />
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <label>Last Name</label>
+                                            <input type="text" id="lastNameOfCon" name="lastNameOfCon" class="form-control" placeholder="Last Name" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <label>First Name</label>
+                                            <input type="text" id="firstNameOfCon" name="firstNameOfCon" class="form-control" placeholder="First Name" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <label>ID Number</label>
+                                            <input type="text" id="idNumberOfCon" name="idNumberOfCon" class="form-control" pattern="[\d]{13,13}" placeholder="ID Number" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <label>User Role</label>
+                                            <input type="text" id="getiDofCon3" name="getiDofCon3" class="form-control" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <br />
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <font color="red">*</font><label>Cellphone Number</label>
+                                            <input type="text" id="cellOfCon" name="cellOfCon" class="form-control" pattern="[0-9]" onkeyup="this.value = this.value.replace(/[^0-9]/, '')" maxlength="10" placeholder="Cellphone Number" />
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <font color="red">*</font><label>Work Number</label>
+                                            <input type="text" id="workOfCon" name="workOfCon" class="form-control" pattern="[0-9]" onkeyup="this.value = this.value.replace(/[^0-9]/, '')" maxlength="10" placeholder="Work Number" />
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <label>Email Address</label>
+                                            <input type="email" id="emailOfCon" name="emailOfCon" class="form-control" pattern="[a-z0-9._%+-]+[a-z0-9.-]+\.[a-z]{2,}$" placeholder="Email Address" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <label>FFC Number</label>
+                                            <input type="text" id="FccOfCon" name="FccOfCon" class="form-control" pattern="[\d]{10,10}" placeholder="FFC" disabled />
+                                        </div>
+                                    </div>
+                                    <!-- ./col- -->
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /.form-group -->
+                    </div>
+                    <!-- /.form-group -->
+                </div>
+                <!-- /.modal-body -->
+                <div class="modal-footer">
+                    <!--id="updateSuperFirm"-->
+                    <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" id="updateSuperFirm">
+                        Update
+                    </button>
+                    <button type="button" data-dismiss="modal" class="btn btn-danger btn-sm" data-toggle="modal" data-target="#deleteModal" data-backdrop="static" data-keyboard="false">
+                        Delete
+                    </button>
+                    <button class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+                </div>
+                <!-- /.modal-footer -->
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+    <div id="deleteModal" class="modal" tabindex="-1" role="dialog" style=" opacity: 1;width: 50%;margin-left: 25%;">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <form id="ReasonDeletionAppform" data-parsley-required-message="<span class='badge badge-danger'>This value is required</span>">
+                    <div class="modal-header">
+                        <h5 class="modal-title headCol"><center>Reason For Deletion</center></h5>
+                    </div><!-- /.modal-header -->
+                    <div class="modal-body">
+                        <div id="textarea" class="section">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="form-group">
+                                        <label for="deleteCom"><span style="color:red"><b>*</b></span> Comment</label>
+                                        <textarea id="deleteCom" data-parsley-group="deleteAppV" required="" class="form-control" rows="3"></textarea>
+                                    </div><!-- /.form-group -->
+                                </div><!-- /.col- -->
+                            </div><!-- /.row -->
+                        </div><!-- /.modal-body -->
+                        <div class="modal-footer">
+                            <button id="DeleteSuperFrim" data-validate="deleteAppV" class="btn btn-primary">Submit</button>
+                            <button class="btn btn-secondary" id="closeDelete" data-dismiss="modal">Close</button>
+                        </div><!-- /.modal-footer -->
+                    </div><!-- /.modal-content -->
+                </form>
+            </div><!-- /.modal-dialog -->
+        </div><!-- /.modal -->
+    </div><!-- /.col- -->
+    <div id="addressModal" class="modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title headCol"><center>Address Search</center></h5>
+                </div><!-- /.modal-header -->
+                <div class="modal-body">
+                    <div id="textarea" class="section">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <table id="addressTable" class="table table-sm mb-0 table-striped table-bordered dt-responsive nowrap display" style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th>Suburb/Postal Area</th>
+                                            <th>City</th>
+                                            <th>Postal Code</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div><!-- /.col- -->
+                        </div><!-- /.row -->
+                    </div><!-- /.modal-body -->
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" id="closeDelete" data-dismiss="modal">Close</button>
+                    </div><!-- /.modal-footer -->
+                </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+        </div><!-- /.modal -->
+    </div><!-- /.col- -->
+    <div id="addressModal_postal" class="modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title headCol"><center>Address Search</center></h5>
+                </div><!-- /.modal-header -->
+                <div class="modal-body">
+                    <div id="textarea" class="section">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <table id="addressTable_postal" class="table table-sm mb-0 table-striped table-bordered dt-responsive nowrap display" style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th>Suburb/Postal Area</th>
+                                            <th>City</th>
+                                            <th>Postal Code</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div><!-- /.col- -->
+                        </div><!-- /.row -->
+                    </div><!-- /.modal-body -->
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" id="closeDelete" data-dismiss="modal">Close</button>
+                    </div><!-- /.modal-footer -->
+                </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+        </div><!-- /.modal -->
+    </div><!-- /.col- -->
+    <div id="addressModal_dom" class="modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title headCol"><center>Address Search</center></h5>
+                </div><!-- /.modal-header -->
+                <div class="modal-body">
+                    <div id="textarea" class="section">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <table id="addressTable_dom" class="table table-sm mb-0 table-striped table-bordered dt-responsive nowrap display" style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th>Suburb/Postal Area</th>
+                                            <th>City</th>
+                                            <th>Postal Code</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div><!-- /.col- -->
+                        </div><!-- /.row -->
+                    </div><!-- /.modal-body -->
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" id="closeDelete" data-dismiss="modal">Close</button>
+                    </div><!-- /.modal-footer -->
+                </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+        </div><!-- /.modal -->
+    </div><!-- /.col- -->
+    <div id="OtheraddressModal_dom" class="modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title headCol"><center>Address Search</center></h5>
+                </div><!-- /.modal-header -->
+                <div class="modal-body">
+                    <div id="textarea" class="section">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <table id="OtheraddressTable_dom" class="table table-sm mb-0 table-striped table-bordered dt-responsive nowrap display" style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th>Suburb/Postal Area</th>
+                                            <th>City</th>
+                                            <th>Postal Code</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div><!-- /.col- -->
+                        </div><!-- /.row -->
+                    </div><!-- /.modal-body -->
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" id="closeDelete" data-dismiss="modal">Close</button>
+                    </div><!-- /.modal-footer -->
+                </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+        </div><!-- /.modal -->
+    </div><!-- /.col- -->
+    <div id="relocateModel" class="modal" tabindex="-1" role="dialog" style=" opacity: 1;width: 50%;margin-left: 25%;">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <!-- <button type="button" class="btn-close modal-close"  data-dismiss="modal" aria-label="Close"></button> -->
+                    <h5 class="modal-title headCol"><center>Reason For Reallocation</center></h5>
+                </div><!-- /.modal-header -->
+                <div class="modal-body">
+                    <div id="textarea" class="section">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label for="reAlComment">Comment</label>
+                                    <textarea id="reAlComment" class="form-control" rows="3"></textarea>
+                                </div><!-- /.form-group -->
+                            </div><!-- /.col- -->
+                        </div><!-- /.row -->
+                        <input type="hidden" id="agentIDtoR">
+                        <input type="hidden" id="applicationIDIDtoR">
+                        <div class="row">
+                        </div><!-- /.row -->
+                    </div><!-- /.modal-body -->
+                    <div class="modal-footer">
+                        <button id="reSubData" class="btn btn-primary btn-md">Submit</button>
+                        <button class="btn btn-secondary  btn-md" id="reAl1" data-dismiss="modal">Cancel</button>
+                    </div><!-- /.modal-footer -->
+                </div><!-- /.modal-content -->
+            </div><!-- /.modal-dialog -->
+        </div><!-- /.modal -->
+    </div><!-- /.col- -->
+
+
+    <div id="AssessmentModal" class="modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-xl" role="document" id="doCanvas">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="row">
+                        <div class="col-sm-2">
+                            <img src="~/assets/images/EThekwiniLogo.jpg" width="50%" title="Logo" />
+                        </div>
+                        <div class="col-sm-10">
+                            <h3>
+                                <p class="text-center">
+                                    eThekwini Municipality<br />
+                                    Rate Assessment Preparation
+                                </p>
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                <!-- /.modal-header -->
+                <div class="modal-body">
+                    <form id="wizard4" action="#" class=" mt20">
+                        <fieldset>
+                            <label>Customer Name: &nbsp;&nbsp;<b><span id="C_Name"></span></b></label><br />
+                            <label>Property ERF Description: &nbsp;&nbsp;<b><span id="ERF_desc"></span></b></label><br>
+                            <label>Application Number: &nbsp;&nbsp;<b><span id="App_no"></span></b></label><br>
+                            <label>Rate Number: &nbsp;&nbsp;<b><span id="rate_no"></span></b></label><br>
+                            <label>Payment Reference Number: &nbsp;&nbsp;<b><span id="pay_in"></span></b></label><br>
+                            <label class="text-center" style="display:inline-block">Date of Report: &nbsp;&nbsp;<b><span id="dt_Rt"></span></b></label>
+                            <br>
+                            <label>Date of Validity: &nbsp;&nbsp;<b><span id="dt_va"></span></b></label><br>
+                            <hr>
+                            <div id="NoteBO" class="col-sm-10 highnote">
+                                <h2>Payment Instructions</h2>
+                                The unique Payment Reference Number <b><span id="pay_ins"></span></b> has been generated for this application. Please make payment of the exact amount quoted using this Payment Reference Number .
+                                NOTE – Payments using any other number, will result in a delay in issuing this Revenue Clearance Certificate .
+                                <br>
+                            </div>
+                            <hr>
+                            <div class="col-sm-12">
+                                <div class="table-responsive table-wrapper">
+                                    <table id="AssessmentTable" class="table table-md table-striped table-bordered">
+                                        <thead style="background-color: #4681e2;text-align:top">
+                                            <tr>
+                                                <th style="color: white;padding-top: 0px;padding-bottom: 5px;text-align:left" data-sort="id">No.<br></th>
+                                                <th style="color: white;padding-top: 0px;padding-bottom: 5px;text-align: left" data-sort="subject">Contracts</th>
+                                                <th style="color: white;padding-top: 0px;padding-bottom: 5px; width:10%;text-align: left" data-sort="status">Connection Number </th>
+                                                <!-- <th  style="color: white;padding-top: 0px;padding-bottom: 5px;"data-sort="agent">Customer Name Water/Electricity </th> -->
+                                                <th style="color: white;padding-top: 0px;padding-bottom: 5px; width:10%;text-align: right" data-sort="due-date">Current Charges</th>
+                                                <th style="color: white;padding-top: 0px;padding-bottom: 5px;text-align: right" data-sort="due-date">Advanced Charges</th>
+                                                <th style="color: white;padding-top: 0px;padding-bottom: 5px;width:15%;text-align: right" data-sort="due-date">Arrears</th>
+                                                <th style="color: white;padding-top: 0px;padding-bottom: 5px;width:15%;text-align: right" data-sort="due-date">Interest</th>
+                                                <th style="color: white;padding-top: 0px;padding-bottom: 5px;width:15%;text-align: right" data-sort="due-date">Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="list assesmentList" id="Detailstable">
+                                            <tr class="Sec118Info" style="display:none">
+                                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                                <!-- <td style="padding-top: 5px;padding-bottom: 2px;"></td> -->
+                                                <!-- <td style="padding-top: 5px;padding-bottom: 2px;"></td> -->
+                                                <td style="padding-top: 5px;padding-bottom: 2px; font-weight:700;font-size:large;">Sec 118 Amount Due: </td>
+                                                <td style="padding-top: 5px;padding-bottom: 2px;font-weight:700;font-size:large; text-align: right" class="highnote">R 100 321.20</td>
+                                            </tr>
+                                            <tr class="Sec118Info" style="display:none">
+                                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                                <!-- <td style="padding-top: 5px;padding-bottom: 2px;"></td> -->
+                                                <!-- <td style="padding-top: 5px;padding-bottom: 2px;"></td> -->
+                                                <td style="padding-top: 5px;padding-bottom: 2px; font-weight:700;font-size:medium;">Note: </td>
+                                                <td style="padding-top: 5px;padding-bottom: 2px;font-weight:500;font-size:medium; text-align: left">Sec 118 amount must be paid by "Date Here"</td>
+                                            </tr>
+                                            <tr class="Sec118Info">
+                                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                                <!-- <td style="padding-top: 5px;padding-bottom: 2px;"></td> -->
+                                                <!-- <td style="padding-top: 5px;padding-bottom: 2px;"></td> -->
+                                                <td style="padding-top: 5px;padding-bottom: 2px; font-weight:700;font-size:large;">Outstanding Amount: </td>
+                                                <td style="padding-top: 5px;padding-bottom: 2px;font-weight:700;font-size:large; text-align: right">R 259 000.00</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <ul class="pagination no-arrows pull-right mr20 mt20"></ul>
+                                </div>
+                                <br>
+
+                                <!-- /.row -->
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <span></span>
+                                    </div>
+                                    <!-- ./col- -->
+                                    <div class="col-sm-3">
+                                        <span></span>
+                                    </div>
+                                    <!-- ./col- -->
+                                    <div class="col-sm-3">
+                                        <span></span>
+                                    </div>
+                                    <!-- ./col- -->
+                                    <div class="col-sm-3">
+                                        <button id="makeonlinepayment11" type="button" class="btn btn-round material-design pull-left modal-trigger" data-toggle="modal" data-target="#smallModal" style="display:none; background:  #4681e2; color: white;" data-color="#ffffff"><i class="fa fa-credit-card"></i> MAKE PAYMENT</button>
+                                        <button id="makeEFTpayment11" type="button" class="btn btn-round material-design pull-left modal-trigger" style="display:none;background:  #4681e2; color: white;" data-color="#ffffff" onclick="sweetData()">
+                                            <i class="fa fa-credit-card"></i>
+                                            Manual Payment
+                                        </button>
+                                    </div>
+                                    <!-- ./col- -->
+                                </div>
+                                <div class=" row" style="display:none">
+                                    <div class="col-sm-4">
+                                        <h3 class="headCol">Sec 118</h3>
+                                        <label>Sec 118 Outstanding Debt: R </label>
+                                        <p style="display:inline-block"><input style="display:inline-block" type="text" min="0.01" step="0.01" id="outDebt" placeholder="0.00"></p>
+                                        <div class="input-highlight"></div>
+                                    </div>
+                                    <!-- ./col- -->
+                                    <div class="col-sm-3">
+                                        <p style="font-size:smaller;margin-top: 35px;margin-left: -30px;">(This amount is must be paid by: 05/12/2018.)</p>
+                                        <span></span>
+                                    </div>
+                                    <!-- ./col- -->
+                                    <div class="col-sm-2">
+                                        <span></span>
+                                    </div>
+                                    <!-- ./col- -->
+                                    <div class="col-sm-2">
+                                        <span></span>
+                                    </div>
+                                    <!-- ./col- -->
+                                    <div class="col-sm-3">
+                                        <span></span>
+                                    </div>
+                                    <!-- ./col- -->
+                                </div>
+                                <!-- /.row -->
+                                <br>
+                            </div>
+                            <!-- /.col- -->
+                        </fieldset>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="download_print" class="btn btn-info">Print</button>
+                    <button class="btn btn-secondary" id="reAl1" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+    <div class="modal fade" id="ReAllAppsAllocateModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <!-- .modal-dialog -->
+        <div class="modal-dialog modal-lg" role="document">
+            <!-- .modal-content -->
+            <div class="modal-content">
+                <form id="ReAllAppsmmform" name="ReAllAppsmmform" data-parsley-required-message="<span class='badge badge-danger'>This value is required</span>" data-validate="ReAllAppsV">
+                    <!-- .modal-header -->
+                    <div class="modal-header">
+                        <h5 id="exampleModalLabel" class="modal-title headCol"> <center>Reallocate Applications To New User</center> </h5>
+                    </div><!-- /.modal-header -->
+                    <!-- .modal-body -->
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <input type="hidden" id="AppToReAllocate">
+                            <input type="hidden" id="DeletedFromUser">
+                            <div class="col-md-6">
+                                <!-- .form-group -->
+                                <div class="form-group">
+                                    <label for="sel3">Please select Paralegal to Reallocate Applications to</label> <select class="custom-select" id="DeleteduserToReallocateTo" data-parsley-group="ReAllAppsV" required="">
+                                        <option value=""> Select User </option>
+                                    </select>
+                                </div><!-- /.form-group -->
+                            </div><!-- /grid column -->
+                        </div><!-- /.form-group -->
+                    </div><!-- /.modal-body -->
+                    <!-- .modal-footer -->
+                    <div class="modal-footer">
+                        <button type="button" id="ReAllAppsAllocateModalVal" data-validate="ReAllAppsV" class="btn btn-primary" data-dismiss="modal">Reallocate</button>
+                    </div><!-- /.modal-footer -->
+                </form>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+    <!-- The Modal -->
+    <div class="modal" tabindex="-1" role="dialog" id="queryModal">
+        <div class="modal-dialog modal-lg">
+            <!-- Modal content-->
+            <div class="modal-content">
+
+                <!-- Modal Header -->
+                <div class="modal-header" style="background: #245DAA; color: white;">
+                    <center><h4 class="modal-title">Query Form</h4></center>
+
+                </div>
+
+                <!-- Modal Body -->
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-2">
+
+                            <span></span>
+                        </div>
+                    </div>
+                    <div class="row queryform">
+                        <!-- ./col- -->
+                        <div class="col-sm-10">
+                            <div class="form-group input-field label-float">
+                                @*<label for="QueryType">
+                                        <font color="red">*</font> Query Type
+                                    </label>*@
+                                <!--<select id="QueryType" name="QueryType" class="custom-select" data-parsley-group="QueryFormV" required="" data-live-search="true" data-toggle="tooltip" data-placement="top" data-html="true">-->
+                                @*<option value="">Please Select Query Type</option>
+                                    <option value="Query">Query</option>*@
+                                @*<option value="Amount">Amount</option>
+                                    <option value="Sec118">Sec 118</option>
+                                    <option value="WaterDepartment">Water Department</option>
+                                    <option value="ElectrictyDepartment">Electricity Department</option>
+                                    <option value="AccountsDepartment">Accounts Department</option>
+                                    <option value="RealEstateDepartment">Real Estate Department</option>
+                                    <option value="SIEDepartment">SIE Department</option>
+                                    <option value="Other">Other</option>*@
+                                <!--</select>-->
+                                <p id="tooltipBox" class="col-sm-6" style="z-index:9999;"></p>
+                                <input type="hidden" id="transferTypeValue" />
+                            </div>
+                            <!-- /.form-group -->
+                        </div>
+                    </div>
+                    <div class="row queryform">
+                        <div class="col-sm-10">
+                            <div class="form-group">
+                                <label for="textarea1"><font color="red">*</font> Query/Comment</label>
+                                <textarea class="form-control" data-parsley-group="QueryFormV" required="" id="QueryFormVtextarea1" name="QueryFormVtextarea1" rows="2"></textarea>
+                            </div><!-- /.form-group -->
+                        </div>
+                    </div>
+                    <div class="row queryform">
+                        <!-- ./col- -->
+                        <div class="col-sm-4">
+                            <div class="form-group mt40">
+                                <button id="SubmitQuery1" type="button" class="btn btn-sm btn-primary top btn-block">Submit</button>
+                            </div>
+                        </div>
+                        <!-- ./col- -->
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="DoChangeStatus" class="modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-md" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title headCol">Withdraw/Delete Application</h5>
+                </div>
+                <!-- /.modal-header -->
+                <div class="modal-body">
+                    <div class="form-group">
+                        <!-- To validate radio's and checkboxes they need a extra wrapper to append the help-block on error to -->
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div>
+                                    <label for="terms">
+                                        <h5 class="headCol">Application: <span id="appNum"></span></h5>
+                                    </label>
+                                    <br>
+                                </div>
+                                <div class="form-group">
+                                    <label for="sel2">
+                                        <font color="red">*</font> Select Status
+                                    </label> <select class="custom-select" id="StatusChange" data-parsley-group="fieldset01" data-parsley-required-message="<span class='badge badge-danger'>Suburb/Postal Area is required.</span>" required="">
+                                        <option value="">Select Status</option>
+                                        <option value="Withdraw">Withdraw</option>
+                                        <option value="Delete">Delete</option>
+                                    </select>
+                                </div>
+                                <input type="hidden" id="attName" />
+                                <input type="hidden" id="attEmail" />
+                            </div>
+                            <div class="col-sm-1"><span></span></div>
+                        </div>
+                        <!-- /.form-group -->
+                    </div>
+                    <!-- /.modal-body -->
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary waves-effect waves-theme" id="reSubDataStatusd">Submit</button>
+                        <button type="button" class="btn btn-secondary waves-effect waves-theme" data-dismiss="modal">Close</button>
+                    </div>
+                    <!-- /.modal-footer -->
+                </div>
+                <!-- /.modal-content -->
+            </div>
+            <!-- /.modal-dialog -->
+        </div>
+        <!-- /.modal -->
+    </div>
+
+    <div id="changeStatus" class="modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-md" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title headCol">Change Application Status</h5>
+                </div>
+                <!-- /.modal-header -->
+                <div class="modal-body">
+                    <form id="ChangeStatusform" data-parsley-required-message="<span class='badge red waves-effect waves-light'>This value is required</span>" name="ChangeStatusform" class="p-lg-1 p-sm-3 p-0">
+
+                        <div class="form-group">
+                            <!-- To validate radio's and checkboxes they need a extra wrapper to append the help-block on error to -->
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div>
+                                        <label for="terms">
+                                            <h5 class="headCol">Application: <span id="appNumz"></span></h5>
+                                        </label>
+                                        <br>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sel2">
+                                            <font color="red">*</font> Select Status
+                                        </label> <select class="custom-select" id="StatusChangez" data-parsley-group="ChangeStatusformV" data-parsley-required-message="<span class='badge badge-danger'>Status is required.</span>" required="">
+                                            <option value="">Select Status</option>
+                                            @*<option value="Guarantee_Outstanding">Guarantee Outstanding</option>*@
+                                            @*<option value="Assessment_Payment_Successful">Assessment Payment Successful</option>*@
+                                            @*<option value="Awaiting_Assessment_Payment">Awaiting Assessment Payment</option>*@
+                                            <option value="Query">Query</option>
+                                            <option value="reassessment">Re-Assessment</option>
+                                        </select>
+                                    </div>
+                                    <input type="hidden" id="attNamez" />
+                                    <input type="hidden" id="attEmailz" />
+                                    <input type="hidden" id="linkedTableDAtaToGet" />
+                                    <input type="hidden" id="IdOfPersonSelected" />
+                                    <input type="hidden" id="ApplicationNoz" />
+                                    <input type="hidden" id="AttorneyName" />
+                                </div>
+                                <div class="col-sm-1"><span></span></div>
+                            </div>
+                            <!-- /.form-group -->
+                        </div>
+                        <!-- /.modal-body -->
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-primary waves-effect waves-theme" id="reSubDataStatus">Submit</button>
+                            <button type="button" class="btn btn-secondary waves-effect waves-theme" data-dismiss="modal">Close</button>
+                        </div>
+                        <!-- /.modal-footer -->
+                    </form>
+                </div>
+                <!-- /.modal-content -->
+            </div>
+            <!-- /.modal-dialog -->
+        </div>
+        <!-- /.modal -->
+    </div>
+
+    <div class="modal" tabindex="-1" role="dialog" id="reAssessDepartments" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header" style="background: #245DAA; color: white;">
+                    <center><h4 class="modal-title">Choose Department</h4></center>
+                </div>
+                <div class="modal-body">
+                    <p />
+                    <div class="row">
+                        <div class="col-md-3">
+                            <form>
+                                <div class="inputGroup shareDep" id="deps5">
+                                    <input id="radio1" name="radioxz" type="radio" />
+                                    <label for="radio1">Accounts Management</label>
+                                    <input type="hidden" id="deps5r">
+                                </div>
+                                <div class="inputGroup shareDep" id="deps2">
+                                    <input id="radio2" name="radioxz" type="radio" />
+                                    <label for="radio2">Water</label>
+                                    <input type="hidden" id="deps2r">
+                                </div>
+                                <div class="inputGroup shareDep" id="deps3">
+                                    <input id="radio3" name="radioxz" type="radio" />
+                                    <label for="radio3">Electricity</label>
+                                    <input type="hidden" id="deps3r">
+                                </div>
+                                <div class="inputGroup shareDep" id="deps4">
+                                    <input id="radio4" name="radioxz" type="radio" />
+                                    <label for="radio4">SIE</label>
+                                    <input type="hidden" id="deps4r">
+                                </div>
+                                <div class="inputGroup shareDep" id="deps1">
+                                    <input id="radio5" name="radioxz" type="radio" />
+                                    <label for="radio5">Real Estates</label>
+                                    <input type="hidden" id="deps1r">
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="comment">Re-Assessment Reason:</label>
+                                <textarea class="form-control" style="border-style: solid; border-color: #DCDCDC;" rows="4" id="textareaComment"></textarea>
+                            </div>
+                            <input type="hidden" id="ApplicNumber">
+                            <button class="btn btn-block btn-primary waves-effect waves-theme" id="submitting" disabled>Submit</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal fade" id="AppCommDModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <!-- .modal-dialog -->
+        <div class="modal-dialog modal-lg" role="document">
+            <!-- .modal-content -->
+            <div class="modal-content">
+                <!-- .modal-header -->
+                <div class="modal-header">
+                    <h5 id="exampleModalLabel" class="modal-title headCol"> <center>Select Department</center> </h5>
+                </div><!-- /.modal-header -->
+                <!-- .modal-body -->
+                <div class="modal-body">
+                    <div class="form-group">
+                        <input type="hidden" id="AppToCommD">
+                        <div class="col-md-12">
+                            <!-- .form-group -->
+                            <div class="form-group">
+                                <div class="table-responsive">
+                                    <!-- .table -->
+                                    <table id="listDepartmentss" class="table table-sm mb-0">
+                                        <!-- thead -->
+                                        <thead class="thead" style="background: #245DAA; color: #ffffff;">
+                                            <tr>
+                                                <th> Department Name </th>
+                                                <th> Action </th>
+                                            </tr>
+                                        </thead><!-- /thead -->
+                                        <!-- tbody -->
+                                        <tbody>
+                                        </tbody><!-- /tbody -->
+                                    </table><!-- /.table -->
+                                </div><!-- /.table-responsive -->
+                            </div><!-- /.form-group -->
+                        </div><!-- /grid column -->
+                    </div><!-- /.form-group -->
+                </div><!-- /.modal-body -->
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+    <div class="modal fade" id="AppManageQueriesDModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <!-- .modal-dialog -->
+        <div class="modal-dialog modal-lg" role="document">
+            <!-- .modal-content -->
+            <div class="modal-content">
+                <!-- .modal-header -->
+                <div class="modal-header">
+                    <h5 id="exampleModalLabel" class="modal-title headCol"> <center>Manage Queries for this Application</center> </h5>
+                </div><!-- /.modal-header -->
+                <!-- .modal-body -->
+                <div class="modal-body">
+                    <div class="form-group">
+                        <input type="hidden" id="AppToManageQuery">
+                        <div class="col-md-12">
+                            <!-- .form-group -->
+                            <div class="form-group">
+                                <div class="table-responsive">
+                                    <!-- .table -->
+                                    <table id="listManagedQueries" class="table table-sm mb-0">
+                                        <!-- thead -->
+                                        <thead class="thead" style="background: #245DAA; color: #ffffff;">
+                                            <tr>
+                                                <th> Query Type </th>
+                                                <th> Description </th>
+                                            </tr>
+                                        </thead><!-- /thead -->
+                                        <!-- tbody -->
+                                        <tbody>
+                                        </tbody><!-- /tbody -->
+                                    </table><!-- /.table -->
+                                </div><!-- /.table-responsive -->
+                                <center><p id="QueryStatus"></p></center>
+                            </div><!-- /.form-group -->
+                        </div><!-- /grid column -->
+                    </div><!-- /.form-group -->
+                </div><!-- /.modal-body -->
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+    <script src="~/assets/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/parsley.js/2.9.2/parsley.min.js" integrity="sha512-eyHL1atYNycXNXZMDndxrDhNAegH2BDWt1TmkXJPoGf1WLlNYt08CSjkqF5lnCRmdm3IrkHid8s2jOUY4NIZVQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    @*<script src="~/assets/vendor/parsleyjs/parsley.min.js"></script>*@
+    <script src="~/assets/jquery.dataTables.min.js"></script>
+
+    <script src="/assets\vendor\popper.js\umd\popper.min.js"></script>
+    <script src="/assets\vendor\bootstrap\js\bootstrap.min.js"></script> <!-- END BASE JS -->
+    <!-- BEGIN PLUGINS JS -->
+    <script src="/assets\vendor\pace-progress\pace.min.js"></script>
+    <script src="/assets\vendor\stacked-menu\js\stacked-menu.min.js"></script>
+    <script src="/assets\vendor\perfect-scrollbar\perfect-scrollbar.min.js"></script>
+    <script src="/assets\vendor\flatpickr\flatpickr.min.js"></script>
+    <script src="/assets\vendor\easy-pie-chart\jquery.easypiechart.min.js"></script>
+    <script src="/assets\vendor\chart.js\Chart.min.js"></script> <!-- END PLUGINS JS -->
+    <!-- BEGIN THEME JS -->
+    <script src="/assets\javascript\theme.min.js"></script> <!-- END THEME JS -->
+
+
+    <script src="/assets\vendor\vanilla-text-mask\vanillaTextMask.js"></script>
+    <script src="/assets\vendor\text-mask-addons\textMaskAddons.js"></script>
+    <script src="/assets\vendor\bs-stepper\js\bs-stepper.min.js"></script> <!-- END PLUGINS JS -->
+    <!-- BEGIN PAGE LEVEL JS -->
+    <!--Crypto-->
+    <script src="~/assets/crypto-js.js"></script>
+    <script src="~/ImportedContents/crypto-js-develop/src/aes.js"></script>
+
+
+
+    <script src="/assets\javascript\pages\steps-demo.js"></script> <!-- END PAGE LEVEL JS -->
+    <script src="/assets\javascript\pages\dashboard-demo.js"></script> <!-- END PAGE LEVEL JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+    <script src="~/assets/javascript/RCSEncrytIndex.js"></script>
+    <script src="~/assets/HoldOn.min.js"></script>
+    <script src="~/assets/fancyTable.js"></script>
+    <script src="~/assets/f4f8b79905.js"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+    <script src="~/assets/sweet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/3.1.9-1/crypto-js.min.js"></script>
+    <script src="~/assets/moment.js"></script>
+    <script src="~/assets/html2canvas.min.js"></script>
+    <script src="~/assets/pdfmake.min.js"></script>
+    <script>
+            $(document).ready(function () {
+
+                loadUnreadCount();
+
+            setInterval(function () {
+
+                loadUnreadCount();
+
+            }, 5000);
+
+        });
+
+            function loadUnreadCount() {
+                $.ajax({
+
+                    url: '/BackOffice/GetUnreadMessagesCount',
+
+                    type: 'GET',
+
+                    success: function (count) {
+                        $("#inboxBadge").text(count);
+                    }
+
+                });
+        }
+
+        
+  
+    </script>
+</body>
+<script>
+
+
+    $(document).ready(function () {
+
+
+        var pathname = window.location.pathname;
+        if (pathname == '/BackOffice/Dashboard') {
+            $(".menu-item").removeClass(' has-active');
+
+            $("#adminozInboxItem").addClass(' has-active');
+            $("#adminozInboxItem").addClass(' has-active');
+        } else if (pathname == '/BackOffice/AssesmentDash') {
+            $(".menu-item").removeClass(' has-active');
+            $("#assessmentdashItem").addClass(' has-active');
+            $("#assessmentdashItem").addClass(' has-active');
+        } else if (pathname == '/BackOffice/AssesmentBankGuarantees') {
+            $(".menu-item").removeClass(' has-active');
+            $("#bankguaranteesItem").addClass(' has-active');
+            $("#bankguaranteesItem").addClass(' has-active');
+        } else if (pathname == '/BackOffice/IssuedRcc') {
+            $(".menu-item").removeClass(' has-active');
+            $("#issuedrccItem").addClass(' has-active');
+            $("#issuedrccItem").addClass(' has-active');
+        } else if (pathname == '/BackOffice/BOReAssign') {
+            $(".menu-item").removeClass(' has-active');
+            $("#boreassignItem").addClass(' has-active');
+            $("#boreassignItem").addClass(' has-active');
+        } else if (pathname == '/BackOffice/ManageRoundRobin') {
+            $(".menu-item").removeClass(' has-active');
+            $("#manageroundrobinItem").addClass(' has-active');
+            $("#manageroundrobinItem").addClass(' has-active');
+        } else if (pathname == '/BackOffice/SystemUsers' || pathname == '/BackOffice/SystemUsersCurator') {
+            $(".menu-item").removeClass(' has-active');
+            $("#systemusersItem").addClass(' has-active');
+            $("#systemusersItem").addClass(' has-active');
+        } else if (pathname == '/BackOffice/ReadOnlyView') {
+            $(".menu-item").removeClass(' has-active');
+            $("#readonlyviewItem").addClass(' has-active');
+            $("#readonlyviewItem").addClass(' has-active');
+        } else if (pathname == '/BackOffice/ArchivedView') {
+            $(".menu-item").removeClass(' has-active');
+            $("#archiveviewItem").addClass(' has-active');
+            $("#archiveviewItem").addClass(' has-active');
+        } else if (pathname == '/BackOffice/VerifyLawFirm') {
+            $(".menu-item").removeClass(' has-active');
+            $("#verifylawfirmItem").addClass(' has-active');
+            $("#verifylawfirmItem").addClass(' has-active');
+        } else if (pathname == '/BackOffice/VerifiedLawFirm') {
+            $(".menu-item").removeClass(' has-active');
+            $("#verifiedlawfirmItem").addClass(' has-active');
+            $("#verifiedlawfirmItem").addClass(' has-active');
+        }
+
+        $(document).on("click", "#AllComms", function () {
+            var AppNo = $("#applicationNumber_").val();
+            location.href = "/BackOffice/AllCommunication?_q=" + AppNo;
+        });
+
+        $(document).on("click", "#BoAttComms", function () {
+            location.href = "/BackOffice/CommunicationToAttorney?_q=" + $("#applicationNumber_").val();
+        });
+
+        $(document).on("click", "#DepFailures", function () {
+            location.href = "/BackOffice/FailureReason?_q=" + $("#applicationNumber_").val();
+        });
+
+        $(document).on("click", "#ViewPrevAssessmentReport", function () {
+            $("#applicationNoPrevA").val($("#applicationNumber_").val());
+            $("#PrevAssesmentDash").submit();
+        });
+
+        $(document).on("click", "#ViewAssessmentReport", function () {
+
+            HoldOn.open({
+                message: 'Loading..Please Wait_here!',
+                textColor: "white"
+            });
+
+            var settings = {
+                'cache': false,
+                'dataType': "jsonp",
+                "async": true,
+                "crossDomain": true,
+                url: "@Url.Action("IRCAMAPIAdministratorIRCAM", "Attorneys")",
+                data: "q=" + RCSEncryt("/IRCAMAPI/AdministratorIRCAM/AssessmentReport.php?DID=" + $("#applicationNumber_").val()),
+                "method": "GET",
+                "headers": {
+                    "accept": "application/json",
+                    "Access-Control-Allow-Origin": "*"
+                }
+            }
+            $.ajax(settings).done(function (response) {
+                console.log("================");
+                console.log(response);
+                HoldOn.close();
+                if (response != 0) {
+                    $("#applicationNo").val($("#applicationNumber_").val());
+                    $("#formdownload_print").submit();
+                } else {
+                    HoldOn.close();
+                    swal("No assessment report found", "", "error");
+                }
+            });
+
+
+        });
+
+        $(document).on("click", "#iViewPrevAssessmentReport", function () {
+
+            HoldOn.open({
+                message: 'Loading..Please Wait',
+                textColor: "white"
+            });
+
+            var settings = {
+                'cache': false,
+                'dataType': "jsonp",
+                "async": true,
+                "crossDomain": true,
+                url: "@Url.Action("IRCAMAPIAdministratorIRCAM", "Attorneys")",
+                data: "q=" + RCSEncryt("/IRCAMAPI/AdministratorIRCAM/PreviousAssessmentReport.php?DID=" + $("#applicationNumber_").val()),
+                "method": "GET",
+                "headers": {
+                    "accept": "application/json",
+                    "Access-Control-Allow-Origin": "*"
+                }
+            }
+            $.ajax(settings).done(function (response) {
+                console.log(response);
+                HoldOn.close();
+                if (response != 0) {
+                    $("#applicationNo").val($("#applicationNumber_").val());
+                    $("#PrevAssesmentDashPDFViewer").submit();
+                } else {
+                    HoldOn.close();
+                    swal("No assessment report found", "", "error");
+                }
+            });
+
+
+        });
+
+
+        $(document).on("click", "#EscalationsApp", function () {
+
+            $("#var1ApplicationNo").val($("#applicationNumber_").val());
+            $("#var1RateNo").val($("#rateno_").val());
+            $("#var1ERFDesc").val($("#erfdesc_").val());
+            $("#var1Attorney").val($("#attorneyname_").val());
+            $("#var1AssignedTo").val($("#assignedto_").val());
+            $("#toEscalations").submit();
+        });
+
+        $(document).on("click", "#DeleteThisApp", function () {
+            $("#appNum").html($("#applicationNumber_").val());
+            $("#attName").val($("#attorneyname_").val());
+            $("#attEmail").val($("#attorneyemail_").val());
+            $("#StatusChange").prop('selectedIndex', 0);
+            $("#DoChangeStatus").modal('show');
+        });
+
+        $(document).on("click", "#ChangeStatusV", function () {
+            $("#appNumz").html($("#applicationNumber_").val());
+            $("#ApplicationNoz").html($("#applicationNumber_").val());
+            $("#attNamez").val($("#attorneyname_").val());
+            $("#AttorneyName").val($("#attorneyname_").val());
+            $("#attEmailz").val($("#attorneyemail_").val());
+            $("#StatusChangez").prop('selectedIndex', 0);
+            $("#changeStatus").modal('show');
+        });
+
+        $(document).on("click", "#reSubDataStatusd", function () {
+
+
+            var myStatus = $("#StatusChange option:selected").val();
+            var appNum = $("#appNum").html();
+            var att = $("#attName").val();
+            var attE = $("#attEmail").val();
+            var loggedINU = '@Session["FirstName"] @Session["LastName"]';
+
+            var passedStatus = "";
+
+            if (myStatus == "Withdraw" || myStatus == "Delete") {
+                if (myStatus == "Withdraw") {
+                    passedStatus = "Withdrawn";
+                } else {
+                    passedStatus = "Deleted";
+                }
+
+                $("#DoChangeStatus").modal('hide');
+
+                swal({
+                    title: "Are you sure?",
+                    text: "You want to " + myStatus+" this application?",
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                }).then((willDelete) => {
+                    if (willDelete) {
+
+                        HoldOn.open({
+                            message: 'Loading..Please Wait',
+                            textColor: "white"
+                        });
+                        var params = appNum + "&Aname=" + att + "&clerckname=" + loggedINU + "&status=" + passedStatus + "&attorneyEmail=" + attE;
+
+                        $.ajax({
+                            url: "@Url.Action("ManageApplications", "BackOffice")?appNum=" + appNum + "&att=" + att + "&loggedINU=" + loggedINU + "&passedStatus=" + passedStatus + "&attE=" + attE,
+                            type: 'GET',
+                            contentType: 'application/json;charset=utf-8',
+                            dataType: 'json',
+                            success: function (res) {
+                                HoldOn.close();
+                                console.log(res);
+                                swal({
+                                    title: "",
+                                    text: "Successfully " + passedStatus,
+                                    icon: "success",
+                                }).then((willDelete) => {
+                                    location.reload();
+                                });
+                            }
+                        });
+                    } else {
+                        HoldOn.close();
+                    }
+                });
+
+            } else {
+                swal(appNum,
+                    "Please select status",
+                    "error"
+                );
+            }
+
+        });
+
+        $(document).on("click", "#EmaliDApp", function () {
+                var AppNo = $("#applicationNumber_").val();
+
+                var dataToBeSend = {
+                    "applicationNumber": AppNo
+                };
+                $.ajax({
+                    url: "/Attorneys/GetDepartments",
+                    type: "post",
+                    data: JSON.stringify(dataToBeSend),
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (data) {
+                        if (data) {
+                            //listDepartments
+                            $('#listDepartmentss tbody').empty();
+                            //console.log(data);
+                            for (var i = 0; i < data.length; i++) {
+                                //listDepartments
+                                if (data[i].DepartmentName1 != "BO") {
+                                    drawsDepartment(data[i]);
+                                }
+
+                                if (i + 1 == data.length) {
+
+                                    $("#AppToCommD").val(AppNo);
+                                    $("#AppCommDModal").modal('show');
+
+
+                        var settingsBatch = {
+                                'cache': false,
+                                'dataType': "jsonp",
+                                "async": true,
+                                "crossDomain": true,
+                                "url": "@Url.Action("genericServ", "Attorneys")",
+                                "data": "q=" + RCSEncryt("/batchPerDepartmentTable?ApplicationNumber=" + AppNo),
+                                "method": "GET",
+                                "headers": {
+                                    "accept": "application/json",
+                                    "Access-Control-Allow-Origin": "*"
+                                }
+                            }
+
+                            $.ajax(settingsBatch).done(function (responsePerDep) {
+
+                                //alert((responsePerDep["batch"].Real));
+
+                                $("#2badge").html(responsePerDep["batch"].Water);
+                                $("#3badge").html(responsePerDep["batch"].Electricity);
+                                $("#4badge").html(responsePerDep["batch"].SIE);
+                                $("#5badge").html(responsePerDep["batch"].Accounts);
+                                $("#1badge").html(responsePerDep["batch"].Real);
+
+
+                            });
+                                }
+                            }
+
+
+
+
+                        }
+                    },
+                    error: function () {
+                        alert("Oh noes");
+                    }
+                });
+            });
+
+        $(document).on("click", ".openCommunication", function () {
+            var dataId = $(this).attr('id');
+            var arr = dataId.split(';');
+
+            $("#var1DepartmentName").val(arr[1]);
+            $("#var1DepartmentID").val(arr[0]);
+            $("#var2ApplicationRef").val($("#AppToCommD").val());
+
+            $("#formDepartment").submit();
+
+        });
+
+
+    $("#logoutID").click(function () {
+
+        swal({
+            title: "Are you sure you want to Logout?",
+            text: "",
+            icon: "warning",
+            buttons: true,
+            buttons: ['NO', 'YES'],
+            dangerMode: true,
+        }).then(function (willDelete) {
+            if (willDelete) {
+                //Session.Clear();
+                location.href = "/Account/LogOff";
+
+            } else {
+                swal("Session is active");
+            }
+        });
+
+    });
+
+        $(document).on("click", ".viewDApprovals", function () {
+            $("#dpAppx").html('');
+            $("#dpAppx").empty();
+            var dataId = $(this).attr('id');
+            //alert(dataId);
+
+            HoldOn.open({
+                message: 'Loading..Please Wait',
+                textColor: "white"
+            });
+
+            var dataToBeSend = {
+                "Application": dataId
+            };
+
+            $.ajax({
+                url: "/Attorneys/ViewApprovals",
+                type: "post",
+                dataType: "json",
+                data: JSON.stringify(dataToBeSend),
+                contentType: "application/json",
+                success: function (data) {
+                    console.log(data.length);
+                    console.log(data);
+                    HoldOn.close();
+                    var acc = "Pending"
+                    var Elec = "Pending"
+                    var Water = "Pending"
+                    var RE = "Pending"
+                    var SIE = "Pending"
+
+                    if (data.Accounts == 1) {
+                        acc = "Complete";
+                    }
+                    if (data.Electricity == 1) {
+                        Elec = "Complete";
+                    }
+                    if (data.Water == 1) {
+                        Water = "Complete";
+                    }
+                    if (data.RealEstates == 1) {
+                        RE = "Complete";
+                    }
+                    if (data.SIE == 1) {
+                        SIE = "Complete";
+                    }
+
+
+                    $("#dpAppx").append('<tr><td>Accounts Management Department</td><td>' + acc + '</td></tr>');
+                    $("#dpAppx").append('<tr><td>Electricity Department</td><td>' + Elec + '</td></tr>');
+                    $("#dpAppx").append('<tr><td>Water Department</td><td>' + Water + '</td></tr>');
+                    $("#dpAppx").append('<tr><td>Real Estate Department</td><td>' + RE + '</td></tr>');
+                    $("#dpAppx").append('<tr><td>SIE Department</td><td>' + SIE + '</td></tr>');
+
+                    $("#ApprovalsDepartmentModal").modal('show');
+
+                },
+                error: function (errodata) {
+                    HoldOn.close();
+                    console.log(errodata);
+                    $('#ManageUserEditModal').modal('show');
+                }
+            });
+        });
+
+
+        $('#reSubDataStatus').click(function () {
+
+            if (!$('#ChangeStatusform').parsley().validate("ChangeStatusformV")) {
+                return false;
+            }
+
+            var Status = $("#StatusChangez option:selected").val();
+            var StatusText = $("#StatusChangez option:selected").text();
+            $("#changeStatus").modal("hide");
+            var applicationNumber = $("#applicationNumber_").val();
+            var attorneyname = $("#AttorneyName").val();
+
+
+
+            if (Status == "Guarantee_Outstanding") {
+                GuaranteeProcess(applicationNumber, attorneyname);
+            } else if (Status == "Assessment_Payment_Successful") {
+                $("#ChangedStatus" + applicationNumber).html(StatusText);
+                IssueRccProcess($("#applicationNumber_").val(), attorneyname);
+            } else if (Status == "reassessment") {
+                $("#ChangedStatus" + applicationNumber).html(StatusText);
+                ReAssessProcess(applicationNumber, attorneyname);
+                //lana
+            } else if (Status == "Query" ) {
+                $("#ChangedStatus" + applicationNumber).html(StatusText);
+
+                showQuery();
+
+
+            }
+
+            else if (Status == "Awaiting_Assessment_Payment")
+            {
+                $("#ChangedStatus" + applicationNumber).html(StatusText);
+                Awaiting_Assessment_Payment();
+
+            }
+            else {
+                $("#ChangedStatus" + applicationNumber).html(StatusText);
+            }
+
+            $("#IssueRCC").show();
+            //fully();
+
+
+        });
+
+        var ODIDRecievers = null;
+        var ODID = null;
+        var ODIDName = null;
+        $(document).on("click", ".shareDep", function () {
+            var id = $(this).attr('id');
+            selectedDepartment = id;
+
+            if (selectedDepartment === "deps5") {
+                $("#Dep").html("Accounts Management");
+                ODID = 5;
+                ODIDName = "Accounts Management";
+                ODIDRecievers = $("#deps5r").val();
+            }
+            if (selectedDepartment === "deps4") {
+                $("#Dep").html("SIE");
+                ODID = 4;
+                ODIDName = "SIE";
+                ODIDRecievers = $("#deps4r").val();
+            }
+            if (selectedDepartment === "deps3") {
+                $("#Dep").html("Electricity");
+                ODID = 3;
+                ODIDName = "Electricity";
+                ODIDRecievers = $("#deps3r").val();
+            }
+            if (selectedDepartment === "deps2") {
+                $("#Dep").html("Water");
+                ODID = 2;
+                ODIDName = "Water";
+                ODIDRecievers = $("#deps2r").val();
+            }
+            if (selectedDepartment === "deps1") {
+                $("#Dep").html("Real Estates");
+                ODID = 1;
+                ODIDName = "Real Estates";
+                ODIDRecievers = $("#deps1r").val();
+            }
+
+        });
+
+        $('#textareaComment').on('keypress keydown keyup', function () {
+            if ($(this).val().replace(/\s/g, "").length < 3) {
+                $('#submitting').prop('disabled', true);
+            } else {
+                $('#submitting').prop('disabled', false);
+            }
+        });
+
+
+      $(document).on("click", "#submitting", function () {
+            $("#pleasewait").modal("show");
+
+            var id = $("#applicationNumber_").val();
+            var textareaComment = $("#textareaComment").val();
+            var val = 1;
+
+
+            if (ODID == null) {
+                swal({
+                    title: "Form Incomplete",
+                    text: "Please select a department.",
+                    icon: "error",
+                    dangerMode: false,
+                });
+                return false;
+            }
+
+            HoldOn.open({
+                message: 'Loading..Please Wait',
+                textColor: "white"
+            });
+
+            $('#reAssessDepartments').modal('hide');
+            var settings = {
+                'cache': false,
+                'dataType': "jsonp",
+                "async": true,
+                "crossDomain": true,
+                "url": "@Url.Action("ReAssessment", "Attorneys")",
+                "data": "q=" + RCSEncryt("/IRCAMAPI/AdministratorIRCAM/ReAssessmentOverride.php?id=" + id + "&val=" + val + "&ODID=" + ODID + "&textareaComment=" + escape(textareaComment)),
+                "method": "GET",
+                "headers": {
+                    "accept": "application/json",
+                    "Access-Control-Allow-Origin": "*"
+                }
+            }
+
+            $.ajax(settings).done(function (response) {
+                //alert(response);
+                if (response != 1) {
+
+                    var settingstwo = {
+                        'cache': false,
+                        'dataType': "jsonp",
+                        "async": true,
+                        "crossDomain": true,
+                        "url": "@Url.Action("CopyRecordsByRateNumber", "Attorneys")",
+                        "data": "q=" + RCSEncryt("/IRCAMAPI/AdministratorIRCAM/ReAssessmentOverride.php?id=" + id + "&val=" + val + "&ODID=" + ODID + "&textareaComment=" + escape(textareaComment)),
+                        "method": "GET",
+                        "headers": {
+                            "accept": "application/json",
+                            "Access-Control-Allow-Origin": "*"
+                        }
+                    }
+
+                    $.ajax(settingstwo).done(function (response) {
+                       // alert(response);
+                        swal({
+                            title: "",
+                            text: "Submiited Sussesfully",
+                            icon: "success",
+                        });
+
+                        HoldOn.close();
+                        location.reload();
+
+
+
+                    });
+                }
+
+                else {
+
+                    swal({
+                        title: "",
+                        text: "Not Submitted",
+                        icon: "success",
+                    });
+
+                    HoldOn.close();
+                    location.reload();
+
+                }
+
+          });
+
+            });
+
+
+        });
+
+        //$(document).on("click", "#ManageQueries", function () {
+        //    $('#listManagedQueries tbody').empty();
+        //    var AppNo = $("#applicationNumber_").val();
+        //    var dataToBeSend = {
+        //        "applicationNumber": AppNo
+        //    };
+        //    $.ajax({
+        //        url: "/Attorneys/ManageQueries",
+        //        type: "post",
+        //        data: JSON.stringify(dataToBeSend),
+        //        dataType: "json",
+        //        contentType: "application/json",
+        //        success: function (data) {
+        //            if (data.length > 0) {
+        //                for (var i = 0; i < data.length; i++) {
+        //                    console.log(data[i]);
+        //                    drawManageQuery(data[i]);
+        //                }
+        //                $("#QueryStatus").hide();
+        //                $("#AppToManageQuery").val(AppNo);
+
+        //                $("#AppManageQueriesDModal").modal('show');
+        //            } else {
+        //                $("#QueryStatus").text("No queries found");
+        //                $("#AppManageQueriesDModal").modal('show');
+        //            }
+
+        //        },
+        //        error: function (data) {
+        //            console.log(data);
+        //            alert("Oh noes");
+        //        }
+        //    });
+
+    //});
+
+    //lsiting to the slected querry
+    // When any checkbox is checked or unchecked
+    $(document).on('change', '.query-checkbox', function () {
+        let anyChecked = $('.query-checkbox:checked').length > 0;
+
+        if (anyChecked) {
+            $('#btnResolveSelected').fadeIn(); // or .show()
+        } else {
+            $('#btnResolveSelected').fadeOut(); // or .hide()
+        }
+    });
+    //end
+
+    //Clear state when modal closes
+    $('#AppManageQueriesDModal').on('hidden.bs.modal', function () {
+        $('.query-checkbox').prop('checked', false);
+        $('#btnResolveSelected').hide();
+    });
+    //end
+
+    $(document).on("click", "#ManageQueries", function () {
+        $('#listManagedQueries tbody').empty();
+           var AppNo = $("#applicationNumber_").val();
+           var dataToBeSend = {
+              "applicationNumber": AppNo
+           };
+        $.ajax({
+            url: "/Attorneys/ManageQueries",
+            type: "post",
+            data: JSON.stringify(dataToBeSend),
+            dataType: "json",
+            contentType: "application/json",
+            success: function (data) {
+                // Clear existing rows and message
+                $("#listManagedQueries tbody").empty();
+                $("#QueryStatus").text("");
+
+                if (data.length > 0) {
+                    for (var i = 0; i < data.length; i++) {
+                        let row = `
+                                 <tr>
+                                   <td><input type="checkbox" class="query-checkbox" value="${data[i].id}" /></td>
+                                    <td>${data[i].queryType}</td>
+                                    <td>${data[i].queryComm}</td>
+                                    <td></td>
+                                </tr>
+                                `;
+
+                        $("#listManagedQueries tbody").append(row);
+                    }
+
+                    $("#QueryStatus").hide();
+                    $("#AppToManageQuery").val(AppNo);
+                    $("#AppManageQueriesDModal").modal('show');
+                } else {
+                    $("#QueryStatus").text("No queries found");
+                    $("#AppManageQueriesDModal").modal('show');
+                }
+            },
+            error: function (data) {
+                console.log(data);
+                alert("Oh noes");
+            }
+        });
+    });
+    //
+    $(document).on('click', '#btnResolveSelected', function () {
+        let AppNo = $("#applicationNumber_").val();
+        let attemail = $("#attorneyemail_").val();
+        let attname = $("#attorneyname_").val();
+       // alert(attname);
+
+        // Make sure at least one checkbox is checked
+        if ($('.query-checkbox:checked').length === 0) {
+            Swal.fire('No queries selected', 'Please select at least one query to resolve.', 'warning');
+            return;
+        }
+
+        Swal.fire({
+            title: 'Are you sure?',
+            text: `You are resolving queries for application ${AppNo}`,
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, resolve them',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '/Attorneys/ResolveQueriesByAppNumber',
+                    type: 'POST',
+                    data: JSON.stringify({ appNo: AppNo, email: attemail, name: attname }),
+                    contentType: 'application/json',
+                    success: function () {
+                        Swal.fire('Resolved!', 'All selected queries have been marked as resolved.', 'success');
+                        location.reload();
+                        // Remove selected rows from the table
+                        $('.query-checkbox:checked').closest('tr').remove();
+                        $('#btnResolveSelected').hide();
+                    },
+                    error: function () {
+                        Swal.fire('Error!', 'Could not resolve queries. Try again later.', 'error');
+                    }
+                });
+            }
+        });
+    });
+
+    //
+
+    function showQuery( ) {
+
+        $('#queryModal').modal('show');
+       // $('.queryform').show();
+       // $('#SubmitQuery1').show();// The function returns the product of p1 and p2o
+    }
+
+    function GuaranteeProcess(ApplicationNo, AttorneyName) {
+
+
+      //  GuaranteeEmail(ApplicationNo, AttorneyName);
+        var urlParam = "APP_NO=" + ApplicationNo + "&GOUTS=1";
+
+        var settings = {
+            'cache': false,
+            'dataType': "jsonp",
+            "async": true,
+            "crossDomain": true,
+            "data": "",
+            "url": "@Url.Action("IRCAMAPIAdministratorIRCAM", "Attorneys")",
+            "data": "q=" + RCSEncryt("/IRCAMAPI/AdministratorIRCAM/BankGuarantee.php?APP_NO=" + ApplicationNo + "&GOUTS=1"),
+            "method": "GET",
+            "headers": {
+                "accept": "application/json",
+                "Access-Control-Allow-Origin": "*"
+            }
+        }
+        //
+        swal({
+            title: "",
+            text: "Submiited Sussesfully",
+            icon: "success",
+        });
+
+     location.reload();
+
+
+    }
+
+    function GuaranteeEmail(ApplicationNumber, AttorneyName) {
+        var loggedINU = $("#assignedto_").val();
+        var attE = $("#attorneyemail_").val();
+
+        var params = ApplicationNumber + "&Aname=" + AttorneyName + "&clerckname=" + loggedINU + "&status=Guarantee Outstanding&attorneyEmail=" + attE;
+
+        $.ajax({
+                  url: "@Url.Action("RCSWebAPIGeneric", "AttorneyServices")",
+                  data: "q=" + RCSEncryt("/api/ManageApplications/StatusChanged?applicationnumber=" + params),
+                  type: 'GET',
+                  dataType: 'json',
+                  success: function (res) {
+                      console.log(res);
+                  }
+              });
+
+    }
+
+    function ChangeStatusOnProcess(applicationNumber, StatusText, AttorneyName) {
+        var loggedINU = $("#userLoggedin").html();
+        var attE = $("#AttorneyEmail").val();
+        $("#pleasewaitModal").modal('show');
+
+        var params = applicationNumber + "&Aname=" + AttorneyName + "&clerckname=" + loggedINU + "&status=" + StatusText + "&attorneyEmail=" + attE;
+
+
+        $.ajax({
+                  url: "@Url.Action("RCSWebAPIGeneric", "AttorneyServices")",
+                  data: "q=" + RCSEncryt("/api/ManageApplications/StatusChanged?applicationnumber=" + params),
+                  type: 'GET',
+                  dataType: 'json',
+            success: function (res) {
+                console.log(res);
+                      swal({
+                          title: "",
+                          text: "Status Successfully Changed",
+                          icon: "success",
+                      }).then((willDelete) => {
+                          location.reload();
+                      });
+                  }
+              });
+
+    }
+    function ReAssessProcess(applicationNumber, AttorneyName) {
+        $("#ApplicNumber").val(applicationNumber);
+        $("#textareaComment").val("");
+        $('input:radio[name="radioxz"]').removeAttr('checked');
+        $('input:radio[name="radioxz"]').prop('checked', false);
+        $("#reAssessDepartments").modal("show");
+    }
+
+    function IssueRccProcess(applicationNumber, AttorneyName) {
+        var urlParam = "APP_NO=" + applicationNumber + "&GOUTS=2";
+        //issuerccEmail(applicationNumber, AttorneyName);
+
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+
+        var settings = {
+            'cache': false,
+            'dataType': "jsonp",
+            "async": true,
+            "crossDomain": true,
+            "url": "@Url.Action("IRCAMAPIAdministratorIRCAM", "Attorneys")",
+            "data": "q=" + RCSEncryt("IRCAMAPI/AdministratorIRCAM/BankGuarantee.php?APP_NO=" + applicationNumber + "&GOUTS=2"),
+            "method": "GET",
+            "headers": {
+                "accept": "application/json",
+                "Access-Control-Allow-Origin": "*"
+            }
+        }
+
+        swal(
+            {
+                title: "",
+                text: "Assessment Payment Recieved",
+                icon: "success",
+            });
+        //swal.close();
+        HoldOn.close();
+        location.reload();
+        $.ajax(settings).done(function (response) {
+
+            HoldOn.close();
+            alert(respsonse);
+
+            if (response == null) {
+
+                swal(
+                    {
+                        title: "",
+                        text: "Assessment Payment Recieved",
+                        icon: "success",
+                    });
+                //swal.close();
+                location.reload();
+
+            }
+        });
+    }
+    function Awaiting_Assessment_Payment () {
+
+        var applicationNumber = $("#applicationNumber_").val();
+
+
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+
+      var settings = {
+        cache: false,
+        dataType: "json",
+        async: true,
+        crossDomain: true,
+          url: `/Attorneys/assessmentwaiting?ApplNo=${applicationNumber}`,
+        method: "POST",
+        headers: {
+            accept: "application/json",
+            "Access-Control-Allow-Origin": "*"
+        }
+    };
+        $.ajax(settings).done(function (response) {
+
+            HoldOn.close();
+
+            if (response == 1)
+            {
+
+                swal({
+                    title: "",
+                    text: "successfuly changed",
+                    icon: "success",
+                });
+
+                location.reload();
+
+                //here//
+            }
+        });
+    }
+
+    $('#SubmitQuery1').on('click', function () {
+
+
+
+
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+
+        var queryType ="Query"
+
+       // var queryType = $("#QueryType option:selected").text();
+        var qComment = $("#QueryFormVtextarea1").val();
+        var ApplNo = $("#applicationNumber_").val();
+
+
+
+        var dataToBeSend = {
+            "queryType": queryType,
+            "qComment": qComment,
+            "ApplNo": ApplNo
+        };
+
+        $.ajax({
+            url: "/Attorneys/SubmitQueryApps",
+            type: "post",
+            dataType: "json",
+            data: JSON.stringify(dataToBeSend),
+            contentType: "application/json",
+            success: function (data) {
+                HoldOn.close();
+                swal({
+                    title: "",
+                    text: "Query has been successfully submitted",
+                    icon: "success",
+                }).then((value) => {
+                     location.reload();
+                    //location.href = "/Attorneys/admin_Dash";
+                });
+            }
+        });
+
+    });
+
+    function OpenRCC() {
+
+        var ids = $("#applicationNumber_").val();
+
+
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+
+        var fileName = "RCC_" + ids + ".pdf";
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "/Attorneys/_RCC?_ref=" + ids, true);
+        xhr.responseType = "blob";
+        xhr.onload = function () {
+            HoldOn.close();
+            if (this.status == 200) {
+                var blob = this.response;
+                if (window.navigator.msSaveOrOpenBlob) {
+                    navigator.msSaveBlob(blob, fileName);
+                } else {
+                    var link = document.createElement('a');
+                    link.href = window.URL.createObjectURL(blob);
+                    link.download = fileName;
+                    link.click();
+                    window.URL.revokeObjectURL(link.href);
+                }
+            }
+        }; xhr.send();
+
+    }
+
+    function drawManageQuery(rowData) {
+        //var attN = rowData.sub_First + ' ' + rowData.sub_Last;
+        //alert(rowData.queryId);
+        var row = $("<tr />")
+        $("#listManagedQueries").append(row);
+        row.append($('<td>' + rowData.queryType + '</a></td>'));
+        row.append($("<td>" + rowData.queryComm + "</td>"));
+    }
+
+
+</script>
+</html>

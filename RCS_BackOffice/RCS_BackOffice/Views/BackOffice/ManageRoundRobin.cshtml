@@ -1,0 +1,566 @@
+﻿
+@{
+    ViewBag.Title = "ManageRoundRobin";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<link href="~/assets/vendor/flatpickr/flatpickr.min.css" rel="stylesheet" />
+<table id="ManageRoundRobinTBL" class="table table-md mb-0 table-striped table-bordered">
+    <thead style="background: #245DAA; color: #ffffff;">
+        <tr>
+            <!--th style="color: white;padding-top: 0px;padding-bottom: 5px;text-align:top" data-sort="id">No.<br></th-->
+            <th>Service No.</th>
+            <th>User Name</th>
+            <th>Date From</th>
+            <th>Date To</th>
+            <th>Exclusion Reason</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody class="list" id="Detailstable">
+    </tbody>
+</table>
+<div id="exclModals" class="modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title headCol">Exclusion Reasons</h5>
+            </div><!-- /.modal-header -->
+            <input type="hidden" id="ExcReasonID">
+            <div class="modal-body">
+                <ul class="list-group mb-3">
+       
+                </ul>
+            </div><!-- /.modal-body -->
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<script src="~/assets/jquery.min.js" type="text/javascript"></script>
+<!----SESSION---->
+<script src="~/assets/vendor/flatpickr/flatpickr.min.js"></script>
+<script src="~/assets/moment.min.js"></script>
+<script src="~/assets/jquery.session.js"></script>
+<script src="~/assets/vendor/parsleyjs/parsley.min.js"></script>
+<script type="text/javascript">
+
+    //$(function () {
+    //    $(".exdates").datepicker({ beforeShowDay: $.datepicker.noWeekends });
+    //});
+
+    $(document).ready(function () {
+
+           $.ajax({
+      url: "@Url.Action("LoadExcludeRoundRobinReasons", "BackOffice")",
+      type: 'GET',
+      contentType: 'application/json;charset=utf-8',
+      dataType: 'json',
+      success: function (response) {
+
+          response.forEach(function (reason) {
+              // Create list item HTML dynamically and append it to the list of reasons
+              var listItem = '<li class="list-group-item item-icon">';
+              listItem += '<input type="radio" value="' + reason.Description + '" name="filter" id="radio' + reason.ReasonId + '">';
+              listItem += '<label for="radio' + reason.Description + '" class="icon"></label>';
+              listItem += '<span class="item-title">' + reason.Description + '</span>';
+              listItem += '</li>';
+              $('.modal-body ul').append(listItem);
+          });
+
+          // Bind change event to dynamically added radio buttons
+          $('input[type=radio][name=filter]').on('change', function () {
+
+              //ExcReasonID
+              $('#exclModals').modal('hide');
+              $('#' + $("#ExcReasonID").val()).val(this.value);
+
+          });
+      },
+      error: function (xhr, status, error) {
+          // Handle error if request fails
+          console.error(error);
+          swal({
+              title: "Round Robin",
+              text: "Something went wrong!",
+              icon: "error",
+              dangerMode: false,
+          });
+      }
+  });
+
+
+        $('input[type=radio][name=filter]').on('change', function () {
+            //ExcReasonID
+            $('#exclModals').modal('hide');
+            $('#' + $("#ExcReasonID").val()).val(this.value);
+            //alert( this.value );
+        });
+
+
+        $(document).on("click", ".exclude", function () {
+            var id = $(this).attr("id");
+            var start = $('#start-' + id).val();
+            var end = $('#end-' + id).val();
+            var ExclusionReason = $('#' + id).val();
+
+            if (!start) {
+                swal({
+                    title: "Form Incomplete.",
+                    text: "Please select the start date.",
+                    icon: "error",
+                    dangerMode: false,
+                });
+                return false;
+            }
+
+            if (!end) {
+                swal({
+                    title: "Form Incomplete.",
+                    text: "Please select the end date.",
+                    icon: "error",
+                    dangerMode: false,
+                });
+                return false;
+            }
+
+
+
+            if (!ExclusionReason) {
+                swal({
+                    title: "Form Incomplete.",
+                    text: "Please select exclusion reason.",
+                    icon: "error",
+                    dangerMode: false,
+                });
+                return false;
+            }
+
+
+            if (moment(start).isAfter(end)) {
+                swal({
+                    title: "Form Incomplete.",
+                    text: "Exclusion end date cannot be earlier than exclusion start date.",
+                    icon: "error",
+                    dangerMode: false,
+                });
+                return false;
+            }
+
+            HoldOn.open({
+                message: 'Loading..Please Wait',
+                textColor: "white"
+            });
+
+            $.ajax({
+                url: "@Url.Action("ExcludeRoundRobin", "BackOffice")?ServiceNo=" + id + "&FromDate=" + start + "&ToDate=" + end + "&ExclusionReason=" + ExclusionReason,
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    if (response) {
+                        swal({
+                            title: "",
+                            text: "User Excluded Successfully",
+                            icon: "success",
+                        }).then((willDelete) => {
+                            location.reload();
+                        });
+                    }
+                }
+            });
+
+
+            var ar = [];
+
+            // Trigger the displayAllApps AJAX request to get all applications
+            $.ajax({
+                url: "@Url.Action("displayAllApps", "BackOffice")?id=" + @Session["DepartmentID"],
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log("========response=========");
+                    console.log(response);
+
+                    // Check the response to filter and select the applications
+                    if (response.length > 0) {
+                        for (var i = 0; i < response.length; i++) {
+                            if (response[i].isArchived === false &&
+                                response[i].App_Status !== 'Deleted' &&
+                                response[i].App_Status !== 'Withdrawn' &&
+                                response[i].App_Status !== 'RCC Issued') {
+                                // Push the application number to the array
+                                ar.push({ ApplicationNumber: response[i].ApplicationNumber });
+                            }
+                        }
+
+                        if (ar.length >= 1) {
+                            var myObj = {
+                                "OverrideRequest": {
+                                    "ApplicationList": ar,
+                                    "Reassignee": '@Session["ServiceNo"].ToString()'
+                                }
+                            };
+
+                            console.log("==================");
+                            console.log("myr=" + escape(JSON.stringify(myObj)));
+
+                            var myr = JSON.stringify(myObj);
+
+                            $.ajax({
+                                url: "@Url.Action("OvrRRB", "BackOffice")",  // Use the URL without query string parameters
+                                type: 'POST', 
+                                contentType: 'application/json;charset=utf-8',  
+                                dataType: 'json',
+                                data: JSON.stringify({ myr: myr }), 
+                                success: function (response) {
+                                    HoldOn.close();
+                                    console.log(response);
+                                    if (response) {
+                                        location.reload();
+                                    }
+                                },
+                                error: function (xhr, status, error) {
+                                    HoldOn.close();
+                                    console.error("Error: " + error);
+                                    swal({
+                                        title: "Error",
+                                        text: "An error occurred while processing the request.",
+                                        icon: "error",
+                                        dangerMode: false,
+                                    });
+                                }
+                            });
+                        
+
+                        } else {
+                            $('#pleaseWaitModal').modal('hide');
+                            swal({
+                                title: "Error: No valid application found.",
+                                text: "No applications found that can be sent back to the Round Robin.",
+                                icon: "error",
+                                dangerMode: false,
+                            });
+                        }
+                    }
+                    else {
+                        $('#pleaseWaitModal').modal('hide');
+                        swal({
+                            title: "Error: No applications found.",
+                            text: "There are no applications to process.",
+                            icon: "error",
+                            dangerMode: false,
+                        });
+                    }
+                }
+            });
+
+        });
+
+        $(document).on("click", ".reinstate", function () {
+            var id = $(this).attr("id");
+            $('#start-' + id).val("");
+            $('#end-' + id).val("");
+
+            swal({
+                title: "Are you sure you want to re-instate this User?",
+                text: "",
+                icon: "warning",
+                buttons: true,
+                buttons: ['NO', 'YES'],
+                dangerMode: true,
+            })
+                .then((willDelete) => {
+                    if (willDelete) {
+                         HoldOn.open({
+                            message: 'Loading..Please Wait',
+                            textColor: "white"
+                        });
+
+                        $.ajax({
+                            url: "@Url.Action("ReinstateRoundRobin", "BackOffice")?ServiceNo=" + id,
+                            type: 'GET',
+                            contentType: 'application/json;charset=utf-8',
+                            dataType: 'json',
+                            success: function (response) {
+                                HoldOn.close();
+                                console.log(response);
+                                if (response){
+                                    swal({
+                                        title: "",
+                                        text: "User Reinstated Successfully",
+                                        icon: "success",
+                                    }).then((willDelete) => {
+                                        location.reload();
+                                    });
+                                }
+                            }
+                        });
+
+
+                    } else {
+                        swal.close();
+                    }
+                });
+
+        });
+
+    $(document).on("click", ".excl-reasons", function () {
+
+            var id = $(this).attr('id');
+            $("#ExcReasonID").val(id);
+            $('#exclModals').modal('show');
+        });
+
+         HoldOn.open({
+                    message: 'Loading..Please Wait',
+                    textColor: "white"
+         });
+
+        $.ajax({
+                url: "@Url.Action("GetAllRoundRobin", "BackOffice")?id=" + @Session["DepartmentID"],
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    //alert(response);
+                    if (response.length > 0) {
+
+                        for (var i = 0; i < response.length; i++) {
+                            drawSearchAddressRow(response[i], response.length);
+                        }
+                        $("#ManageRoundRobinTBL").fancyTable({
+                            sortColumn: 0,
+                            sortable: true,
+                            perPage: 7,
+                            pagination: true, // default: false
+                            paginationClass: "btnTBC btn-lightTBC",
+                            paginationClassActive: "activeTBC",
+                            searchable: true,
+                            globalSearch: true
+                        });
+                    }
+          }
+        });
+
+        $(document).on("click", ".exdates", function () {
+            var id = $(this).attr('id');
+            var vl = $(this).val();
+
+
+            $('#' + id).val(vl);
+            $('#' + id).flatpickr({
+                minDate: "today",
+                altInput: true,
+                dateFormat: "Y-m-d",
+                "disable": [
+                    function (date) {
+                        // return true to disable
+                        return (date.getDay() === 0 || date.getDay() === 6);
+
+                    }
+                ],
+                "locale": {
+                    "firstDayOfWeek": 1 // start week on Monday
+                }
+            });
+        });
+
+
+
+        var $date = $('.exdates').data('date');
+        console.log($date); // this will return the correct value
+
+        $('.exdates').flatpickr({ wrap: true });
+
+
+
+    });
+
+    function drawSearchAddressRow(rowData, userCount) {
+        console.log(rowData);
+
+        var row = $("<tr />");
+        $("#ManageRoundRobinTBL").append(row);
+
+        // Determine if inputs should be disabled
+        var inputsDisabled = userCount < 2;
+
+        // Create input elements
+        var startDateInput = $("<input>", {
+            class: 'exdates flatpickr form-control',
+            id: 'start-' + rowData.ServiceNo,
+            readonly: 'readonly',
+            placeholder: 'yyyy-mm-dd',
+            type: 'text',
+            'data-toggle': 'flatpickr',
+            'data-min-date': 'today',
+            disabled: inputsDisabled
+        });
+
+        var endDateInput = $("<input>", {
+            class: 'exdates flatpickr form-control',
+            id: 'end-' + rowData.ServiceNo,
+            readonly: 'readonly',
+            placeholder: 'yyyy-mm-dd',
+            type: 'text',
+            'data-toggle': 'flatpickr',
+            'data-min-date': 'today',
+            disabled: inputsDisabled
+        });
+
+        var reasonInput = $("<input>", {
+            id: rowData.ServiceNo,
+            class: "excl-reasons form-control",
+            value: "loading...",
+            readonly: true,
+            placeholder: "Select Reason",
+            type: "text",
+            disabled: inputsDisabled
+        });
+
+        // Append columns to the row
+        row.append($("<td>" + rowData.ServiceNo + "</td>"));
+        row.append($("<td>" + rowData.LastName + " " + rowData.FirstName + "</td>"));
+        row.append($("<td>").append(startDateInput).append('<div class="input-highlight"></div>'));
+        row.append($("<td>").append(endDateInput).append('<div class="input-highlight"></div>'));
+        row.append($("<td>").append(reasonInput));
+
+        // Create buttons
+        var excludeButton = $("<button>", {
+            id: rowData.ServiceNo,
+            type: "button",
+            class: "btn btn-sm btn-primary waves-effect waves-light exclude",
+            text: "Exclude from Round Robin",
+            disabled: inputsDisabled
+        });
+
+        var reinstateButton = $("<button>", {
+            id: rowData.ServiceNo,
+            type: "button",
+            class: "btn btn-sm btn-success waves-effect waves-light reinstate",
+            text: "RE-INSTATE TO ROUND ROBIN",
+            style: "color:white; display:none;" // Initially hidden using CSS
+        });
+
+        // Append both buttons to the same "Action" column
+        var actionColumn = $("<td>", { id: "action-" + rowData.ServiceNo });
+        actionColumn.append(excludeButton);
+        actionColumn.append(reinstateButton);
+        row.append(actionColumn);
+
+        // Logic to toggle button visibility based on Department and userCount
+        if (rowData.Department == 'BO_R') {
+            reinstateButton.show(); // Show reinstate button
+            excludeButton.hide();  // Hide exclude button
+
+            // Disable the fields if conditions are met
+            if (rowData.FromDate) {
+                startDateInput.prop('disabled', true);
+            }
+            if (rowData.ToDate) {
+                endDateInput.prop('disabled', true);
+            }
+            if (rowData.ServiceNo) {
+                reasonInput.prop('disabled', true);
+            }
+        } else {
+            reinstateButton.hide(); // Hide reinstate button
+            excludeButton.show();   // Show exclude button
+        }
+
+        // Additional logic based on userCount
+        if (userCount < 2) {
+            swal({
+                title: "Only one user is available",
+                text: "",
+                icon: "warning",
+            }).then((willDelete) => {
+                // handle the alert response if needed
+            });
+        }
+
+        // Set min date for date inputs
+        var today = new Date();
+        var formattedDate = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
+        $('.exdates').attr('min', formattedDate);
+
+        // Additional setup based on rowData (e.g., setting dates)
+        if (rowData.Department == 'BO_R') {
+            var startDate = rowData.FromDate.date.split(' ')[0];
+            var endDate = rowData.ToDate.date.split(' ')[0];
+
+            $('#start-' + rowData.ServiceNo).val(startDate);
+            $('#end-' + rowData.ServiceNo).val(endDate);
+
+            displayReason(rowData.ServiceNo);
+        } else {
+            $("#" + rowData.ServiceNo).val("");
+        }
+    }
+
+
+
+
+    function displayReason(ServiceNo) {
+
+
+        $.ajax({
+            url: "@Url.Action("ExcludeReason", "BackOffice")?ServiceNo=" + ServiceNo,
+                            type: 'GET',
+                            contentType: 'application/json;charset=utf-8',
+                            dataType: 'json',
+                            success: function (response) {
+                                HoldOn.close();
+                                console.log(response);
+                                try {
+                                    $("#" + ServiceNo).val(response[0].ExclusionReason);
+                                } catch (e) {
+
+                                }
+                            }
+                    });
+
+    }
+    // Add click event listener to radio buttons
+    $('input[name="filter"]').click(function () {
+
+        var selectedValue = $(this).val();
+
+        $('#selectedRowId .excl-reasons').val(selectedValue);
+    });
+
+    var excludeButtonPressed = false;
+
+
+    $('.exclude-button').click(function () {
+
+        excludeButtonPressed = true;
+
+
+        $('#selectedRowId .excl-reasons').prop('readonly', true);
+    });
+
+
+    //set selected date on the exclude round robbin value
+    var excludeButtonPressed = false;
+
+
+    $('.exclude-button').click(function () {
+
+        excludeButtonPressed = true;
+
+
+        $('#selectedRowId .excl-reasons').prop('readonly', true);
+
+
+        var startDate = $('#start-' + rowData.ServiceNo).val();
+        var endDate = $('#end-' + rowData.ServiceNo).val();
+
+        $('#selectedRowId .exdates').val(startDate + ' to ' + endDate);
+    });
+
+</script>

@@ -1,0 +1,765 @@
+﻿
+@{
+    ViewBag.Title = "admin_inbox";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+    <style>
+        .headCol {
+            color: #00a8df;
+        }
+    </style>
+<div class="page-section">
+    <!-- .card -->
+    <div class="card card-fluid">
+        <!-- .card-header -->
+
+        <div class="container">
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" data-toggle="tab" href="#home">In Progress</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" href="#menu1">Saved</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" href="#menu2">Archived</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" href="#menu3">All</a>
+                </li>
+            </ul>
+
+            <!-- Tab panes -->
+            <div class="tab-content">
+                <div id="home" class="container tab-pane active">
+                    <br>
+                    <div class="table-responsive">
+                        <!-- .table -->
+                        <table id="TableInprogress" class="table table-md mb-0 table-striped table-bordered">
+                            <!-- thead -->
+                            <thead style="background: #245DAA; color: #ffffff;">
+                                <tr>
+                                    <th data-sort="id">Application Number</th>
+                                    <th data-sort="subject">Transfer Type</th>
+                                    <th data-sort="subject1">Rate Number</th>
+                                    <th data-sort="status">Property Address</th>
+                                    <th data-sort="agent">Assigned To</th>
+                                    <th data-sort="agent">Property Type</th>
+                                    <th data-sort="due-date">Application Status</th>
+                                    <th>Department Approvals</th>
+                                    @*<div id="PendingStatus">
+                                        </div>*@
+                                    <th>Action&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+                                </tr>
+                            </thead>
+                            <!-- tbody -->
+                            <tbody></tbody>
+                        </table><!-- /.table -->
+                    </div><!-- /.table-responsive -->
+                    <br />
+                </div>
+                <div id="menu1" class="container tab-pane fade">
+                    <br>
+                    <table id="TableSaved" class="table table-md mb-0 table-striped table-bordered">
+                        <!-- thead -->
+                        <thead style="background: #245DAA; color: #ffffff;">
+                            <tr>
+                                <th data-sort="id">Application Number</th>
+                                <th data-sort="subject">Transfer Type</th>
+                                <th data-sort="subject1">Rate Number</th>
+                                <th data-sort="status">Property Address</th>
+                                <th data-sort="agent">Assigned To</th>
+                                <th data-sort="agent">Property Type</th>
+                                <th data-sort="due-date">Application Status</th>
+                                <div id="PendingStatus">
+                                </div>
+                                <th data-sort="reallo"></th>
+                            </tr>
+                        </thead>
+                        <!-- tbody -->
+                        <tbody></tbody>
+                    </table><!-- /.table -->
+                    <br>
+                </div>
+                <div id="menu2" class="container tab-pane fade">
+                    <br>
+                    <table id="TableArchived" class="table table-md mb-0 table-striped table-bordered">
+                        <!-- thead -->
+                        <thead style="background: #245DAA; color: #ffffff;">
+                            <tr>
+                                <th data-sort="id">Application Number</th>
+                                <th data-sort="subject">Transfer Type</th>
+                                <th data-sort="subject1">Rate Number</th>
+                                <th data-sort="status">Property Address</th>
+                                <th data-sort="agent">Assigned To</th>
+                                <th data-sort="agent">Property Type</th>
+                                <th data-sort="due-date">Application Status</th>
+                                @*<div id="PendingStatus">
+                                    </div>
+                                    <th data-sort="reallo"></th>*@
+                            </tr>
+                        </thead>
+                        <!-- tbody -->
+                        <tbody></tbody>
+                    </table><!-- /.table -->
+                    <br>
+                </div>
+                <div id="menu3" class="container tab-pane fade">
+                    <br>
+                    <table id="TableAll" class="table table-md mb-0 table-striped table-bordered">
+                        <!-- thead -->
+                        <thead style="background: #245DAA; color: #ffffff;">
+                            <tr>
+                                <th data-sort="id">Application Number</th>
+                                <th data-sort="subject">Transfer Type</th>
+                                <th data-sort="subject1">Rate Number</th>
+                                <th data-sort="status">Property Address</th>
+                                <th data-sort="agent">Assigned To</th>
+                                <th data-sort="agent">Property Type</th>
+                                <th data-sort="due-date">Application Status</th>
+                                <div id="PendingStatus">
+                                </div>
+                                <th data-sort="reallo"></th>
+                            </tr>
+                        </thead>
+                        <!-- tbody -->
+                        <tbody></tbody>
+                    </table><!-- /.table -->
+                    <br>
+                </div>
+            </div>
+        </div>
+    </div><!-- /.card -->
+</div><!-- /.page-section -->
+<div class="modal fade modal-p-bottom" id="bottomSheetModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body py-5" style="padding-bottom: 0.2rem !important; padding-top: 1rem !important;">
+                <div class="form-group row">
+                    <div class="card-body">
+                        <!-- example block -->
+                        <input type="hidden" id="applicationNumber_">
+                        <div class="el-example" id="moreBottomSheet">
+                            <!--
+                                <button type="button" class="btn btn-primary btn-lg" id="ManageQueries"><span class="menu-icon fa fa-file-text-o"></span><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Manage Queries</button>
+                                <button type="button" class="btn btn-primary btn-lg" id="BoComms"><i class="fa fa-envelope" aria-hidden="true"></i> Email's to BO</button>
+                                <button type="button" class="btn btn-primary btn-lg" id="ReAllocateApp"><i class="fa fa-undo" aria-hidden="true"></i> Reallocate</button>
+                                <button type="button" class="btn btn-primary btn-lg" id="WithdrawApp"><i class="fa fa-minus-circle" aria-hidden="true"></i> Withdraw</button>
+                                <button type="button" class="btn btn-primary btn-lg" id="DeleteApp"><i class="fa fa-trash" aria-hidden="true"></i> Delete</button>
+                                <button type="button" class="btn btn-primary btn-lg" id="EmaliDApp"><i class="fa fa-envelope" aria-hidden="true"></i> Email's to Department</button>
+                                <button type="button" class="btn btn-primary btn-lg" id="EmaliDApp"><i class="fa fa-list-alt" aria-hidden="true"></i> Continue Application</button>
+                                <button type="button" class="btn btn-primary btn-lg" id="EmaliDApp"><i class="fa fa-list-alt" aria-hidden="true"></i> View Assessment Report</button>
+                            -->
+                        </div><!-- /example block -->
+                    </div><!-- /.card-body -->
+                </div><!-- /.row -->
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="AppDeletionModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <!-- .modal-dialog -->
+    <div class="modal-dialog" role="document">
+        <!-- .modal-content -->
+        <div class="modal-content">
+            <!-- .modal-header -->
+            <div class="modal-header">
+                <h5 id="exampleModalLabel" class="modal-title headCol"> <center>Reason For Deletion</center> </h5>
+            </div><!-- /.modal-header -->
+            <!-- .modal-body -->
+            <div class="modal-body">
+                <div class="form-group">
+                    <input type="hidden" id="AppToDelete">
+                    <label for="tf6">Comment</label>
+                    <textarea class="form-control" id="tf6_delete_msg" rows="3"></textarea>
+                </div><!-- /.form-group -->
+            </div><!-- /.modal-body -->
+            <!-- .modal-footer -->
+            <div class="modal-footer">
+                <button type="button" id="DoDeleteApp" class="btn btn-primary" data-dismiss="modal">Submit</button> <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div><!-- /.modal-footer -->
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<div class="modal fade" id="AppWithdrawModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <!-- .modal-dialog -->
+    <div class="modal-dialog" role="document">
+        <!-- .modal-content -->
+        <div class="modal-content">
+            <!-- .modal-header -->
+            <div class="modal-header">
+                <h5 id="exampleModalLabel" class="modal-title headCol"> <center>Reason For Withdrawal of Application</center> </h5>
+            </div><!-- /.modal-header -->
+            <!-- .modal-body -->
+            <div class="modal-body">
+                <div class="form-group">
+                    <input type="hidden" id="AppToWithdraw">
+                    <label for="tf6">Comment</label>
+                    <textarea class="form-control" id="tf6Withdrawal" rows="3"></textarea>
+                </div><!-- /.form-group -->
+            </div><!-- /.modal-body -->
+            <!-- .modal-footer -->
+            <div class="modal-footer">
+                <button type="button" id="DoWithdrawApp" class="btn btn-primary" data-dismiss="modal">Submit</button> <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div><!-- /.modal-footer -->
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<div class="modal fade" id="AppReAllocateModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <!-- .modal-dialog -->
+    <div class="modal-dialog modal-lg" role="document">
+        <!-- .modal-content -->
+        <div class="modal-content">
+            <!-- .modal-header -->
+            <div class="modal-header">
+                <h5 id="exampleModalLabel" class="modal-title headCol"> <center>Reallocate Application To New User</center> </h5>
+            </div><!-- /.modal-header -->
+            <!-- .modal-body -->
+            <div class="modal-body">
+                <div class="form-group">
+                    <input type="hidden" id="AppToReAllocate">
+                    <div class="col-md-6">
+                        <!-- .form-group -->
+                        <div class="form-group">
+                            <label for="sel1">Please select User to Reallocate Application</label> <select class="custom-select" id="userToReallocateTo" required="">
+                                <option value=""> Select User </option>
+                            </select>
+                        </div><!-- /.form-group -->
+                    </div><!-- /grid column -->
+                </div><!-- /.form-group -->
+            </div><!-- /.modal-body -->
+            <!-- .modal-footer -->
+            <div class="modal-footer">
+                <button type="button" id="ReAllModalVal" class="btn btn-primary" data-dismiss="modal">Reallocate</button> <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div><!-- /.modal-footer -->
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<div class="modal fade" id="AppCommDModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <!-- .modal-dialog -->
+    <div class="modal-dialog modal-lg" role="document">
+        <!-- .modal-content -->
+        <div class="modal-content">
+            <!-- .modal-header -->
+            <div class="modal-header">
+                <h5 id="exampleModalLabel" class="modal-title headCol"> <center>Choose Department</center> </h5>
+            </div><!-- /.modal-header -->
+            <!-- .modal-body -->
+            <div class="modal-body">
+                <div class="form-group">
+                    <input type="hidden" id="AppToCommD">
+                    <div class="col-md-12">
+                        <!-- .form-group -->
+                        <div class="form-group">
+                            <div class="table-responsive">
+                                <!-- .table -->
+                                <table id="listDepartmentss" class="table table-sm mb-0">
+                                    <!-- thead -->
+                                    <thead class="thead" style="background: #245DAA; color: #ffffff;">
+                                        <tr>
+                                            <th> Department Name </th>
+                                            <th> Action </th>
+                                        </tr>
+                                    </thead><!-- /thead -->
+                                    <!-- tbody -->
+                                    <tbody>
+                                    </tbody><!-- /tbody -->
+                                </table><!-- /.table -->
+                            </div><!-- /.table-responsive -->
+                        </div><!-- /.form-group -->
+                    </div><!-- /grid column -->
+                </div><!-- /.form-group -->
+            </div><!-- /.modal-body -->
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<form style="display: none" action="/Attorneys/CommunicationD" method="POST" id="formDepartment">
+    <input type="hidden" id="var1DepartmentName" name="var1DepartmentName" value="" />
+    <input type="hidden" id="var1DepartmentID" name="var1DepartmentID" value="" />
+    <input type="hidden" id="var2ApplicationRef" name="var2ApplicationRef" value="" />
+</form>
+<div id="ApprovalsDepartmentModal" class="modal" tabindex="-1" role="dialog" style=" opacity: 1;width: 50%;margin-left: 25%;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <!-- <button type="button" class="btn-close modal-close"  data-dismiss="modal" aria-label="Close"></button> -->
+                <h5 class="modal-title headCol"><center>Department Approvals</center></h5>
+            </div><!-- /.modal-header -->
+            <div class="modal-body">
+                <table id="listDepartmentsDS" class="table table-sm mb-0">
+                    <!-- thead -->
+                    <thead class="thead" style="background: #245DAA; color: #ffffff;">
+                        <tr>
+                            <th> Department Name </th>
+                            <th> Approval </th>
+                        </tr>
+                    </thead><!-- /thead -->
+                    <!-- tbody -->
+                    <tbody id="dpAppx">
+                    </tbody><!-- /tbody -->
+                </table><!-- /.table -->
+                <div class="modal-footer">
+                    <button class="btn btn-secondary  btn-md" id="reAl1" data-dismiss="modal">Ok</button>
+                </div><!-- /.modal-footer -->
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+</div><!-- /.col- -->
+<script src="~/assets/jquery.min.js"></script>
+<script>
+    function updateBadges() {
+        var id = "";
+        id = @Session["AttorneyID"];
+
+    var settings = {
+                'cache': false,
+                'dataType': "jsonp",
+                "async": true,
+                "crossDomain": true,
+                "url": "@Url.Action("genericServ", "Attorneys")",
+                "data": "q=" + RCSEncryt("/displayByOwnerIDForSaved?id=" + id),
+                "method": "GET",
+                "headers": {
+                    "accept": "application/json",
+                    "Access-Control-Allow-Origin": "*"
+                }
+        }
+        $.ajax(settings).done(function (response) {
+            try {
+                for (var s = 0; s < response['info']['Transfer'].length; s++) {
+                    var batchResultsValue = response['info']['Transfer'][s].batch;
+                    var batchResultsDepzValue = response['info']['Transfer'][s].batchDeps;
+                    var totalBatchBOandDepar = +batchResultsValue + +batchResultsDepzValue;
+                    console.log('#' + response['info']['Transfer'][s].AppNumber + 'badge');
+                    $('#' + response['info']['Transfer'][s].AppNumber + 'badge').html(totalBatchBOandDepar);
+                }
+            } catch (error) {
+
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+        $.ajax({
+            url: "@Url.Action("displayByOwnerIDForUser", "Attorneys")?id=" + @Session["AttorneyFirm"]+"&userID="+@Session["AttorneyID"],
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    if (response.length > 0) {
+                        try {
+                            var total = 0;
+                            for (s = 0; s < response.length; s++) {
+
+                                if (response[s].transferType == 'NM') {
+                                    response[s].transferType = "Normal";
+
+                                }
+
+                                else if (response[s].transferType == 'H_HS') {
+                                    response[s].transferType = "Housing/ Human Settlements";
+
+                                }
+                                else if (response[s].transferType == 'LAI') {
+                                    response[s].transferType = "Liquidations And Insolvency";
+
+                                }
+                                else if (response[s].transferType == 'NSD') {
+                                    response[s].transferType = "New Sub Division";
+
+                                }
+                                else if (response[s].transferType == 'S45') {
+                                    response[s].transferType = "Sec 45";
+
+                                }
+                                else if (response[s].transferType == 'FOL') {
+                                    response[s].transferType = "Follow On Linked";
+
+                                }
+                                else if (response[s].transferType == 'RROE') {
+                                    response[s].transferType = "Real Rights Of Extension";
+
+                                }
+                                else if (response[s].transferType == 'NST') {
+                                    response[s].transferType = "Normal Sectional Title";
+
+                                }
+                                else if (response[s].transferType == 'RT') {
+                                    response[s].transferType = "Rectification";
+
+                                }
+                                if (response[s].propertyType == 'Con') {
+                                    response[s].propertyType = "Conventional"
+                                }
+                                else if (response[s].propertyType == 'Sec') {
+                                    response[s].propertyType = "Sectional"
+                                }
+                                var batchResultsValue = 0;
+                                var batchResultsDepzValue = 0;
+                                var totalBatchBOandDepar = +batchResultsValue + +batchResultsDepzValue;
+
+                                drawsAll(response[s], totalBatchBOandDepar, response[s].propertyType);
+
+                                if (response[s].App_Status == "In-Progress" || response[s].App_Status == "Query") {
+                                    drawsInprogress(response[s], totalBatchBOandDepar, response[s].propertyType);
+                                } else if (response[s].App_Status == "Saved") {
+                                    drawsSaved(response[s], totalBatchBOandDepar, response[s].propertyType);
+                                } else if (response[s].App_Status == "Deleted" || response[s].App_Status == "Withdrawn") {
+                                   drawsArchived(response[s], totalBatchBOandDepar, response[s].propertyType);
+                                }
+                                /*else {
+                                    drawsAll(response[s], totalBatchBOandDepar, response[s].propertyType);
+                                }*/
+                            }
+
+                            $("#TableInprogress").fancyTable({
+                                sortColumn: 0,
+                                sortable: true,
+                                perPage: 5,
+                                pagination: true, // default: false
+                                paginationClass: "btnTBC btn-lightTBC",
+                                paginationClassActive: "activeTBC",
+                                searchable: true,
+                                globalSearch: true
+                            });
+
+                            $("#TableSaved").fancyTable({
+                                sortColumn: 0,
+                                sortable: true,
+                                perPage: 5,
+                                pagination: true, // default: false
+                                paginationClass: "btnTBC btn-lightTBC",
+                                paginationClassActive: "activeTBC",
+                                searchable: true,
+                                globalSearch: true
+                            });
+
+                            $("#TableArchived").fancyTable({
+                                sortColumn: 0,
+                                sortable: true,
+                                perPage: 5,
+                                pagination: true, // default: false
+                                paginationClass: "btnTBC btn-lightTBC",
+                                paginationClassActive: "activeTBC",
+                                searchable: true,
+                                globalSearch: true
+                            });
+
+                            $("#TableAll").fancyTable({
+                                sortColumn: 0,
+                                sortable: true,
+                                perPage: 5,
+                                pagination: true, // default: false
+                                paginationClass: "btnTBC btn-lightTBC",
+                                paginationClassActive: "activeTBC",
+                                searchable: true,
+                                globalSearch: true
+                            });
+
+                            updateBadges();
+                        }
+                        catch (error) {
+                            HoldOn.close();
+                            console.log(error);
+
+                        }
+
+                    }
+                }
+                });
+
+
+
+    $("#ticketsTableSubbmit").fancyTable({
+        sortColumn: 0,
+        sortable: true,
+        pagination: true, // default: false
+        paginationClass: "btnTBC btn-lightTBC",
+        paginationClassActive: "activeTBC",
+        searchable: true,
+        globalSearch: true
+    });
+
+        $(document).on("click", ".InprogressAction", function () {
+            $("#moreBottomSheet").html("");
+            var dataId = $(this).attr('id');
+            var arr = dataId.split(';');
+            var app_number = arr[0];
+            var app_ratenumber = arr[1];
+            var app_status = arr[2];
+            var app_id = arr[3];
+
+            $("#applicationNumber_").val(app_number);
+
+            $("#moreBottomSheet").html(
+                '<button type="button" class="btn btn-primary btn-lg" id ="ManageQueries"> <span class="menu-icon fa fa-file-text-o"></span><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Manage Queries</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" id="BoComms"><i class="fa fa-envelope" aria-hidden="true"></i> Emails to BO</button > ' +
+                '<button type="button" class="btn btn-primary btn-lg" id="ReAllocateApp"><i class="fa fa-undo" aria-hidden="true"></i> Reallocate</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" id="WithdrawApp"><i class="fa fa-minus-circle" aria-hidden="true"></i> Withdraw</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" id="DeleteApp"><i class="fa fa-trash" aria-hidden="true"></i> Delete</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" id="EmaliDApp"><i class="fa fa-envelope" aria-hidden="true"></i> Emails to Department</button >');
+
+
+            $("#bottomSheetModal").modal('show');
+
+            console.log(dataId);
+        });
+
+        $(document).on("click", ".SavedAction", function () {
+            $("#moreBottomSheet").html("");
+            var dataId = $(this).attr('id');
+            var arr = dataId.split(';');
+            var app_number = arr[0];
+            var app_ratenumber = arr[1];
+            var app_status = arr[2];
+            var app_id = arr[3];
+
+            $("#applicationNumber_").val(app_number);
+
+            //alert(app_status);
+
+            $("#moreBottomSheet").html(
+                '<button type="button" class="btn btn-primary btn-lg" id="ReAllocateApp"><i class="fa fa-undo" aria-hidden="true"></i> Reallocate</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" id="WithdrawApp"><i class="fa fa-minus-circle" aria-hidden="true"></i> Withdraw</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" id="DeleteApp"><i class="fa fa-trash" aria-hidden="true"></i> Delete</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" onclick="continueApp()"><i class="fa fa-list-alt" aria-hidden="true"></i> Continue Application</button>');
+
+            $("#bottomSheetModal").modal('show');
+            console.log(dataId);
+        });
+
+        $(document).on("click", ".AllAction", function () {
+            $("#moreBottomSheet").html("");
+            var dataId = $(this).attr('id');
+            var arr = dataId.split(';');
+            var app_number = arr[0];
+            var app_ratenumber = arr[1];
+            var app_status = arr[2];
+            var app_id = arr[3];
+
+            $("#applicationNumber_").val(app_number);
+
+            if (app_status == "RCC Issued") {
+                $("#moreBottomSheet").html(
+                    '<button type="button" class="btn btn-primary btn-lg" id="EmaliDApp"><i class="fa fa-list-alt" aria-hidden="true"></i> View Assessment Report</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="EmaliDApp"><i class="fa fa-list-alt" aria-hidden="true"></i> Download RCC</button>');
+
+            } else if (app_status == "Awaiting Assessment Payment") {
+                $("#moreBottomSheet").html(
+                    '<button type="button" class="btn btn-primary btn-lg" id ="ManageQueries"> <span class="menu-icon fa fa-file-text-o"></span><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Manage Queries</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="EmaliDApp"><i class="fa fa-list-alt" aria-hidden="true"></i> View Assessment Report</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="BoComms"><i class="fa fa-envelope" aria-hidden="true"></i> Emails to BO</button > ' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="EmaliDApp"><i class="fa fa-envelope" aria-hidden="true"></i> Emails to Department</button>');
+            } else {
+                $("#moreBottomSheet").html(
+                    '<button type="button" class="btn btn-primary btn-lg" id ="ManageQueries"> <span class="menu-icon fa fa-file-text-o"></span><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Manage Queries</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="BoComms"><i class="fa fa-envelope" aria-hidden="true"></i> Emails to BO</button > ' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="ReAllocateApp"><i class="fa fa-undo" aria-hidden="true"></i> Reallocate</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="WithdrawApp"><i class="fa fa-minus-circle" aria-hidden="true"></i> Withdraw</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="DeleteApp"><i class="fa fa-trash" aria-hidden="true"></i> Delete</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="EmaliDApp"><i class="fa fa-envelope" aria-hidden="true"></i> Emails to Department</button >');
+            }
+
+
+            $("#bottomSheetModal").modal('show');
+            console.log(dataId);
+        });
+
+        $(document).on("click", ".viewDApprovals", function () {
+            $("#dpAppx").html('');
+            $("#dpAppx").empty();
+            var dataId = $(this).attr('id');
+            //alert(dataId);
+
+            HoldOn.open({
+                message: 'Loading..Please Wait',
+                textColor: "white"
+            });
+
+            var dataToBeSend = {
+                "Application": dataId
+            };
+
+            $.ajax({
+                url: "/Attorneys/ViewApprovals",
+                type: "post",
+                dataType: "json",
+                data: JSON.stringify(dataToBeSend),
+                contentType: "application/json",
+                success: function (data) {
+                    console.log(data.length);
+                    console.log(data);
+                    HoldOn.close();
+                    var acc = "Pending"
+                    var Elec = "Pending"
+                    var Water = "Pending"
+                    var RE = "Pending"
+                    var SIE = "Pending"
+
+                    if (data.Accounts == 1) {
+                        acc = "Complete";
+                    }
+                    if (data.Electricity == 1) {
+                        Elec = "Complete";
+                    }
+                    if (data.Water == 1) {
+                        Water = "Complete";
+                    }
+                    if (data.RealEstates == 1) {
+                        RE = "Complete";
+                    }
+                    if (data.SIE == 1) {
+                        SIE = "Complete";
+                    }
+
+
+                    $("#dpAppx").append('<tr><td>Accounts Management Department</td><td>' + acc + '</td></tr>');
+                    $("#dpAppx").append('<tr><td>Electricity Department</td><td>' + Elec + '</td></tr>');
+                    $("#dpAppx").append('<tr><td>Water Department</td><td>' + Water + '</td></tr>');
+                    $("#dpAppx").append('<tr><td>Real Estate Department</td><td>' + RE + '</td></tr>');
+                    $("#dpAppx").append('<tr><td>SIE Department</td><td>' + SIE + '</td></tr>');
+
+                    $("#ApprovalsDepartmentModal").modal('show');
+
+                },
+                error: function (errodata) {
+                    HoldOn.close();
+                    console.log(errodata);
+                    //$('#ManageUserEditModal').modal('show');
+                }
+            });
+        });
+    });
+
+    //====================SavedApplication=================//
+    function continueApp() {
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+            var app = $('#applicationNumber_').val();
+                debugger;
+            var idNumber = "@ViewBag.sub_firmOwner";
+            var titleSet = "@ViewBag.sub_Fcc";//$.session.get("sub_Fcc");
+            //var subuserPracticeNum = $.session.get("sub_PractNum");
+
+            var conTableId = "@ViewBag.id";
+            var conLast = "@ViewBag.sub_Last";//$.session.get("sub_Last");
+            var conFirst = "@ViewBag.sub_First";//$.session.get("sub_First");
+            var conIden = "@ViewBag.Sub_IdNum";//$.session.get("Sub_IdNum");
+            //var conPract = $.session.get("sub_PractNum");
+            var conFcc = "@ViewBag.sub_Fcc";//$.session.get("sub_Fcc");
+            var conRole = "@ViewBag.sub_Role";//$.session.get("sub_Role");
+            var conPAss = '@Session["AttorneyEmail"].ToString()';
+            var conEmailOFSub = '@Session["AttorneyEmail"].ToString()';
+           // var cellOfLoded = $.session.get("sub_CellNum");
+
+                var dataToBeSend = {
+                    "applicationNumber": app
+                };
+                $.ajax({
+                    url: "/Attorneys/SaveSessionAppNo",
+                    type: "post",
+                    data: JSON.stringify(dataToBeSend),
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (data) {
+                        //HoldOn.close();
+                        location.href = "/Attorneys/SavedApplication";
+                    },
+                    error: function () {
+                        HoldOn.close();
+                        alert("Oh noes");
+                    }
+                });
+
+        }
+            //===================End Saved Application==============///
+
+    function drawsDepartment(rowData) {
+
+        var btnID = rowData.id + ";" + rowData.DepartmentName1;
+
+        var row = $("<tr />")
+        $("#listDepartments").append(row);
+        row.append($('<td>' + rowData.DepartmentName1 + '</td>'));
+        row.append($("<td><button type='button' data-value=" + rowData.id + " class='btn btn-sm btn-info modal-trigger openCommunication' value = '" + rowData.id + "' id='" + btnID + "'>Messages <span id='" + rowData.DepartmentName1 +"badge' class='badge badge-danger' >0</span></button></td>"));
+    }
+
+    function drawsInprogress(rowData, totalBatchBOandDepar, propertyType) {
+        var attN = rowData.sub_First + ' ' + rowData.sub_Last;
+        var btnID = rowData.AppNumber + ";" + rowData.ratesNumber + ";" + rowData.App_Status + ";" + rowData.trans_info_id;
+        var moreBTN = "<button type='button' data-value=" + rowData.App_Status + " class='btn btn-sm btn-block btn-primary modal-trigger InprogressAction' value = '" + rowData.AppNumber + "' id='" + btnID + "'>More. <font color='pink'>" + totalBatchBOandDepar + "</font></button>";
+        var row = $("<tr />")
+        $("#TableInprogress").append(row);
+
+        row.append($('<td class="id"><a href="#" id="' + rowData.AppNumber + '" class="modal-trigger openApp">' + rowData.AppNumber + '</a></td>'));
+        row.append($('<td>' + rowData.transferType + '</a></td>'));
+        row.append($("<td>" + rowData.ratesNumber + "</td>"));
+        row.append($("<td>" + rowData.physicalAddress.replace('000000000', '') + "</td>"));
+        row.append($("<td>" + rowData.sub_First + " " + rowData.sub_Last + "</td>"));
+        row.append($("<td>" + propertyType + "</td>"));
+        row.append($("<td>" + rowData.App_Status + "</td>"));
+        //row.append($("<td>" + rowData.App_Status + "</td>"));
+        //row.append($("<td class='reallo'><button data-value=" + rowData.App_Status + " class='btn btn-sm btn-info modal-trigger' value = '" + rowData.AppNumber + "' id='" + rowData.trans_info_id + "' onClick='reply_click(this.id),ReplyWithAppNum2(this.value),moreFun(),moreFun2(),appStatusInfo(this.id),OpenComsID(this.id)' data-toggle='modal' data-target='#bottomSheetModal'>More...<span class='badge badge-danger' >" + totalBatchBOandDepar + "</span></button></td>"));
+        //row.append($("<td class='reallo'><button type='button' data-value=" + rowData.App_Status + " class='btn btn-sm btn-info modal-trigger InprogressAction' value = '" + rowData.AppNumber + "' id='" + btnID + "'>More...<span class='badge badge-danger' >" + totalBatchBOandDepar + "</span></button></td>"));
+        row.append($("<td><button type='button' id='" + rowData.AppNumber + "' class='btn btn-primary btn-sm viewDApprovals'>View </button></td>"));
+        row.append($("<td nowrap>" + moreBTN + "</td>"));
+
+    }
+
+    function drawsSaved(rowData, totalBatchBOandDepar, propertyType) {
+        var attN = rowData.sub_First + ' ' + rowData.sub_Last;
+        var btnID = rowData.AppNumber + ";" + rowData.ratesNumber + ";" + rowData.App_Status + ";" + rowData.trans_info_id;
+        var row = $("<tr />")
+        $("#TableSaved").append(row);
+
+        row.append($('<td class="id"><a href="#" id="' + rowData.AppNumber + '" class="modal-trigger openApp">' + rowData.AppNumber + '</a></td>'));
+        row.append($('<td>' + rowData.transferType + '</a></td>'));
+        row.append($("<td>" + rowData.ratesNumber + "</td>"));
+        row.append($("<td>" + rowData.physicalAddress.replace('000000000', '') + "</td>"));
+        row.append($("<td>" + rowData.sub_First + " " + rowData.sub_Last + "</td>"));
+        row.append($("<td>" + propertyType + "</td>"));
+        row.append($("<td>" + rowData.App_Status + "</td>"));
+        //row.append($("<td>" + rowData.App_Status + "</td>"));
+        row.append($("<td class='reallo'><button data-value=" + rowData.App_Status + " class='btn btn-sm btn-info modal-trigger SavedAction' value = '" + rowData.AppNumber + "' id='" + btnID + "'>More...<span class='badge badge-danger' >" + totalBatchBOandDepar + "</span></button></td>"));
+    }
+    function drawsArchived(rowData, totalBatchBOandDepar, propertyType) {
+        var attN = rowData.sub_First + ' ' + rowData.sub_Last;
+        var row = $("<tr />")
+        $("#TableArchived").append(row);
+
+        row.append($('<td class="id"><a href="#" id="' + rowData.AppNumber + '" class="modal-trigger openApp">' + rowData.AppNumber + '</a></td>'));
+        row.append($('<td>' + rowData.transferType + '</a></td>'));
+        row.append($("<td>" + rowData.ratesNumber + "</td>"));
+        row.append($("<td>" + rowData.physicalAddress.replace('000000000', '') + "</td>"));
+        row.append($("<td>" + rowData.sub_First + " " + rowData.sub_Last + "</td>"));
+        row.append($("<td>" + propertyType + "</td>"));
+        row.append($("<td>" + rowData.App_Status + "</td>"));
+        //row.append($("<td>" + rowData.App_Status + "</td>"));
+        //row.append($("<td class='reallo'><button data-value=" + rowData.App_Status + " class='btn btn-sm btn-info modal-trigger' value = '" + rowData.AppNumber + "' id='" + rowData.trans_info_id + "' onClick='reply_click(this.id),ReplyWithAppNum2(this.value),moreFun(),moreFun2(),appStatusInfo(this.id),OpenComsID(this.id)' data-toggle='modal' data-target='#bottomSheetModal'>More...<span class='badge badge-danger' >" + totalBatchBOandDepar + "</span></button></td>"));
+    }
+
+    function drawsAll(rowData, totalBatchBOandDepar, propertyType) {
+        var attN = rowData.sub_First + ' ' + rowData.sub_Last;
+        var btnID = rowData.AppNumber + ";" + rowData.ratesNumber + ";" + rowData.App_Status + ";" + rowData.trans_info_id;
+        var row = $("<tr />")
+        $("#TableAll").append(row);
+
+        row.append($('<td class="id"><a href="#" id="' + rowData.AppNumber + '" class="modal-trigger openApp">' + rowData.AppNumber + '</a></td>'));
+        row.append($('<td>' + rowData.transferType + '</a></td>'));
+        row.append($("<td>" + rowData.ratesNumber + "</td>"));
+        row.append($("<td>" + rowData.physicalAddress.replace('000000000', '') + "</td>"));
+        row.append($("<td>" + rowData.sub_First + " " + rowData.sub_Last + "</td>"));
+        row.append($("<td>" + propertyType + "</td>"));
+        row.append($("<td>" + rowData.App_Status + "</td>"));
+        //row.append($("<td>" + rowData.App_Status + "</td>"));
+        row.append($("<td class='reallo'><button data-value=" + rowData.App_Status + " class='btn btn-sm btn-info modal-trigger AllAction' value = '" + rowData.AppNumber + "' id='" + btnID + "'>More...<span class='badge badge-danger' >" + totalBatchBOandDepar + "</span></button></td>"));
+    }
+</script>
+

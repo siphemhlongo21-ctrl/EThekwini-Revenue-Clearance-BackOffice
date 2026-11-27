@@ -1,0 +1,202 @@
+﻿
+@{
+    ViewBag.Title = "AssesmentBankGuarantees";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<table id="ticketsTableDF" class="table table-md mb-0 table-striped table-bordered">
+    <thead style="background: #245DAA; color: #ffffff;">
+        <tr>
+            <th>Application Number</th>
+            <th>Attorney</th>
+            <th>Rate Number</th>
+            <th>Property Address</th>
+            <th>Approvals Complete</th>
+            <th>Transfer Type</th>
+            <th>App. Date</th>
+            <th>App. Status</th>
+            <th>Assigned To</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody class="list">
+    </tbody>
+</table>
+<script src="~/assets/jquery.min.js"></script>
+<!----SESSION---->
+<script src="~/assets/jquery.session.js"></script>
+<script src="~/assets/vendor/parsleyjs/parsley.min.js"></script>
+<!--END SESSION-->
+<script>
+$(document).ready(function () {
+
+ HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+        $.ajax({
+                url: "@Url.Action("displayAllApps", "BackOffice")?id=" + @Session["DepartmentID"],
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    if (response.length > 0) {
+
+                        for (var i = 0; i < response.length; i++) {
+                            if (response[i].Water == 1 && response[i].Electricity == 1 && response[i].SIE == 1 && response[i].RealEstates == 1 && response[i].Accounts == 1 && response[i].Guarantee_Outs == 1 && response[i].isArchived == false) {
+                                drawSearchAddressRow(response[i], i);
+                            }
+                        }
+                        $("#ticketsTableDF").fancyTable({
+                            sortColumn: 0,
+                            sortable: true,
+                            perPage: 7,
+                            pagination: true, // default: false
+                            paginationClass: "btnTBC btn-lightTBC",
+                            paginationClassActive: "activeTBC",
+                            searchable: true,
+                            globalSearch: true
+                        });
+                    }
+          }
+        });
+
+    $(document).on("click", ".moreAP", function () {
+        $("#moreBottomSheet").html("");
+        var dataId = $(this).attr('id');
+        var arr = dataId.split(';');
+        var app_number = arr[0];
+        var app_ratenumber = arr[1];
+        var app_status = arr[2];
+        var app_id = arr[3];
+
+        $("#applicationNumber_").val(app_number);
+        $("#attorneyname_").val(arr[1]);
+        $("#attorneyemail_").val(arr[5]);
+
+        $("#erfdesc_").val(arr[3]);
+        $("#rateno_").val(arr[2]);
+        $("#assignedto_").val(arr[4]);
+
+        $("#moreBottomSheet").html(
+            '<button type="button" class="btn btn-primary btn-lg" id ="ViewAssessmentReport"> <span class="menu-icon fa fa-clipboard"></span> View Assessment Report</button>' +
+            '<button type="button" class="btn btn-primary btn-lg" id ="BoAttComms"> <span class="menu-icon fa fa-envelope"></span> Emails to Attorney</button>' +
+            '<button type="button" class="btn btn-primary btn-lg" id="AllComms"><i class="fa fa-envelope" aria-hidden="true"></i> All Communication</button > ' +
+            '<button type="button" class="btn btn-primary btn-lg" id="ChangeStatusV"><i class="fa fa-undo" aria-hidden="true"></i> Change Status</button>');
+            //'<button type="button" class="btn btn-primary btn-lg" id="ViewPrevAssessmentReport"><i class="fa fa-clipboard" aria-hidden="true"></i> Bank Guarantee</button>');
+
+
+        $("#bottomSheetModal").modal('show');
+
+        console.log(dataId);
+    });
+
+    });
+
+    var totalBadgeCount = 0;
+    function drawSearchAddressRow(rowData, i) {
+
+        var status = "";
+        var pending = [];
+        var Approved = [];
+        var addr = "";
+        var Attorney = "";
+        var transtype = "";
+
+
+
+        totalBadgeCount = 0;// totalBadgeCount + parseInt(rowData.BadgeCount);
+
+        //document.getElementById("fullbatchCount").innerHTML = totalBadgeCount;
+        if (rowData.Water == "0") {
+            pending.push("Water");
+            status = "In-Progress";
+        } else {
+            Approved.push("Water");
+        }
+
+        if (rowData.Electricity == "0") {
+            pending.push("Electricity");
+            status = "In-Progress";
+        } else {
+            Approved.push("Electricity");
+        }
+
+        if (rowData.SIE == "0") {
+            pending.push("SIE");
+            status = "In-Progress";
+        } else {
+            Approved.push("SIE");
+        }
+
+        if (rowData.RealEstates == "0") {
+            pending.push("Real Estates");
+            status = "In-Progress";
+        } else {
+            Approved.push("Real Estates");
+        }
+
+        if (rowData.Accounts == "0") {
+            pending.push("Accounts");
+            status = "In-Progress";
+        } else {
+            Approved.push("Accounts");
+        }
+        status = "Awaiting Assessment Report";
+        if (rowData.transferType == 'NM') {
+            transtype = "Normal";
+        } else if (rowData.transferType == 'H_HS') {
+            transtype = "Housing/Human Settlements";
+        } else if (rowData.transferType == 'LAI') {
+            transtype = "Liquidations And Insolvency";
+        } else if (rowData.transferType == 'FOL') {
+            transtype = "Follow On Linked";
+        } else if (rowData.transferType == 'S45') {
+            transtype = "Sec 45";
+        } else if (rowData.transferType == 'DevRights') {
+            transtype = "Developer Rights";
+        } else if (rowData.transferType == 'RT') {
+            transtype = "Rectification";
+        } else if (rowData.transferType == 'NSD') {
+            transtype = "New Sub Division";
+        } else {
+            transtype = rowData.transferType;
+        }
+        var endDate = rowData.Timestamp.date;
+        LoggedUser = rowData.LastName + " " + rowData.FirstName;
+        var d = new Date(rowData.Timestamp);
+        var CName = rowData.sub_First + ' ' + rowData.sub_Last;
+        var AttEmail = rowData.sub_Email;
+        var row = $("<tr />")
+        $("#ticketsTableDF").append(row);
+        //row.append($("<td>"+(i+1)+"</td>"));
+        row.append($('<td class="id"><a href="/Attorneys/ViewDetails?_q=' + rowData.ApplicationNumber + '" id="' + rowData.ApplicationNumber + '" class="modal-trigger openApp">' + rowData.ApplicationNumber + '</a></td>'));
+        row.append($('<td>' + CName + '</a></td>'));
+        row.append($("<td>" + rowData.RateNumber + "</td>"));
+        row.append($("<td>" + rowData.physicalAddress.replace('000000000', '') + "</td>"));
+        row.append($("<td>" + Approved.toString() + "</td>"));
+        //row.append($("<td>" + pending.toString() + "</td>"));
+        row.append($("<td>" + transtype + "</td>"));
+        var myt = "";
+        try {
+            var splittedString = endDate.split(":");
+            myt = splittedString[0] + ":" + splittedString[1];
+            row.append($("<td>" + splittedString[0] + ":" + splittedString[1] + "</td>"));
+        } catch (e) {
+            var res = rowData.Timestamp.split('T');
+            myt = res[0];
+            row.append($("<td>" + res[0] + "</td>"));
+            console.log(e);
+        }
+        row.append($("<td><span id='ChangedStatus" + rowData.ApplicationNumber + "'>" + rowData.App_Status + "</span></td>"));
+        //row.append($("<td><span id='ChangedStatus"+rowData.ApplicationNumber+"'>"+status+"</span></td>"));
+        row.append($('<td>' + LoggedUser + '</td>'));
+        //row.append($('<td><button id="'+rowData.ApplicationNumber+';'+rowData.physicalAddress+';'+CName+'" class="btn btn-sm theme waves-effect waves-light modal-trigger moreAP"  data-toggle="modal">More...<span id="tx'+ rowData.ApplicationNumber +'" class="badge red">0</span></button></td>'));
+        row.append($('<td><button id="' + rowData.ApplicationNumber + ';' + CName + ';' + rowData.RateNumber + ';' + rowData.physicalAddress + ';' + LoggedUser + ';' + AttEmail + ';' + rowData.App_Status + '" class="btn btn-sm btn-primary modal-trigger moreAP buttontext"  data-toggle="modal">More...<span id="tx' + rowData.ApplicationNumber + '" class="badge badge-danger">' + rowData.BadgeCount + '</span></button></td>'));
+	//onclick='addAddress("+rowData.GISId+")'
+    }
+</script>
+
+

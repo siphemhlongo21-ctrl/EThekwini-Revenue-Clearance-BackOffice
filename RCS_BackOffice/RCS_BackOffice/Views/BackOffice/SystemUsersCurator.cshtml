@@ -1,0 +1,873 @@
+﻿
+@{
+    ViewBag.Title = "SystemUsersCurator";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<style>
+    .headCol {
+        color: #00a8df;
+    }
+</style>
+<a href="/BackOffice/SystemUsers">
+    <button id="btnNewUsers" class="btn btn-primary waves-theme" style="color:white">
+        <i class="fa fa-chevron-left" aria-hidden="true"></i>
+    </button>
+</a>
+&nbsp;&nbsp;
+<button id="btnNewCurator" class="btn btn-primary waves-effect waves-theme" style="color:white"><i class="mdi mdi-account-plus"></i> Add Curator</button>
+    </p>
+<table id="addedUsers" class="table table-md mb-0 table-striped table-bordered">
+    <thead style="background: #245DAA; color: #ffffff;">
+        <tr>
+            <!--th>No.</th-->
+            <th>User Role</th>
+            <th>Last Name</th>
+            <th>First Name</th>
+            <th>ID Number</th>
+            <th>FCC No</th>
+            <th>Cellphone Number</th>
+            <th>Email Address</th>
+            <th>Firm Name</th>
+
+            <!--th>Service No</th-->
+            <!--th>Assigned To</th-->
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody class="list">
+        <tr></tr>
+    </tbody>
+</table>
+<div id="curatorModal" class="modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <form id="AddCurModelform" name="AddCurModelform" data-parsley-required-message="<span class='badge badge-danger'>This value is required</span>" data-validate="AddCurModelV">
+                <div class="modal-header">
+                    <h5 class="modal-title headCol"><center>Create New User Curator</center></h5>
+                </div><!-- /.modal-header -->
+                <div class="modal-body">
+                    <div class="form-group">
+                        <br>
+                        <div id="infomationOfNewOwners">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label for="sel2">
+                                            <font color="red">*</font> Title
+                                        </label> <select class="custom-select" id="subUsersRole" data-parsley-group="AddCurModelV" required="">
+                                            <option value="">Select Title</option>
+                                            <option value="DR">Dr</option>
+                                            <option value="MISS">Miss</option>
+                                            <option value="MR">Mr</option>
+                                            <option value="MRS">Mrs</option>
+                                            <option value="MS">Ms</option>
+                                            <option value="PROF">Prof.</option>
+                                        </select>
+                                    </div>
+                                    <input type="hidden" id="titleData" value="">
+                                </div>
+
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <font color="red">*</font><label> Last Name</label>
+                                        <input type="text" id="subULName" name="subULName" class="form-control" data-parsley-pattern="^[a-zA-Z ]+$" onkeyup="this.value = this.value.replace(/[^a-z\s]/gi, '')" data-parsley-group="AddCurModelV" required="" placeholder="Last Name" />
+                                    </div>
+                                </div><!-- ./col- -->
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <font color="red">*</font><label> First Name</label>
+                                        <input type="text" id="subUFName" name="subUFName" class="form-control" data-parsley-pattern="^[a-zA-Z ]+$" onkeyup="this.value = this.value.replace(/[^a-z\s]/gi, '')" data-parsley-group="AddCurModelV" required="" placeholder="First Name" />
+                                    </div>
+                                </div><!-- ./col- -->
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label for="MpIDnoTxt"><font color="red">*</font> ID No</label> <!-- .input-group -->
+                                        <input type="text" class="form-control" id="subUId" placeholder="ID Number" data-parsley-maxlength="13" data-parsley-minlength="13" maxlength="13" data-parsley-type="digits" onkeyup="this.value = this.value.replace(/[^0-9]/, '')" data-parsley-group="AddCurModelV" required="">
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <span></span>
+                                </div>
+                                <div class="col-sm-3 subUserComFccNo1">
+                                    <span></span>
+                                </div>
+
+                                <!-- <div class="col-sm-3" style="margin-bottom: -25px;"> -->
+                                <!-- <label style="font-weight:700;margin-top:-40px;font-size:13px;">User Role</label> -->
+                                <!-- </div> -->
+                                <div class="col-sm-3">
+                                    <span></span>
+                                </div><!-- ./col- -->
+
+                            </div>
+                            <div class="row">
+                                <!-- ./col- -->
+                                <!-- FirmsInfo -->
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label for="sel2">
+                                            <font color="red">*</font> Select Firm
+                                        </label> <select class="custom-select" id="FirmsInfo" data-parsley-group="AddCurModelV" required="">
+                                            <option value="">Select Firm</option>
+                                        </select>
+                                    </div>
+                                    <input type="hidden" id="CuratorFirmSelect" value="">
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-highlight"></div>
+                                    <div class="form-group">
+                                        <label for="MpCelnoTxt"><font color="red">*</font> Cellphone Number</label> <!-- .input-group -->
+                                        <input type="text" name="subUCell" class="form-control" id="subUCell" placeholder="Cellphone Number" data-parsley-type="digits" onkeyup="this.value = this.value.replace(/[^0-9]/, '')" data-parsley-maxlength="10" data-parsley-minlength="10" maxlength="10" data-parsley-group="AddCurModelV" required="">
+                                    </div><!-- /.form-group -->
+                                </div><!-- ./col- -->
+
+                                <div class="col-sm-3">
+                                    <div class="input-highlight"></div>
+                                    <div class="form-group">
+                                        <label for="subUserWork"><font color="red">*</font> Work No</label> <!-- .input-group -->
+                                        <input type="text" class="form-control" id="subUserWork" placeholder="Work No" maxlength="10" data-parsley-maxlength="10" data-parsley-minlength="10" data-parsley-type="digits" onkeyup="this.value = this.value.replace(/[^0-9]/, '')" data-parsley-group="AddCurModelV" required="">
+                                    </div>
+                                </div><!-- ./col- -->
+
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label for="subUEmail"><font color="red">*</font> Email Address</label> <!-- .input-group -->
+                                        <input type="text" name="subUEmail" class="form-control" id="subUEmail" placeholder="Email Address" onkeyup="ValidateEmail(this)" data-parsley-type="email" data-parsley-group="AddCurModelV" required="">
+                                    </div><!-- /.form-group -->
+                                </div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col-sm-3 subUserComFccNo1">
+                                    <div class="form-group">
+                                        <label for="subFCCN"><font color="red">*</font> FFC No</label> <!-- .input-group -->
+                                        <input type="text" class="form-control" id="subFCCN" name="subFCCN" placeholder="10101" style="text-transform:uppercase" maxlength="5" data-parsley-type="digits" data-parsley-group="AddCurModelV" required="" data-parsley-maxlength="5" data-parsley-minlength="5" onkeyup="this.value = this.value.replace(/[^0-9]/, '')">
+                                    </div>
+                                </div>
+                            </div>
+                        </div><!-- /.form-group -->
+                    </div><!-- /.form-group -->
+                </div><!-- /.modal-body -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary waves-theme" id="cSubUser">Create</button>
+                    <button type="button" class="btn btn-secondary waves-theme" data-dismiss="modal">Close</button>
+                </div><!-- /.modal-footer -->
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<div id="curatorModal1" class="modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <form id="AddCurModelform1" name="AddCurModelform1" data-parsley-required-message="<span class='badge badge-danger'>This value is required</span>" data-validate="AddCurModelV1">
+                <div class="modal-header">
+                    <h5 class="modal-title headCol"><center>Update Curator</center></h5>
+                </div><!-- /.modal-header -->
+                <div class="modal-body">
+                    <div class="form-group">
+                        <br>
+                        <br />
+                        <div id="infomationOfNewOwners">
+                            <div id="iDofCurator">
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <label for="sel2">
+                                                <font color="red">*</font> Title
+                                            </label> <select class="custom-select" id="subUserTitle1" data-parsley-group="AddCurModelV1" required="">
+                                                <option value="">Select Title</option>
+                                                <option value="DR">Dr</option>
+                                                <option value="MISS">Miss</option>
+                                                <option value="MR">Mr</option>
+                                                <option value="MRS">Mrs</option>
+                                                <option value="MS">Ms</option>
+                                                <option value="PROF">Prof.</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <font color="red">*</font><label> Last Name</label>
+                                            <input type="text" id="subULName1" name="subULName1" class="form-control" data-parsley-pattern="^[a-zA-Z ]+$" onkeyup="this.value = this.value.replace(/[^a-z\s]/gi, '')" data-parsley-group="AddCurModelV1" required="" placeholder="Last Name" />
+                                        </div>
+                                    </div><!-- ./col- -->
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <font color="red">*</font><label> First Name</label>
+                                            <input type="text" id="subUFName1" name="subUFName1" class="form-control" data-parsley-pattern="^[a-zA-Z ]+$" onkeyup="this.value = this.value.replace(/[^a-z\s]/gi, '')" data-parsley-group="AddCurModelV1" required="" placeholder="First Name" />
+                                        </div>
+                                    </div><!-- ./col- -->
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <label for="MpIDnoTxt"> ID No</label> <!-- .input-group -->
+                                            <input type="text" class="form-control" id="subUId1" placeholder="ID Number" data-parsley-maxlength="13" data-parsley-minlength="13" maxlength="13" data-parsley-type="digits" onkeyup="this.value = this.value.replace(/[^0-9]/, '')" data-parsley-group="AddCurModelV1" required="" disabled>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <br />
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <span></span>
+                                    </div>
+                                    <div class="col-sm-3 subUserComFccNo1">
+                                        <span></span>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <span></span>
+                                    </div><!-- ./col- -->
+
+                                </div>
+                                <div class="row">
+                                    <!-- ./col- -->
+                                    <!-- FirmsInfo -->
+                                    <div class="col-sm-3">
+                                        <div class="form-group">
+                                            <label>Firm Name</label>
+                                            <input type="text" id="FirmsInfo1" class="form-control" disabled>
+                                            <input type="hidden" id="CuratorFirmSelect" value="">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="input-highlight"></div>
+                                        <div class="form-group">
+                                            <label for="MpCelnoTxt"><font color="red">*</font> Cellphone Number</label> <!-- .input-group -->
+                                            <input type="text" name="subUCell1" class="form-control" id="subUCell1" placeholder="Cellphone Number" data-parsley-type="digits" onkeyup="this.value = this.value.replace(/[^0-9]/, '')" data-parsley-maxlength="10" data-parsley-minlength="10" maxlength="10" data-parsley-group="AddCurModelV1" required="">
+                                        </div><!-- /.form-group -->
+                                    </div><!-- ./col- -->
+                                    <div class="col-sm-3">
+                                        <div class="input-highlight"></div>
+                                        <div class="form-group">
+                                            <label for="subUserWork1"><font color="red">*</font> Work No</label> <!-- .input-group -->
+                                            <input type="text" class="form-control" id="subUserWork1" placeholder="Work No" maxlength="10" data-parsley-maxlength="10" data-parsley-minlength="10" data-parsley-type="digits" onkeyup="this.value = this.value.replace(/[^0-9]/, '')" data-parsley-group="AddCurModelV1" required="">
+                                        </div>
+                                    </div><!-- ./col- -->
+                                    <div class="col-sm-3">
+                                        <div class="input-highlight"></div>
+                                        <div class="form-group">
+                                            <label for="subUEmail"><font color="red">*</font> Email Address</label> <!-- .input-group -->
+                                            <input type="text" name="subUEmail1" class="form-control" id="subUEmail1" placeholder="Email Address" onkeyup="ValidateEmail(this)" data-parsley-type="email" data-parsley-group="AddCurModelV1" required="">
+                                        </div><!-- /.form-group -->
+
+                                    </div>
+                                    </div>
+                                <br />
+                                <div class="row">
+                                    <div class="col-sm-3 subUserComFccNo1">
+                                        <div class="input-highlight"></div>
+                                        <div class="form-group">
+                                            <label for="subFCCN">FFC No</label> <!-- .input-group -->
+                                            <input type="text" class="form-control" disabled id="subFCCN1" name="subFCCN1" placeholder="10101" style="text-transform:uppercase" maxlength="5" data-parsley-type="digits" data-parsley-group="AddCurModelV" required="" data-parsley-maxlength="5" data-parsley-minlength="5" onkeyup="this.value = this.value.replace(/[^0-9]/, '')">
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <br>
+                            </div><!-- /.form-group -->
+                        </div><!-- /.form-group -->
+                    </div><!-- /.modal-body -->
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary waves-effect waves-theme" id="cUpdatedSubUser">Update</button>
+                        <button type="button" class="btn btn-secondary waves-effect waves-theme" data-dismiss="modal">Close</button>
+                    </div><!-- /.modal-footer -->
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+
+<script src="~/assets/jquery.min.js"></script>
+<!----SESSION---->
+<script src="~/assets/jquery.session.js"></script>
+<script src="~/assets/vendor/parsleyjs/parsley.min.js"></script>
+@*<script src="~/assets/javascript/RCSEncrytIndex.js"></script>*@
+<script>
+    $(document).ready(function () {
+
+        $("#subUId").focusout(function () {
+            ValidateRSAIDNo(document.getElementById('subUId').value);
+            if (ValidateRSAIDNo(document.getElementById('subUId').value) == true) {
+
+            }
+        });
+
+        $(document).on("click", "#cUpdatedSubUser", function () {
+
+            if (!$('#AddCurModelform1').parsley().validate("AddCurModelV1")) {
+                return false;
+            }
+
+            $('#curatorModal1').modal('hide');
+
+            $('#pleasewait').modal('show');
+            var LName = $("#subULName1").val();
+            var FName = $("#subUFName1").val();
+            var IdNo = $("#subUId1").val();
+            var NetID = $("#subUserTitle1 option:selected").val();
+            var sNo = $("#subUserWork1").val();
+            var PN = $("#subFCCN1").val();
+            var FCCNo = $("#subFCCN1").val();
+            var FiName = $("#FirmsInfo1").val();
+            var servCell = $("#subUCell1").val();
+            var servEmail = $("#subUEmail1").val();
+
+
+            if (ValidateRSAIDNo(IdNo) == false) {
+                return false;
+            }
+
+            HoldOn.open({
+                message: 'Loading..Please Wait',
+                textColor: "white"
+            });
+
+
+   $.ajax({
+            url: "@Url.Action("UpdateCurator11", "BackOffice")",
+             type: 'POST', // Change to POST method
+        data: {
+        id: $("#iDofCurator").val(),
+        lastname: LName,
+        firstname: FName,
+        idnumber: IdNo,
+        cellno: servCell,
+        emailAddress: servEmail,
+        serviceNumber: sNo,
+        networkID: NetID,
+        practiceNumber: PN,
+        fccNo: FCCNo,
+        firmName: FiName
+    },
+         success: function (response) {
+         HoldOn.close();
+        console.log(response);
+        if (response.indexOf("successfully") !== -1) { // Check if response contains "successfully"
+            swal({
+                title: "",
+                text: "Curator Updated Successfully",
+                icon: "success",
+            }).then((willDelete) => {
+                location.reload();
+            });
+        } else {
+            swal("Error!", "Curator not updated.", "error");
+        }
+    }
+});
+
+
+
+
+
+            @*$.ajax({
+                url: "@Url.Action("UpdateCurator", "BackOffice")?sLN=" + LName + "&sFN=" + FName + "&sID=" + IdNo + "&NID=" + NetID + "&SNO=" + sNo + "&Cell=" + servCell + "&Email=" + servEmail + "&PN=" + PN + "&FCCNo=" + FCCNo + "&FiName=" + encodeURIComponent(FiName) + '&ID=' + $("#iDofCurator").val(),
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    if (response){
+                        swal({
+                            title: "",
+                            text: "Curator Updated Successfully",
+                            icon: "success",
+                            }).then((willDelete) => {
+                                if (willDelete) {
+                                    location.reload();
+
+                                } else {
+                                    location.reload();
+                                }
+                            });
+                    }
+                }
+            });*@
+        });
+
+        $('#btnNewCurator').click(function () {
+            $('#AddCurModelform').parsley().destroy();
+            $("#subULName").val("");
+            $("#subUFName").val("");
+            $("#subUId").val("");
+            $("#subUCell").val("");
+            $("#subUserWork").val("");
+            $("#subUEmail").val("");
+            $("#subFCCN").val("");
+            $("#FirmsInfo").prop('selectedIndex', 0);
+            $("#subUsersRole").prop('selectedIndex', 0);
+            $('#curatorModal').modal('show');
+        });
+
+    $('#btnNewUsers').click(function () {
+       $('#createUserform').parsley().destroy();
+       $("#sLastName").val("");
+       $("#sFirstName").val("");
+       $("#sID").val("");
+       $("#ServiceNumber").val("");
+        $("#servEmail").val("");
+        $("#subUsersRole").prop('selectedIndex', 0);
+   $('#dfaultModal').modal('show');
+});
+
+$(document).on("click", "#cSubUser", function () {
+
+    if (ValidateRSAIDNo(document.getElementById('subUId').value) == false) {
+                return false;
+            }
+
+        if (!$('#AddCurModelform').parsley().validate("AddCurModelV")) {
+            return false;
+        }
+
+        var obj = {
+            "subUId": $("#subUId").val(),
+            "ffc": $("#subFCCN").val()
+        };
+
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+
+        var settings = {
+          'cache': false,
+          'dataType': "jsonp",
+          "async": true,
+          "crossDomain": true,
+          "url": "@Url.Action("CheckCurator", "BackOffice")",
+          "data": obj,
+          "method": "GET",
+          "headers": {
+              "accept": "application/json",
+              "Access-Control-Allow-Origin":"*"
+          }
+      }
+        $.ajax(settings).done(function (response) {
+            console.log(response.response);
+            HoldOn.close();
+            if (response.response == 1) {
+                swal("ID number or FFC Number already in use!", {
+                    icon: "warning",
+                });
+            } else {
+
+                var LName = $("#subULName").val();
+                var FName = $("#subUFName").val();
+                var IdNo = $("#subUId").val();
+                var NetID = $("#subUsersRole option:selected").val();
+                var sNo = $("#subUserWork").val();
+                var PN = $("#subFCCN").val();
+                var FCCNo = $("#subFCCN").val();
+                var FiName = $("#FirmsInfo option:selected").text();
+                var FirmID = $("#FirmsInfo option:selected").val();
+                var servCell = $("#subUCell").val();
+                var servEmail = $("#subUEmail").val();
+                var IdNoEnc = IdNo;
+
+                if (ValidateRSAIDNo(IdNo) == false) {
+                    return false;
+                }
+
+                if (LName.length >= 2 && FName.length >= 2 && IdNo.length >= 2 && sNo.length >= 2 && (servEmail.length > 3) && (validateEmail(servEmail))) {
+
+                    HoldOn.open({
+                        message: 'Loading..Please Wait',
+                        textColor: "white"
+                    });
+
+                    $.ajax({
+                        url: "@Url.Action("AddCurator", "BackOffice")?sLN=" + LName + "&sFN=" + FName + "&sID=" + IdNo + "&NID=" + NetID + "&SNO=" + sNo + "&Cell=" + servCell + "&Email=" + servEmail + "&PN=" + PN + "&FCCNo=" + FCCNo + "&FiName=" + FiName + "&FirmID=" + FirmID + "&IdNoEnc=" + IdNoEnc,
+                        type: 'GET',
+                        contentType: 'application/json;charset=utf-8',
+                        dataType: 'json',
+                        success: function (response) {
+                            HoldOn.close();
+                            console.log(response);
+                            if (response) {
+                                swal({
+                                    title: "",
+                                    text: "Curator Added Successfully",
+                                    icon: "success",
+                                }).then((willDelete) => {
+                                    if (willDelete) {
+                                        location.reload();
+
+                                    } else {
+                                        location.reload();
+                                    }
+                                });
+                            }
+                        }
+                    });
+
+                } else {
+                    swal({
+                        title: "",
+                        text: "Please Fill All Details",
+                        icon: "error",
+                        buttons: true,
+                        dangerMode: false,
+                    });
+                }
+            }
+        });
+
+});
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+
+       $.ajax({
+    url: "@Url.Action("GetCurators", "BackOffice")",
+    type: 'GET',
+    contentType: 'application/json;charset=utf-8',
+    dataType: 'json',
+    success: function (response) {
+        HoldOn.close();
+        console.log(response);
+        ///alert here
+        // alert(response);
+        if (response.length > 0) {
+            for (var i = 0; i < response.length; i++) {
+                drawSearchAddressRow(response[i], i);
+            }
+            $("#addedUsers").fancyTable({
+                sortColumn: 0,
+                sortable: true,
+                perPage: 7,
+                pagination: true, // default: false
+                paginationClass: "btnTBC btn-lightTBC",
+                paginationClassActive: "activeTBC",
+                searchable: true,
+                globalSearch: true
+            });
+        }
+    }
+});
+
+
+
+
+        @*$.ajax({
+                url: "@Url.Action("GetCurators", "BackOffice")?DPID=" + @Session["DepartmentID"],
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+            dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    ///alert here
+                   // alert(response);
+                    if (response.length > 0) {
+
+                        for (var i = 0; i < response.length; i++) {
+                                drawSearchAddressRow(response[i],i);
+                        }
+                        $("#addedUsers").fancyTable({
+                            sortColumn: 0,
+                            sortable: true,
+                            perPage: 7,
+                            pagination: true, // default: false
+                            paginationClass: "btnTBC btn-lightTBC",
+                            paginationClassActive: "activeTBC",
+                            searchable: true,
+                            globalSearch: true
+                        });
+                    }
+          }
+        });*@
+
+
+        $.ajax({
+                url: "@Url.Action("GetAllAttorneyFirms", "BackOffice")",
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    $("#FirmsInfo").append("");
+                    if (response.length > 0) {
+                        for (var F = 0; F < response.length; F++) {
+                            $("#FirmsInfo").append("<option id = '" + response[F].id + "' value='" + response[F].id + "'>" + decodeURIComponent(response[F].law_Firm_Name) + "</option>");
+                        }
+                    }
+          }
+        });
+
+
+        $(document).on("click", ".curator-delete", function () {
+            var idOfCurator = $(this).attr("id");
+            $('#getIdOfcur').val(idOfCurator);
+
+            swal({
+                title: "Are you sure?",
+                text: "This Curator will be deleted",
+                icon: "warning",
+                buttons: true,
+                buttons: ['NO', 'YES'],
+                dangerMode: true,
+            })
+                .then((willDelete) => {
+                    if (willDelete) {
+
+                        HoldOn.open({
+                            message: 'Loading..Please Wait',
+                            textColor: "white"
+                        });
+                        $.ajax({
+    url: "@Url.Action("DeleteCurator", "BackOffice")",
+    type: 'POST', // Change to POST method
+    data: { id: idOfCurator }, // Pass the ID as data
+    success: function (response) {
+        HoldOn.close();
+        console.log(response);
+        if (response.indexOf("successfully") !== -1) { // Check if response contains "successfully"
+            swal({
+                title: "",
+                text: "Curator Deleted Successfully",
+                icon: "success",
+            }).then((willDelete) => {
+                location.reload();
+            });
+        } else {
+            swal("Error!", "Curator not deleted.", "error");
+        }
+    }
+});
+
+
+                        @*$.ajax({
+                            url: "@Url.Action("DeleteCURATORByID", "BackOffice")?id=" + idOfCurator,
+                            type: 'GET',
+                            contentType: 'application/json;charset=utf-8',
+                            dataType: 'json',
+                            success: function (response) {
+                                HoldOn.close();
+                                console.log(response);
+                                swal({
+                                    title: "",
+                                    text: "Curator Deleted Successfully",
+                                    icon: "success",
+                                })
+                                    .then((willDelete) => {
+                                        location.reload();
+                               });
+                            }
+                    });*@
+
+
+                    } else {
+
+                    }
+                });
+        });
+
+        $(document).on("click", ".user-update", function () {
+
+            $('#AddCurModelform1').parsley().destroy();
+
+
+            var idOfCurator = $(this).attr("id");
+
+            HoldOn.open({
+                message: 'Loading..Please Wait',
+                textColor: "white"
+            });
+
+            $.ajax({
+                url: "@Url.Action("GetCuratorsBy_the_ID", "BackOffice")?id=" + idOfCurator,
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (data) {
+                    HoldOn.close();
+                    console.log(data);
+                    //$("#subUserTitle1").selectpicker("refresh");
+
+                    $("#subULName1").val(data[0].Lastname);
+                    $("#subUFName1").val(data[0].Firstname);
+                    $("#subUId1").val(data[0].IDnumber);
+                    $("#subUserWork1").val(data[0].ServiceNumber);
+                    //$("#FirmsInfo option:selected" ).val();
+                    $("#subFCCN1").val(data[0].FCCNo);
+                    //$("#subFCCN1").val();
+                    //$("#FirmsInfo option:selected" ).text();
+                    //$("#subUserTitle1").val(response[0].NetworkID);
+                    $("#subUserTitle1 select").val(data[0].NetworkID).change();
+                    $('#subUserTitle1 option[value="' + data[0].NetworkID + '"]').prop("selected", true);
+                    $("#subUCell1").val(data[0].CellNo);
+                    $("#FirmsInfo1").val(data[0].FirmName);
+                    $("#subUEmail1").val(data[0].EmailAddress);
+                    $("#iDofCurator").val(idOfCurator);
+                    //idOfCurator
+                    $('#curatorModal1').modal('show');
+          }
+        });
+
+        });
+
+});
+    function drawSearchAddressRow(rowData, i) {
+        // alert(rowData.FirstName);
+        //$('#ripple').show();
+        //$("#AddressStatus").hide();
+        var row = $("<tr />")
+        $("#addedUsers").append(row);
+        row.append($("<td>" + rowData.UserRole + "</td>"));
+        row.append($("<td>" + rowData.Lastname + "</td>"));
+        row.append($("<td>" + rowData.Firstname + "</td>"));
+        row.append($("<td>" + rowData.IDnumber + "</td>"));
+        row.append($("<td>" + rowData.PracticeNumber + "</td>"));
+        row.append($("<td>" + rowData.CellNo + "</td>"));
+        row.append($("<td>" + rowData.EmailAddress + "</td>"));
+        row.append($("<td>" + rowData.FirmName + "</td>"));
+        //row.append($("<td>" + rowData.sub_Email + "</td>"));
+
+        row.append($('<td><button  id="' + rowData.id + '" class="btn btn-sm btn-primary modal-trigger user-update" style="color:white;">Update</button>&nbsp;&nbsp;<button  id="' + rowData.id + '" class="btn btn-sm btn-danger waves-effect waves-light modal-trigger curator-delete" style="color:white;">Delete</button></td>'));
+        //onclick='addAddress("+rowData.GISId+")'
+        $("#allcurtors").append("<option  value='" + rowData.id + "'>" + rowData.sub_Last + "  " + rowData.sub_First + " </option> ");
+        $(".AllFeildsToAppendForC").show();
+
+    }
+
+    $(document).on("click", ".user-delete", function () {
+        var id = $(this).attr("id");
+
+        swal({
+            title: "Are you sure you want to delete this User?",
+            text: "",
+            icon: "warning",
+            buttons: true,
+            buttons: ['NO', 'YES'],
+            dangerMode: true,
+        })
+            .then((willDelete) => {
+                if (willDelete) {
+
+                    HoldOn.open({
+                        message: 'Loading..Please Wait',
+                        textColor: "white"
+                    });
+
+                    $.ajax({
+                            url: "@Url.Action("DeleteSubUsersByID", "BackOffice")?id=" + id,
+                            type: 'GET',
+                            contentType: 'application/json;charset=utf-8',
+                            dataType: 'json',
+                            success: function (response) {
+                                HoldOn.close();
+                                console.log(response);
+                                swal({
+                                    title: "",
+                                    text: "User Deleted Successfully",
+                                    icon: "success",
+                                }).then((willDelete) => {
+                                    if (willDelete) {
+                                        location.reload();
+
+                                    } else {
+                                        location.reload();
+                                    }
+                                });
+                            }
+                    });
+
+                } else {
+                    swal.close();
+                }
+            });
+    });
+
+ function validateEmail($email) {
+  var emailReg = /^([\w-\.]+@@([\w-]+\.)+[\w-]{2,4})?$/;
+  return emailReg.test( $email );
+    }
+
+    function ValidateRSAIDNo(id) {
+        try {
+
+            if (id.length != 13) {
+                swal({
+                    title: "Invalid SA ID Number",
+                    text: "Please enter a valid 13 digit South African ID number.",
+                    icon: "error",
+                    dangerMode: false,
+                })
+                return false;
+            }
+            var y1o = id.substring(0, 1)
+            var y2e = id.substring(1, 2)
+            var m1o = id.substring(2, 3)
+            var m2e = id.substring(3, 4)
+            var d1o = id.substring(4, 5)
+            var d2e = id.substring(5, 6)
+            var go = id.substring(6, 7)
+            var s1e = id.substring(7, 8)
+            var s2o = id.substring(8, 9)
+            var s3e = id.substring(9, 10)
+            var co = id.substring(10, 11)
+            var ae = id.substring(11, 12)
+            var z = id.substring(12, 13)
+
+            var A = 0;
+            A = parseInt(A) + parseInt(y1o) + parseInt(m1o) + parseInt(d1o) + parseInt(go) + parseInt(s2o) + parseInt(co);
+            var B1 = y2e + m2e + d2e + s1e + s3e + ae;
+            var B2 = B1 * 2;
+            var i = 0;
+            var B3 = 0;
+            var B2string = B2.toString();
+            while (B2string.length > i) {
+                var x = B2string.substring(i, i + 1);
+                B3 = B3 + parseInt(x);
+                i = i + 1;
+            }
+
+            var C = A + B3;
+            var Cstring = C.toString();
+            var secNo = Cstring.substring(1, 2);
+            var D = 10 - parseInt(secNo);
+            while (D >= 10) D = D - 10;
+            if (D == z) {
+                //test for valid date in 1900
+                var valid = true;
+                var bd = new Date('19' + y1o + y2e, parseInt(m1o + m2e) - 1, d1o + d2e);
+                if ((bd == 'NaN') | (bd == 'Invalid Date')) valid = false;
+                else if (bd.getFullYear() != parseInt('19' + y1o + y2e)) valid = false;
+                else if (bd.getMonth() + 1 != parseInt(m1o + m2e)) valid = false;
+                else if (bd.getDate() != parseInt(d1o + d2e)) valid = false;
+                //if invalid test again in 2000
+                valid = true;
+                bd = new Date('20' + y1o + y2e, parseInt(m1o + m2e) - 1, d1o + d2e);
+                if ((bd == 'NaN') | (bd == 'Invalid Date')) valid = false;
+                else if (bd.getFullYear() != parseInt('20' + y1o + y2e)) valid = false;
+                else if (bd.getMonth() + 1 != parseInt(m1o + m2e)) valid = false;
+                else if (bd.getDate() != parseInt(d1o + d2e)) valid = false;
+                return valid;
+            }
+            else {
+                swal({
+                    title: "Invalid SA ID Number",
+                    text: "Please enter a valid 13 digit South African ID number.",
+                    icon: "error",
+                    dangerMode: false,
+                })
+
+                //form.valid();
+
+                return false;
+            }
+        }
+        catch (e) {
+            //alert(bd+"Catch");
+            return false;
+        }
+    }
+</script>

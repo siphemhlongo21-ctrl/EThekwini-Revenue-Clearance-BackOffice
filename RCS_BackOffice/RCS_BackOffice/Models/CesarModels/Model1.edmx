@@ -1,0 +1,244 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="CesarModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="tb_EmailAttachmentQueue">
+          <Key>
+            <PropertyRef Name="EmailAttachmentQueueId" />
+          </Key>
+          <Property Name="EmailAttachmentQueueId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EmailQueueId" Type="int" Nullable="false" />
+          <Property Name="ApplicationId" Type="int" Nullable="false" />
+          <Property Name="Filename" Type="varchar" MaxLength="1024" Nullable="false" />
+          <Property Name="ContentType" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Attachment" Type="varbinary(max)" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tb_EmailQueue">
+          <Key>
+            <PropertyRef Name="EmailQueueId" />
+          </Key>
+          <Property Name="EmailQueueId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="QueueDateTime" Type="datetime" Nullable="false" />
+          <Property Name="ApplicationId" Type="int" Nullable="false" />
+          <Property Name="EmailAccountId" Type="int" Nullable="false" />
+          <Property Name="ToList" Type="varchar" MaxLength="512" Nullable="false" />
+          <Property Name="CcList" Type="varchar" MaxLength="512" />
+          <Property Name="BccList" Type="varchar" MaxLength="512" />
+          <Property Name="Subject" Type="varchar" MaxLength="1024" Nullable="false" />
+          <Property Name="Body" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="IsHtml" Type="bit" Nullable="false" />
+          <Property Name="FailureCount" Type="int" Nullable="false" />
+          <Property Name="ReferenceId" Type="varchar" MaxLength="32" />
+          <Property Name="ReferenceTypeId" Type="int" />
+          <Property Name="HasAttachments" Type="bit" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'Cesar.dbo.tb_EmailQueueProcessed' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="tb_EmailQueueProcessed">
+          <Key>
+            <PropertyRef Name="EmailQueueId" />
+            <PropertyRef Name="QueueDateTime" />
+            <PropertyRef Name="ApplicationId" />
+            <PropertyRef Name="EmailAccountId" />
+            <PropertyRef Name="ToList" />
+            <PropertyRef Name="Subject" />
+            <PropertyRef Name="Body" />
+            <PropertyRef Name="IsHtml" />
+            <PropertyRef Name="FailureCount" />
+            <PropertyRef Name="ProcessedDateTime" />
+            <PropertyRef Name="HasAttachments" />
+          </Key>
+          <Property Name="EmailQueueId" Type="int" Nullable="false" />
+          <Property Name="QueueDateTime" Type="datetime" Nullable="false" />
+          <Property Name="ApplicationId" Type="int" Nullable="false" />
+          <Property Name="EmailAccountId" Type="int" Nullable="false" />
+          <Property Name="ToList" Type="varchar" MaxLength="512" Nullable="false" />
+          <Property Name="CcList" Type="varchar" MaxLength="512" />
+          <Property Name="BccList" Type="varchar" MaxLength="512" />
+          <Property Name="Subject" Type="varchar" MaxLength="1024" Nullable="false" />
+          <Property Name="Body" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="IsHtml" Type="bit" Nullable="false" />
+          <Property Name="FailureCount" Type="int" Nullable="false" />
+          <Property Name="ReferenceId" Type="varchar" MaxLength="32" />
+          <Property Name="ReferenceTypeId" Type="int" />
+          <Property Name="ProcessedDateTime" Type="datetime" Nullable="false" />
+          <Property Name="HasAttachments" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="CesarModelStoreContainer">
+          <EntitySet Name="tb_EmailAttachmentQueue" EntityType="Self.tb_EmailAttachmentQueue" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tb_EmailQueue" EntityType="Self.tb_EmailQueue" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tb_EmailQueueProcessed" EntityType="Self.tb_EmailQueueProcessed" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [tb_EmailQueueProcessed].[EmailQueueId] AS [EmailQueueId], 
+    [tb_EmailQueueProcessed].[QueueDateTime] AS [QueueDateTime], 
+    [tb_EmailQueueProcessed].[ApplicationId] AS [ApplicationId], 
+    [tb_EmailQueueProcessed].[EmailAccountId] AS [EmailAccountId], 
+    [tb_EmailQueueProcessed].[ToList] AS [ToList], 
+    [tb_EmailQueueProcessed].[CcList] AS [CcList], 
+    [tb_EmailQueueProcessed].[BccList] AS [BccList], 
+    [tb_EmailQueueProcessed].[Subject] AS [Subject], 
+    [tb_EmailQueueProcessed].[Body] AS [Body], 
+    [tb_EmailQueueProcessed].[IsHtml] AS [IsHtml], 
+    [tb_EmailQueueProcessed].[FailureCount] AS [FailureCount], 
+    [tb_EmailQueueProcessed].[ReferenceId] AS [ReferenceId], 
+    [tb_EmailQueueProcessed].[ReferenceTypeId] AS [ReferenceTypeId], 
+    [tb_EmailQueueProcessed].[ProcessedDateTime] AS [ProcessedDateTime], 
+    [tb_EmailQueueProcessed].[HasAttachments] AS [HasAttachments]
+    FROM [dbo].[tb_EmailQueueProcessed] AS [tb_EmailQueueProcessed]</DefiningQuery>
+          </EntitySet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="CesarModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="tb_EmailQueue">
+          <Key>
+            <PropertyRef Name="EmailQueueId" />
+          </Key>
+          <Property Name="EmailQueueId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="QueueDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ApplicationId" Type="Int32" Nullable="false" />
+          <Property Name="EmailAccountId" Type="Int32" Nullable="false" />
+          <Property Name="ToList" Type="String" MaxLength="512" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CcList" Type="String" MaxLength="512" FixedLength="false" Unicode="false" />
+          <Property Name="BccList" Type="String" MaxLength="512" FixedLength="false" Unicode="false" />
+          <Property Name="Subject" Type="String" MaxLength="1024" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Body" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IsHtml" Type="Boolean" Nullable="false" />
+          <Property Name="FailureCount" Type="Int32" Nullable="false" />
+          <Property Name="ReferenceId" Type="String" MaxLength="32" FixedLength="false" Unicode="false" />
+          <Property Name="ReferenceTypeId" Type="Int32" />
+          <Property Name="HasAttachments" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tb_EmailQueueProcessed">
+          <Key>
+            <PropertyRef Name="EmailQueueId" />
+            <PropertyRef Name="QueueDateTime" />
+            <PropertyRef Name="ApplicationId" />
+            <PropertyRef Name="EmailAccountId" />
+            <PropertyRef Name="ToList" />
+            <PropertyRef Name="Subject" />
+            <PropertyRef Name="Body" />
+            <PropertyRef Name="IsHtml" />
+            <PropertyRef Name="FailureCount" />
+            <PropertyRef Name="ProcessedDateTime" />
+            <PropertyRef Name="HasAttachments" />
+          </Key>
+          <Property Name="EmailQueueId" Type="Int32" Nullable="false" />
+          <Property Name="QueueDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ApplicationId" Type="Int32" Nullable="false" />
+          <Property Name="EmailAccountId" Type="Int32" Nullable="false" />
+          <Property Name="ToList" Type="String" MaxLength="512" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CcList" Type="String" MaxLength="512" FixedLength="false" Unicode="false" />
+          <Property Name="BccList" Type="String" MaxLength="512" FixedLength="false" Unicode="false" />
+          <Property Name="Subject" Type="String" MaxLength="1024" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Body" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IsHtml" Type="Boolean" Nullable="false" />
+          <Property Name="FailureCount" Type="Int32" Nullable="false" />
+          <Property Name="ReferenceId" Type="String" MaxLength="32" FixedLength="false" Unicode="false" />
+          <Property Name="ReferenceTypeId" Type="Int32" />
+          <Property Name="ProcessedDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="HasAttachments" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="CesarEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="tb_EmailQueue" EntityType="Self.tb_EmailQueue" />
+          <EntitySet Name="tb_EmailQueueProcessed" EntityType="Self.tb_EmailQueueProcessed" />
+          <EntitySet Name="tb_EmailAttachmentQueue" EntityType="CesarModel.tb_EmailAttachmentQueue" />
+        </EntityContainer>
+        <EntityType Name="tb_EmailAttachmentQueue">
+          <Key>
+            <PropertyRef Name="EmailAttachmentQueueId" />
+          </Key>
+          <Property Name="EmailAttachmentQueueId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmailQueueId" Type="Int32" Nullable="false" />
+          <Property Name="ApplicationId" Type="Int32" Nullable="false" />
+          <Property Name="Filename" Type="String" Nullable="false" MaxLength="1024" FixedLength="false" Unicode="false" />
+          <Property Name="ContentType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Attachment" Type="Binary" Nullable="false" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="CesarModelStoreContainer" CdmEntityContainer="CesarEntities">
+          <EntitySetMapping Name="tb_EmailQueue">
+            <EntityTypeMapping TypeName="CesarModel.tb_EmailQueue">
+              <MappingFragment StoreEntitySet="tb_EmailQueue">
+                <ScalarProperty Name="EmailQueueId" ColumnName="EmailQueueId" />
+                <ScalarProperty Name="QueueDateTime" ColumnName="QueueDateTime" />
+                <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+                <ScalarProperty Name="EmailAccountId" ColumnName="EmailAccountId" />
+                <ScalarProperty Name="ToList" ColumnName="ToList" />
+                <ScalarProperty Name="CcList" ColumnName="CcList" />
+                <ScalarProperty Name="BccList" ColumnName="BccList" />
+                <ScalarProperty Name="Subject" ColumnName="Subject" />
+                <ScalarProperty Name="Body" ColumnName="Body" />
+                <ScalarProperty Name="IsHtml" ColumnName="IsHtml" />
+                <ScalarProperty Name="FailureCount" ColumnName="FailureCount" />
+                <ScalarProperty Name="ReferenceId" ColumnName="ReferenceId" />
+                <ScalarProperty Name="ReferenceTypeId" ColumnName="ReferenceTypeId" />
+                <ScalarProperty Name="HasAttachments" ColumnName="HasAttachments" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tb_EmailQueueProcessed">
+            <EntityTypeMapping TypeName="CesarModel.tb_EmailQueueProcessed">
+              <MappingFragment StoreEntitySet="tb_EmailQueueProcessed">
+                <ScalarProperty Name="EmailQueueId" ColumnName="EmailQueueId" />
+                <ScalarProperty Name="QueueDateTime" ColumnName="QueueDateTime" />
+                <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+                <ScalarProperty Name="EmailAccountId" ColumnName="EmailAccountId" />
+                <ScalarProperty Name="ToList" ColumnName="ToList" />
+                <ScalarProperty Name="CcList" ColumnName="CcList" />
+                <ScalarProperty Name="BccList" ColumnName="BccList" />
+                <ScalarProperty Name="Subject" ColumnName="Subject" />
+                <ScalarProperty Name="Body" ColumnName="Body" />
+                <ScalarProperty Name="IsHtml" ColumnName="IsHtml" />
+                <ScalarProperty Name="FailureCount" ColumnName="FailureCount" />
+                <ScalarProperty Name="ReferenceId" ColumnName="ReferenceId" />
+                <ScalarProperty Name="ReferenceTypeId" ColumnName="ReferenceTypeId" />
+                <ScalarProperty Name="ProcessedDateTime" ColumnName="ProcessedDateTime" />
+                <ScalarProperty Name="HasAttachments" ColumnName="HasAttachments" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tb_EmailAttachmentQueue">
+            <EntityTypeMapping TypeName="CesarModel.tb_EmailAttachmentQueue">
+              <MappingFragment StoreEntitySet="tb_EmailAttachmentQueue">
+                <ScalarProperty Name="Attachment" ColumnName="Attachment" />
+                <ScalarProperty Name="ContentType" ColumnName="ContentType" />
+                <ScalarProperty Name="Filename" ColumnName="Filename" />
+                <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+                <ScalarProperty Name="EmailQueueId" ColumnName="EmailQueueId" />
+                <ScalarProperty Name="EmailAttachmentQueueId" ColumnName="EmailAttachmentQueueId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,321 @@
+﻿
+@{
+    ViewBag.Title = "AssesmentDash";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<table id="ticketsTableDF" class="table table-md mb-0 table-striped table-bordered">
+    <thead style="background: #245DAA; color: #ffffff;">
+        <tr>
+            <!--th>No.</th-->
+            <th>Application Number</th>
+            <th>Attorney</th>
+            <th>Rate Number</th>
+            <th>Property Address</th>
+            <th>Approvals Complete</th>
+            @*<th>Approvals Pending</th>*@
+            <th>Transfer Type</th>
+            <th>App. Date</th>
+            <th>App. Status</th>
+            <th>Assigned To</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody class="list">
+    </tbody>
+</table>
+<form style="display: none" action="/BackOffice/assessmentPDFViewer" method="POST" id="formdownload_print">
+    <input type="hidden" id="applicationNo" name="applicationNo" value="" />
+</form>
+<form style="display: none" action="/BackOffice/PrevAssesmentDash" method="POST" id="PrevAssesmentDash">
+    <input type="hidden" id="applicationNoPrevA" name="applicationNoPrevA" value="" />
+</form>
+<script src="~/assets/jquery.min.js"></script>
+<!----SESSION---->
+<script src="~/assets/jquery.session.js"></script>
+<script src="~/assets/vendor/parsleyjs/parsley.min.js"></script>
+<!--END SESSION-->
+<script>
+$(document).ready(function () {
+
+ HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+ });
+
+        $.ajax({
+                url: "@Url.Action("displayAllApps", "BackOffice")?id=" + @Session["DepartmentID"],
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    if (response.length > 0) {
+
+                        for (var i = 0; i < response.length; i++) {
+                            if (response[i].Water == 1 && response[i].Electricity == 1 && response[i].SIE == 1 && response[i].RealEstates == 1 && response[i].Accounts == 1 && response[i].App_Status !="RCC Issued" && response[i].isArchived == false) {
+                                drawSearchAddressRow(response[i], i);
+                            }
+                        }
+                        $("#ticketsTableDF").fancyTable({
+                            sortColumn: 0,
+                            sortable: true,
+                            perPage: 7,
+                            pagination: true, // default: false
+                            paginationClass: "btnTBC btn-lightTBC",
+                            paginationClassActive: "activeTBC",
+                            searchable: true,
+                            globalSearch: true
+                        });
+                    }
+          }
+        });
+
+
+   // row.append($('<td><button id="' + rowData.ApplicationNumber + ';' + CName + ';' + rowData.RateNumber + ';' + rowData.physicalAddress + ';' + LoggedUser + ';' + AttEmail + ';' + rowData.App_Status + ';' + rowData.BadgeCount + ';' + rowData.BadgeCountDep + '" class="btn btn-sm btn-primary modal-trigger moreAP buttontext"  data-toggle="modal">More...<span id="tx' + rowData.ApplicationNumber + '" class="badge badge-danger">' + totalbatchPerRow + '</span></button></td>'));
+
+    // Event handler for 'More...' button click
+   $(document).on("click", ".moreAP", function () {
+    $("#moreBottomSheet").html(""); // Clear the previous content
+    var dataId = $(this).attr('id');
+    var arr = dataId.split(';');
+
+    // Extract necessary fields from the split array
+    var app_number = arr[0];
+    var app_ratenumber = arr[2];
+    var app_status = arr[6];
+    var app_address = arr[3];
+    var attorney_name = arr[1];
+    var assigned_to = arr[4];
+    var attorney_email = arr[5];
+    var badge_count = arr[7];
+    var badge_count_dep = arr[8];
+
+    // Set values to the modal fields
+    $("#applicationNumber_").val(app_number);
+    $("#attorneyname_").val(attorney_name);
+    $("#attorneyemail_").val(attorney_email);
+    $("#erfdesc_").val(app_address);
+    $("#rateno_").val(app_ratenumber);
+    $("#assignedto_").val(assigned_to);
+
+    // Make an AJAX call to fetch the query count before rendering the modal
+    $.ajax({
+        url: '@Url.Action("CountQueries", "Attorneys")',  // Replace with your actual controller name
+        type: 'GET',
+        data: { app_number: app_number },
+        success: function (response) {
+            var queryCount = JSON.parse(response); // Expecting the response to return a count
+
+            // Populate the modal with buttons including the updated query count
+             var Role=("@Session["Role"]");
+
+            if (Role.toLowerCase() == "View Only".toLowerCase() ||
+
+                Role.toLowerCase() == "Clerk".toLowerCase() ||
+                Role.toLowerCase() == "Controllers".toLowerCase() ||
+                Role.toLowerCase() == "Manager".toLowerCase() ||
+                Role.toLowerCase() == "Head".toLowerCase() ||
+                Role.toLowerCase() == "Deputy Head".toLowerCase()
+            ) {
+
+                var bottomSheetHTML =
+                    '<button type="button" class="btn btn-primary btn-lg"  id="ViewAssessmentReport"> <span class="menu-icon fa fa-clipboard"></span> View Assessment Report</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" style="display:none" id="BoAttComms"> <span class="menu-icon fa fa-envelope"></span> Emails to Attorney <span id="viewEmailsBOATT" class="badge badge-danger"></span></button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" style="display:none" id="AllComms"><i class="fa fa-envelope" aria-hidden="true"></i> All Communication</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="ViewPrevAssessmentReport"><i class="fa fa-clipboard" aria-hidden="true"></i> View Previous Assessment Reports</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" style="display:none" id="ManageQueries"><i class="fa fa-clipboard" aria-hidden="true"></i> View Queries <span id="viewQueriesSpan" class="badge badge-danger">' + queryCount + '</span></button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" onclick="openAudit(\'' + app_number + '\')"><i class="fa fa-history"></i> Audit Trail</button>'+
+                    '<button type="button" class="btn btn-primary btn-lg" style="display:none" id="DeleteThisApp"><i class="fa fa-trash" aria-hidden="true"></i> Withdraw</button>';
+
+                // Only show 'Change Status' button if the status is not "Awaiting Assessment Report"
+                if (app_status !== "Awaiting Assessment Report") {
+                    bottomSheetHTML += '<button type="button" class="btn btn-primary btn-lg" style="display:none" id="ChangeStatusV"><i class="fa fa-undo" aria-hidden="true"></i> Change Status</button>';
+                }
+            }
+            else if (Role.toLowerCase() == "Principal Clerk".toLowerCase())
+            {
+                var bottomSheetHTML =
+                    '<button type="button" class="btn btn-primary btn-lg" id="ViewAssessmentReport"> <span class="menu-icon fa fa-clipboard"></span> View Assessment Report</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="BoAttComms"> <span class="menu-icon fa fa-envelope"></span> Emails to Attorney <span id="viewEmailsBOATT" class="badge badge-danger"></span></button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="AllComms"><i class="fa fa-envelope" aria-hidden="true"></i> All Communication</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="ViewPrevAssessmentReport"><i class="fa fa-clipboard" aria-hidden="true"></i> View Previous Assessment Reports</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="ManageQueries"><i class="fa fa-clipboard" aria-hidden="true"></i> View Queries <span id="viewQueriesSpan" class="badge badge-danger">' + queryCount + '</span></button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" onclick="openAudit(\'' + app_number + '\')"><i class="fa fa-history"></i> Audit Trail</button>'+
+                    '<button type="button" class="btn btn-primary btn-lg" id="DeleteThisApp"><i class="fa fa-trash" aria-hidden="true"></i> Withdraw</button>';
+
+                // Only show 'Change Status' button if the status is not "Awaiting Assessment Report"
+                if (app_status !== "Awaiting Assessment Report") {
+                    bottomSheetHTML += '<button type="button" class="btn btn-primary btn-lg" id="ChangeStatusV"><i class="fa fa-undo" aria-hidden="true"></i> Change Status</button>';
+                }
+
+            }
+            else {
+
+                var bottomSheetHTML =
+                    '<button type="button" class="btn btn-primary btn-lg" id="ViewAssessmentReport"> <span class="menu-icon fa fa-clipboard"></span> View Assessment Report</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="BoAttComms"> <span class="menu-icon fa fa-envelope"></span> Emails to Attorney <span id="viewEmailsBOATT" class="badge badge-danger"></span></button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="AllComms"><i class="fa fa-envelope" aria-hidden="true"></i> All Communication</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="ViewPrevAssessmentReport"><i class="fa fa-clipboard" aria-hidden="true"></i> View Previous Assessment Reports</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="ManageQueries"><i class="fa fa-clipboard" aria-hidden="true"></i> View Queries <span id="viewQueriesSpan" class="badge badge-danger">' + queryCount + '</span></button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" onclick="openAudit(\'' + app_number + '\')"><i class="fa fa-history"></i> Audit Trail</button>' +
+                    '<button type="button" class="btn btn-primary btn-lg" id="DeleteThisApp"><i class="fa fa-trash" aria-hidden="true"></i> Withdraw</button>';
+
+                // Only show 'Change Status' button if the status is not "Awaiting Assessment Report"
+                if (app_status !== "Awaiting Assessment Report") {
+                    bottomSheetHTML += '<button type="button" class="btn btn-primary btn-lg" id="ChangeStatusV"><i class="fa fa-undo" aria-hidden="true"></i> Change Status</button>';
+                }
+
+            }
+
+
+
+            // Set the updated HTML content for the modal
+            $("#moreBottomSheet").html(bottomSheetHTML);
+
+            // Update email badge and query badge with the values
+            $("#viewEmailsBOATT").html(badge_count);
+
+            // Show the modal
+            $("#bottomSheetModal").modal('show');
+
+            console.log("Data ID: ", dataId);  // For debugging
+        },
+        error: function (xhr, status, error) {
+            console.error("Error fetching query count:", error);
+        }
+    });
+});
+
+
+
+    });
+
+    var totalBadgeCount = 0;
+    function drawSearchAddressRow(rowData, i) {
+
+        var status = "";
+        var pending = [];
+        var Approved = [];
+        var addr = "";
+        var Attorney = "";
+        var transtype = "";
+
+        console.log(rowData);
+        totalBadgeCount = totalBadgeCount + parseInt(rowData.BadgeCount) + parseInt(rowData.BadgeCountDep);
+
+
+        //document.getElementById("fullbatchCount").innerHTML = totalBadgeCount;
+        if (rowData.Water == "0") {
+            pending.push("Water");
+            status = "In-Progress";
+        } else {
+            Approved.push("Water");
+        }
+
+        if (rowData.Electricity == "0") {
+            pending.push("Electricity");
+            status = "In-Progress";
+        } else {
+            Approved.push("Electricity");
+        }
+
+        if (rowData.SIE == "0") {
+            pending.push("SIE");
+            status = "In-Progress";
+        } else {
+            Approved.push("SIE");
+        }
+
+        if (rowData.RealEstates == "0") {
+            pending.push("Real Estates");
+            status = "In-Progress";
+        } else {
+            Approved.push("Real Estates");
+        }
+
+        if (rowData.Accounts == "0") {
+            pending.push("Accounts");
+            status = "In-Progress";
+        } else {
+            Approved.push("Accounts");
+        }
+        status = "Awaiting Assessment Report";
+        if (rowData.transferType == 'NM') {
+            transtype = "Normal";
+        } else if (rowData.transferType == 'H_HS') {
+            transtype = "Housing/Human Settlements";
+        } else if (rowData.transferType == 'LAI') {
+            transtype = "Liquidations And Insolvency";
+        } else if (rowData.transferType == 'FOL') {
+            transtype = "Follow On Linked";
+        } else if (rowData.transferType == 'S45') {
+            transtype = "Sec 45";
+        } else if (rowData.transferType == 'DevRights') {
+            transtype = "Developer Rights";
+        } else if (rowData.transferType == 'RT') {
+            transtype = "Rectification";
+        } else if (rowData.transferType == 'NSD') {
+            transtype = "New Sub Division";
+        } else {
+            transtype = rowData.transferType;
+        }
+        var endDate = rowData.Timestamp;
+        LoggedUser = rowData.LastName + " " + rowData.FirstName;
+        var d = new Date(rowData.Timestamp);
+        var CName = rowData.sub_First + ' ' + rowData.sub_Last;
+        var AttEmail = rowData.sub_Email;
+        var row = $("<tr />")
+        $("#ticketsTableDF").append(row);
+        //row.append($("<td>"+(i+1)+"</td>"));
+        //row.append($('<td><a href="#" id="' + rowData.ApplicationNumber + '" class="modal-trigger openApp">' + rowData.ApplicationNumber + '</a></td>'));
+        row.append($('<td class="id"><a href="/Attorneys/ViewDetails?_q=' + rowData.ApplicationNumber + '" id="' + rowData.ApplicationNumber + '" class="modal-trigger openApp">' + rowData.ApplicationNumber + '</a></td>'));
+        row.append($('<td>' + CName + '</a></td>'));
+        row.append($("<td>" + rowData.RateNumber + "</td>"));
+        row.append($("<td>" + rowData.physicalAddress.replace('000000000', '') + "</td>"));
+        row.append($("<td>" + Approved.toString() + "</td>"));
+        //row.append($("<td>" + pending.toString() + "</td>"));
+        row.append($("<td>" + transtype + "</td>"));
+
+        row.append($('<td>' + extractDate(rowData.ApplicationNumber) + '</td>'));
+
+        row.append($("<td><span id='ChangedStatus" + rowData.ApplicationNumber + "'>" + rowData.App_Status + "</span></td>"));
+        //row.append($("<td><span id='ChangedStatus"+rowData.ApplicationNumber+"'>"+status+"</span></td>"));
+        row.append($('<td>' + LoggedUser + '</td>'));
+        //row.append($('<td><button id="'+rowData.ApplicationNumber+';'+rowData.physicalAddress+';'+CName+'" class="btn btn-sm theme waves-effect waves-light modal-trigger moreAP"  data-toggle="modal">More...<span id="tx'+ rowData.ApplicationNumber +'" class="badge red">0</span></button></td>'));
+
+        totalbatchPerRow = parseInt(rowData.BadgeCountDep) + parseInt(rowData.BadgeCount);
+        row.append($('<td><button id="' + rowData.ApplicationNumber + ';' + CName + ';' + rowData.RateNumber + ';' + rowData.physicalAddress + ';' + LoggedUser + ';' + AttEmail + ';' + rowData.App_Status + ';' + rowData.BadgeCount + ';' + rowData.BadgeCountDep + '" class="btn btn-sm btn-primary modal-trigger moreAP buttontext"  data-toggle="modal">More...<span id="tx' + rowData.ApplicationNumber + '" class="badge badge-danger">' + totalbatchPerRow + '</span></button></td>'));
+	//onclick='addAddress("+rowData.GISId+")'
+    }
+        // Open Audit
+   function openAudit(appNumber) {
+
+    var url =
+        '@Url.Action("Audit", "BackOffice")' +
+        '?ApplicationNumber=' + appNumber;
+
+    window.location.href = url;
+
+}
+   // End
+    function extractDate(input) {
+        // Regular expression to match the date part (YYYYMMDD)
+        const regex = /RCS(\d{4})(\d{2})(\d{2})\d{6}/;
+        const match = input.match(regex);
+
+        if (match) {
+            // Extract year, month, and day from the match groups
+            const year = match[1];
+            const month = match[2];
+            const day = match[3];
+
+            // Format the date as YYYY-MM-DD
+            const formattedDate = `${year}-${month}-${day}`;
+            return formattedDate;
+        } else {
+            return null; // or handle the error as needed
+        }
+    }
+</script>

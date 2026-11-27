@@ -1,0 +1,20 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+<div class="jumbotron">
+    <h1>RCS</h1>
+    <br />
+    @if (Session["AttorneyRoleName"] != null)
+    {
+        if (Session["AttorneyRoleName"].ToString().Equals("Conveyancer"))
+        {
+            Response.Redirect("~/Attorneys/admin_Dash");
+        }
+        else if (Session["AttorneyRoleName"].ToString().Equals("Paralegal"))
+        {
+            Response.Redirect("~/Attorneys/admin_Inbox");
+        }
+    }
+</div>
+

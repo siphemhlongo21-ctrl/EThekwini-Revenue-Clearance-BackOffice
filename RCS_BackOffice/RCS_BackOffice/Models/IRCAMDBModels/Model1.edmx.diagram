@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="602d671042984b0998c6e3b2fee45333" Name="Diagram1">
+        <EntityTypeShape EntityType="IRCAMModel.AccountDebtStatu" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.Accounts_RoundRobin" Width="1.5" PointX="2.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.ACCOUNTS_VALIDATION" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.address_table" Width="1.5" PointX="4.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.AlertsLog" Width="1.5" PointX="6.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.Application_Ref_Table" Width="1.5" PointX="0.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.applicationControlTable" Width="1.5" PointX="6.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.ApplicationPurchaserType" Width="1.5" PointX="8.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.ApplicationSavedStage" Width="1.5" PointX="8.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.ApplicationStatu" Width="1.5" PointX="8.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.AppSetting" Width="1.5" PointX="0.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.ArchiveApplication" Width="1.5" PointX="6.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.AssessmentReport" Width="1.5" PointX="8.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.AssessmentReportTally" Width="1.5" PointX="10.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.attorney_tb" Width="1.5" PointX="0.75" PointY="51.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.AuditLogTable" Width="1.5" PointX="5.25" PointY="84.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.AuditTableForApplication" Width="1.5" PointX="2.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.AuditTableForApplicationReassigned" Width="1.5" PointX="10.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.AuditTableNewUser" Width="1.5" PointX="10.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.AuthorisedSignature" Width="1.5" PointX="12.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.BankGuaranteeDMSLookUp" Width="1.5" PointX="12.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.BO_RoundRobin" Width="1.5" PointX="4.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.CommentAttachment" Width="1.5" PointX="7.5" PointY="112.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.CommunicationBOATT" Width="1.5" PointX="12.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.CommunicationBODEPARTMENT" Width="1.5" PointX="10.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.CommunicationDEPARTMENTATT" Width="1.5" PointX="12.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.CuratorAccount" Width="1.5" PointX="14.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.declined_law_firm" Width="1.5" PointX="14.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.deletedattorneylog" Width="1.5" PointX="6.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.DepartmentApproval" Width="1.5" PointX="14.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.DepartmentEscalationEmailLog" Width="1.5" PointX="0.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.DepartmentEscalationsDay" Width="1.5" PointX="2.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.DepartmentEscalationsReciever" Width="1.5" PointX="14.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.DepartmentFailureReason" Width="1.5" PointX="16.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.DepartmentName" Width="1.5" PointX="16.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.dynamicDataForAssociation" Width="1.5" PointX="8.25" PointY="84" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.dynamicDataForBill" Width="1.5" PointX="5.25" PointY="79.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.dynamicDataForCc" Width="1.5" PointX="5.25" PointY="89" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.dynamicDataForConRate" Width="1.5" PointX="8.25" PointY="79.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.dynamicDataForDirector" Width="1.5" PointX="11.25" PointY="83.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.dynamicDataForOwner" Width="1.5" PointX="8.25" PointY="89.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.dynamicDataForPartner" Width="1.5" PointX="5.25" PointY="103.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.dynamicDataForSectional" Width="1.5" PointX="11.25" PointY="79.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.dynamicDataForTrust" Width="1.5" PointX="11.25" PointY="90" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.ELECTRICITY_RoundRobin" Width="1.5" PointX="16.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.ELRC_VALIDATION" Width="1.5" PointX="16.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.EmailValidation" Width="1.5" PointX="5.25" PointY="107.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.eServicesCheck" Width="1.5" PointX="16.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.ETW_RMS_IRC_APP_FEE_CHECKER" Width="1.5" PointX="8.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.exclusionTable" Width="1.5" PointX="10.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.FAQ_TABLE" Width="1.5" PointX="18.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.FollowOnLinkTracker" Width="1.5" PointX="0.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.GenerateAppNum" Width="1.5" PointX="2.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.lawDump1" Width="1.5" PointX="18.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.lawfirm_decline_comments" Width="1.5" PointX="4.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.LawValidation" Width="1.5" PointX="18.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.ListDeedsTown" Width="1.5" PointX="18.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.MasterDataDepartmentReciever" Width="1.5" PointX="12.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.NormalSectionalTitleTable" Width="1.5" PointX="14.25" PointY="84.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.OldAssessmentReport" Width="1.5" PointX="18.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.OldAssessmentReportTally" Width="1.5" PointX="14.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.oneTimePinTB" Width="1.5" PointX="5.25" PointY="110.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.ownerCorrectionsTB" Width="1.5" PointX="14.25" PointY="78.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.PendingApprovalStagingTBL" Width="1.5" PointX="20.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.PODStatu" Width="1.5" PointX="6.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.PostalAddressesSuburb" Width="1.5" PointX="20.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.PrepaidElectricityMeter" Width="1.5" PointX="20.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.PropertyType" Width="1.5" PointX="20.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.PurchaserInfoTable" Width="1.5" PointX="14.25" PointY="89.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.QueryApplicationTb" Width="1.5" PointX="5.25" PointY="114.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.Rate_Assessment_Preparation" Width="1.5" PointX="16.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.RCC_Table" Width="1.5" PointX="18.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.REALE_VALIDATION" Width="1.5" PointX="20.75" PointY="19.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.RealEstates_RoundRobin" Width="1.5" PointX="8.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.ReallocationTrace" Width="1.5" PointX="22.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.RevenueClearanceTB" Width="1.5" PointX="5.25" PointY="122" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.RoundRobinExclusion" Width="1.5" PointX="0.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.SIE_RoundRobin" Width="1.5" PointX="2.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.SIE_VALIDATION" Width="1.5" PointX="22.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.StepsLookUp" Width="1.5" PointX="22.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.sub_users" Width="1.5" PointX="3" PointY="111.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.SubUserAccount" Width="1.5" PointX="22.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tb_Attachment" Width="1.5" PointX="7.5" PointY="116.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tb_RoundRobinExclusionsReasons" Width="1.5" PointX="10.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tb_Status" Width="1.5" PointX="12.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_BILLDaysUsers" Width="1.5" PointX="22.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.Tbl_Comment" Width="1.5" PointX="22.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_DepartmentEmailTracker" Width="1.5" PointX="22.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_DepartmentUsers" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_DepotsUsers" Width="1.5" PointX="4.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_MasterDataArchivingDays" Width="1.5" PointX="24.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_MasterDataBILLDays" Width="1.5" PointX="24.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_MasterDataDepartmentErrorsRecipients" Width="1.5" PointX="6.75" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_MasterDataDepots" Width="1.5" PointX="24.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_MasterDataEscalationDays" Width="1.5" PointX="24.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_MasterDataRegions" Width="1.5" PointX="24.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_MasterDataSIECodes" Width="1.5" PointX="24.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_MasterDataSIESubAccType" Width="1.5" PointX="24.75" PointY="19.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_MasterDataUserRoles" Width="1.5" PointX="24.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_MasterdataUsers" Width="1.5" PointX="0.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_MasterDataVolumes" Width="1.5" PointX="8.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_RealEstateVolumeUsers" Width="1.5" PointX="10.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tbl_SIECodesUsers" Width="1.5" PointX="12.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.tempUser" Width="1.5" PointX="20.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.timeFrameNSD" Width="1.5" PointX="26.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.transferInfoTable" Width="1.5" PointX="3" PointY="100.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.transferInfoTable_Archived" Width="1.5" PointX="26.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.transferInfoTable1" Width="1.5" PointX="26.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.TRANSFERTYPE" Width="1.5" PointX="14.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.UserRole" Width="1.5" PointX="22.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.UsersAwaitingTB" Width="1.5" PointX="5.25" PointY="135.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.VA_CorrectionData" Width="1.5" PointX="26.75" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.WATER_RoundRobin" Width="1.5" PointX="2.75" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.WATER_VALIDATION" Width="1.5" PointX="4.75" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRCAMModel.REFERENCENUMBER_SEQUENCES" Width="1.5" PointX="16.75" PointY="27.75" IsExpanded="true" />
+        <AssociationConnector Association="IRCAMModel.FK_AuditLogTable_attorney_tb" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForAssociation_attorney_tb" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForBills_attorney_tb" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForCc_attorney_tb" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForConRates_attorney_tb" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForDirectors_attorney_tb" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForOwner_attorney_tb" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForSectional_attorney_tb" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForTrust_attorney_tb" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_NormalSectionalTitleTable_attorney_tb" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_ownerCorrectionsTB_attorney_tb" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_PurchaserInfoTable_attorney_tb" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_sub_users_attorney_tb" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_AuditLogTable_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_CommentAttachments_QueryApplicationTb" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForAssociation_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForBills_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForCc_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForConRates_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForDirectors_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForOwner_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForPartners_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForSectional_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_dynamicDataForTrust_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_EmailValidation_sub_users1" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_NormalSectionalTitleTable_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_oneTimePinTB_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_ownerCorrectionsTB_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_PurchaserInfoTable_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_QueryApplicationTb_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_QueryApplicationTb_transferInfoTable" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_tb_Attachment_QueryApplicationTb" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_RevenueClearanceTB_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_UsersAwaitingTB_sub_users" ManuallyRouted="false" />
+        <AssociationConnector Association="IRCAMModel.FK_tbl_DepartmentUsers_tbl_DepartmentUsers" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="IRCAMModel.ApplicationDepartmentAudit" Width="1.5" PointX="7.375" PointY="28.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

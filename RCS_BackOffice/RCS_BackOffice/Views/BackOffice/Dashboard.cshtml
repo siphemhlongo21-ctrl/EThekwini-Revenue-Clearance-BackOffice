@@ -1,0 +1,803 @@
+﻿
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<table id="ticketsTableDF" class="table table-md mb-0 table-striped table-bordered">
+    <!-- thead -->
+    <thead style="background: #245DAA; color: #ffffff;">
+        <tr>
+            <th data-sort="id">Application Number</th>
+            <th data-sort="subject">Attorney</th>
+            <th data-sort="subject1">Rate Number</th>
+            <th data-sort="status">Property Address</th>
+            <th data-sort="agent">Assigned To</th>
+            <th data-sort="agent">Transfer Type</th>
+            <th data-sort="agent">App. Date</th>
+            <th data-sort="due-date">Application Status</th>
+            <th data-sort="due-date">Comments</th>
+            <th>Department Approvals</th>
+            <th>Action&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+        </tr>
+    </thead>
+    <!-- tbody -->
+    <tbody></tbody>
+</table><!-- /.table -->
+
+
+<!-- UserPendingCommentModal (View Comments) -->
+<div class="modal fade" id="UserPendingCommentModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="exampleModalLabel" class="modal-title headCol">
+                    <center>User Comments</center>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <input type="hidden" id="AppToCommDPending">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <div class="table-responsive">
+                                <table id="listDepartments" class="table table-sm mb-0">
+                                    <thead class="thead" style="background: #245DAA; color: #ffffff;">
+                                        <tr>
+                                            <th>User Name</th>
+                                            <th>Comment</th>
+                                            <th>Role</th>
+                                            <th>Date Approved</th>
+                                            <th>Attachments</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dpCommentsPending">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="addCommentDPending" class="btn btn-primary">Add Comment</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CommentDialog (Add Comment) -->
+<div class="modal fade" id="commentDialog" role="dialog">
+    <div class="modal-dialog modal-md">
+        <div class="col-md-12">
+            <div class="modal-content">
+                <div class="modal-header btn-primary">
+                    <h4 class="modal-title">Add Comment</h4>
+                </div>
+                <div class="modal-body">
+                    <textarea id="comment" class="form-control" rows="4" placeholder="Enter your comment here..." required></textarea>
+                    <input type="hidden" id="appliccID">
+
+                    <!-- Attachment Section -->
+                    <div class="form-group row mt-3">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label for="DocType1">Document Type:</label>
+                                <select class="custom-select" id="DocType1" required="">
+                                    <option value="">Select Document To Upload:</option>
+                                    <option class="CopyIDDoc" value="Copy of ID Document">Copy of ID Document</option>
+                                    <option class="LetAuthDoc" value="Letter of Authority">Letter of Authority</option>
+                                    <option class="LetExecDoc" value="Letter of Executor-ship (from Masters Office)">Letter of Executor-ship (from Masters Office)</option>
+                                    <option class="CIPCDoc" value="CIPC Document">CIPC Document</option>
+                                    <option class="CKDoc" value="CK Document">CK Document</option>
+                                    <option class="LetAuthBlack" value="Letter of Authority from Black-Administration Act">Letter of Authority from Black-Administration Act</option>
+                                    <option class="PartAgreeDoc" value="Partnership Agreement">Partnership Agreement</option>
+                                    <option class="PTODoc" value="PTO Certificate">PTO Certificate</option>
+                                    <option class="BankGuaranDoc" value="Bank Guarantee Letter">Bank Guarantee Letter</option>
+                                    <option class="SGDoc" value="SG Diagram">SG Diagram</option>
+                                    <option class="FLODoc" value="Final Liquidation Order">Final Liquidation Order</option>
+                                    <option class="LevyDoc" value="Levy Clearance Certificate">Levy Clearance Certificate</option>
+                                    <option class="ProxyDoc" value="Proxy Document">Proxy Document</option>
+                                    <option class="AddDocs" value="Additional Documents">Additional Documents</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-6" id="sortpicture-div">
+                            <label for="sortpicture">Select File:</label>
+                            <div class="custom-file">
+                                <input type="file" class="custom-file-input" id="sortpicture">
+                                <label class="custom-file-label sortpicture" for="sortpicture">Choose file</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-2" id="uploadBOATT-div">
+                            <label>&nbsp;</label>
+                            <button type="button" id="uploadBOATT" class="btn btn-success btn-block">Upload</button>
+                        </div>
+                    </div>
+
+                    <!-- Uploaded Files Table -->
+                    <div class="row mt-2">
+                        <div class="col-sm-12">
+                            <table id="fileTable" class="table table-sm table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Document</th>
+                                        <th>View</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="uploadedFilesBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="btnAddComment">Submit</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="ApprovalsDepartmentModal" class="modal" tabindex="-1" role="dialog" style=" opacity: 1;width: 50%;margin-left: 25%;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <!-- <button type="button" class="btn-close modal-close"  data-dismiss="modal" aria-label="Close"></button> -->
+                <h5 class="modal-title headCol"><center>Department Approvals</center></h5>
+            </div><!-- /.modal-header -->
+            <div class="modal-body">
+                <table id="listDepartmentsDS" class="table table-sm mb-0">
+                    <!-- thead -->
+                    <thead class="thead" style="background: #245DAA; color: #ffffff;">
+                        <tr>
+                            <th> Department Name </th>
+                            <th> Approval </th>
+                        </tr>
+                    </thead><!-- /thead -->
+                    <!-- tbody -->
+                    <tbody id="dpAppx">
+                    </tbody><!-- /tbody -->
+                </table><!-- /.table -->
+                <div class="modal-footer">
+                    <button class="btn btn-secondary  btn-md" id="reAl1" data-dismiss="modal">Ok</button>
+                </div><!-- /.modal-footer -->
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+</div><!-- /.col- -->
+
+<form style="display: none" action="/BackOffice/CommunicationToDepartment" method="POST" id="formDepartment">
+    <input type="hidden" id="var1DepartmentName" name="var1DepartmentName" value="" />
+    <input type="hidden" id="var1DepartmentID" name="var1DepartmentID" value="" />
+    <input type="hidden" id="var2ApplicationRef" name="var2ApplicationRef" value="" />
+</form>
+
+<form style="display: none" action="/BackOffice/Escalations" method="POST" id="toEscalations">
+    <input type="hidden" id="var1ApplicationNo" name="var1ApplicationNo" value="" />
+    <input type="hidden" id="var1RateNo" name="var1RateNo" value="" />
+    <input type="hidden" id="var1ERFDesc" name="var1ERFDesc" value="" />
+    <input type="hidden" id="var1Attorney" name="var1Attorney" value="" />
+    <input type="hidden" id="var1AssignedTo" name="var1AssignedTo" value="" />
+</form>
+
+<script src="~/assets/jquery.min.js"></script>
+<!----SESSION---->
+<script src="~/assets/jquery.session.js"></script>
+<script src="~/assets/vendor/parsleyjs/parsley.min.js"></script>
+<!--END SESSION-->
+<script>
+$(document).ready(function () {
+
+ HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+ });
+
+
+//================== Role == PC
+        $.ajax({
+            url: "@Url.Action("displayAllApps", "BackOffice")?id=" + @Session["DepartmentID"],
+            type: 'GET',
+            contentType: 'application/json;charset=utf-8',
+            dataType: 'json',
+            success: function (response) {
+                HoldOn.close();
+                console.log(response);
+               /* alert(JSON.stringify(response))*/
+
+                if (response.length > 0) {
+
+                    for (var i = 0; i < response.length; i++) {
+                        if (!(response[i].Water = 1 && response[i].Electricity == 1 && response[i].SIE == 1 && response[i].RealEstates == 1 && response[i].Accounts == 1)) {
+                           // alert("jajja")
+                            drawSearchAddressRow(response[i]);
+                        }
+                    }
+                    $("#ticketsTableDF").fancyTable({
+                        sortColumn: 0,
+                        sortable: true,
+                        perPage: 7,
+                        pagination: true, // default: false
+                        paginationClass: "btnTBC btn-lightTBC",
+                        paginationClassActive: "activeTBC",
+                        searchable: true,
+                        globalSearch: true
+                    });
+                }
+            }
+        });
+
+
+
+
+    $(document).on("click", ".moreAP", function () {
+        $("#moreBottomSheet").html("");
+        var dataId = $(this).attr('id');
+        var arr = dataId.split(';');
+        var app_number = arr[0];
+        var app_ratenumber = arr[1];
+        var app_status = arr[2];
+        var app_id = arr[3];
+
+        $("#applicationNumber_").val(app_number);
+        $("#attorneyname_").val(arr[1]);
+        $("#attorneyemail_").val(arr[5]);
+
+        $("#erfdesc_").val(arr[3]);
+        $("#rateno_").val(arr[2]);
+        $("#assignedto_").val(arr[4]);
+
+        var Role = ("@Session["Role"]");
+
+
+        if (
+            Role.toLowerCase() == "View Only".toLowerCase() ||
+
+            Role.toLowerCase() == "Clerk".toLowerCase() ||
+            Role.toLowerCase() == "Controllers".toLowerCase() ||
+            Role.toLowerCase() == "Manager".toLowerCase() ||
+            Role.toLowerCase() == "Head".toLowerCase() ||
+            Role.toLowerCase() == "Deputy Head".toLowerCase()
+        ) {
+            $("#moreBottomSheet").html(
+                '<button type="button" class="btn btn-primary btn-lg" style="display:none" id ="BoAttComms"> <span class="menu-icon fa fa-envelope"></span> Emails to Attorney <span id="viewEmailsBOATT" class="badge badge-danger"></span></button>' +
+                '<button type="button" class="btn btn-primary btn-lg" style="display:none" id="EmaliDApp"><i class="fa fa-envelope" aria-hidden="true"></i> Emails to Department <span id="viewEmailsBODep" class="badge badge-danger"></span></button > ' +
+                '<button type="button" class="btn btn-primary btn-lg" style="display:none" id="AllComms"><i class="fa fa-envelope" aria-hidden="true"></i> All Communication</button > ' +
+                '<button type="button" class="btn btn-primary btn-lg" style="display:none" id="EscalationsApp"><i class="fa fa-clock" aria-hidden="true"></i> Escalations</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" id="DepFailures"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Department Failures</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" style="display:none" id="DeleteThisApp"><i class="fa fa-trash" aria-hidden="true"></i> Withdraw/Delete</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" onclick="printApplication(\'' + app_number + '\')"><i class="fa fa-print" aria-hidden="true"></i> Print Application</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" onclick="openAudit(\'' + app_number + '\')"><i class="fa fa-history"></i> Audit Trail</button>');
+
+        } else if (Role.toLowerCase() == "View Only".toLowerCase()
+        ) {
+            $("#moreBottomSheet").html(
+                '<button type="button" class="btn btn-primary btn-lg" style="display:none" id ="BoAttComms"> <span class="menu-icon fa fa-envelope"></span> Emails to Attorney <span id="viewEmailsBOATT" class="badge badge-danger"></span></button>' +
+                '<button type="button" class="btn btn-primary btn-lg" style="display:none" id="EmaliDApp"><i class="fa fa-envelope" aria-hidden="true"></i> Emails to Department <span id="viewEmailsBODep" class="badge badge-danger"></span></button > ' +
+                '<button type="button" class="btn btn-primary btn-lg" style="display:none" id="AllComms"><i class="fa fa-envelope" aria-hidden="true"></i> All Communication</button > ' +
+                '<button type="button" class="btn btn-primary btn-lg" style="display:none" id="EscalationsApp"><i class="fa fa-clock" aria-hidden="true"></i> Escalations</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" style="display:none" id="DepFailures"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Department Failures</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" style="display:none" id="DeleteThisApp"><i class="fa fa-trash" aria-hidden="true"></i> Withdraw/Delete</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" onclick="printApplication(\'' + app_number + '\')"><i class="fa fa-print" aria-hidden="true"></i> Print Application</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" onclick="openAudit(\'' + app_number + '\')"><i class="fa fa-history"></i> Audit Trail</button>');
+        }
+
+        else if (Role.toLowerCase() === "Principal Clerk".toLowerCase())
+        {
+            $("#moreBottomSheet").html(
+                '<button type="button" class="btn btn-primary btn-lg" id ="BoAttComms"> <span class="menu-icon fa fa-envelope"></span> Emails to Attorney <span id="viewEmailsBOATT" class="badge badge-danger"></span></button>' +
+                '<button type="button" class="btn btn-primary btn-lg" id="EmaliDApp"><i class="fa fa-envelope" aria-hidden="true"></i> Emails to Department <span id="viewEmailsBODep" class="badge badge-danger"></span></button > ' +
+                '<button type="button" class="btn btn-primary btn-lg" id="AllComms"><i class="fa fa-envelope" aria-hidden="true"></i> All Communication</button > ' +
+                '<button type="button" class="btn btn-primary btn-lg" id="DepFailures"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Department Failures</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" id="DeleteThisApp"><i class="fa fa-trash" aria-hidden="true"></i> Withdraw/Delete</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" onclick="printApplication(\'' + app_number + '\')"><i class="fa fa-print" aria-hidden="true"></i> Print Application</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" onclick="openAudit(\'' + app_number + '\')"><i class="fa fa-history"></i> Audit Trail</button>');
+
+        }
+        else {
+            $("#moreBottomSheet").html(
+                '<button type="button" class="btn btn-primary btn-lg" id ="BoAttComms"> <span class="menu-icon fa fa-envelope"></span> Emails to Attorney <span id="viewEmailsBOATT" class="badge badge-danger"></span></button>' +
+                '<button type="button" class="btn btn-primary btn-lg" id="EmaliDApp"><i class="fa fa-envelope" aria-hidden="true"></i> Emails to Department <span id="viewEmailsBODep" class="badge badge-danger"></span></button > ' +
+                '<button type="button" class="btn btn-primary btn-lg" id="AllComms"><i class="fa fa-envelope" aria-hidden="true"></i> All Communication</button > ' +
+                '<button type="button" class="btn btn-primary btn-lg" id="EscalationsApp"><i class="fa fa-clock" aria-hidden="true"></i> Escalations</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" id="DepFailures"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Department Failures</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" id="DeleteThisApp"><i class="fa fa-trash" aria-hidden="true"></i> Withdraw/Delete</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" onclick="printApplication(\'' + app_number + '\')"><i class="fa fa-print" aria-hidden="true"></i> Print Application</button>' +
+                '<button type="button" class="btn btn-primary btn-lg" onclick="openAudit(\'' + app_number + '\')"><i class="fa fa-history"></i> Audit Trail</button>');
+
+        }
+
+
+        console.log((arr[7]));
+        $("#viewEmailsBODep").html(arr[7]);
+        $("#viewEmailsBOATT").html(arr[6]);
+
+        $("#bottomSheetModal").modal('show');
+
+        console.log(dataId);
+    });
+    });
+
+    var totalBadgeCount = 0;
+    function drawSearchAddressRow(rowData) {
+        //alert(rowData);
+        var status = "";
+        var pending = [];
+        var Approved = [];
+        var addr = "";
+        var transtype = "";
+        var Attorney = "";
+
+        totalBadgeCount = totalBadgeCount + parseInt(rowData.BadgeCount) + parseInt(rowData.BadgeCountDep);
+
+        if (rowData.Water == "0") {
+            pending.push("Water");
+            status = "In-Progress";
+        } else {
+            Approved.push("Water");
+        }
+
+        if (rowData.Electricity == "0") {
+            pending.push("Electricity");
+            status = "In-Progress";
+        } else {
+            Approved.push("Electricity");
+        }
+
+        if (rowData.SIE == "0") {
+            pending.push("SIE");
+            status = "In-Progress";
+        } else {
+            Approved.push("SIE");
+        }
+
+        if (rowData.RealEstates == "0") {
+            pending.push("Real Estates");
+            status = "In-Progress";
+        } else {
+            Approved.push("Real Estates");
+        }
+
+        if (rowData.Accounts == "0") {
+            pending.push("Accounts");
+            status = "In-Progress";
+        } else {
+            Approved.push("Accounts");
+        }
+        if (rowData.transferType == 'NM') {
+            transtype = "Normal";
+        } else if (rowData.transferType == 'H_HS') {
+            transtype = "Housing/Human Settlements";
+        } else if (rowData.transferType == 'LAI') {
+            transtype = "Liquidations And Insolvency";
+        } else if (rowData.transferType == 'FOL') {
+            transtype = "Follow On Linked";
+        } else if (rowData.transferType == 'S45') {
+            transtype = "Sec 45";
+        } else if (rowData.transferType == 'DevRights') {
+            transtype = "Developer Rights";
+        } else if (rowData.transferType == 'RT') {
+            transtype = "Rectification";
+        } else if (rowData.transferType == 'NSD') {
+            transtype = "New Sub Division";
+        } else {
+            transtype = rowData.transferType;
+        }
+
+        console.log(rowData);
+
+        LoggedUser = rowData.LastName + " " + rowData.FirstName;
+        var AttEmail = rowData.sub_Email;
+        //
+        var endDate = rowData.Timestamp;
+
+       // alert(row)
+        console.log(rowData.Timestamp);
+
+        var attN = rowData.sub_First + ' ' + rowData.sub_Last;
+        var row = $("<tr />")
+        $("#ticketsTableDF").append(row);
+
+
+
+        //row.append($('<td><button class="btn Msgz">Messages<span id="tx'+ rowData.ApplicationNumber +'" class="badge badge-success">0</span></button></td>'));
+        //row.append($('<td><a href="#" id="' + rowData.ApplicationNumber + '" class="modal-trigger openApp">' + rowData.ApplicationNumber + '</a></td>'));
+        row.append($('<td class="id"><a href="/Attorneys/ViewDetails?_q=' + rowData.ApplicationNumber + '" id="' + rowData.ApplicationNumber + '" class="modal-trigger openApp">' + rowData.ApplicationNumber + '</a></td>'));
+        row.append($('<td>' + rowData.sub_First + ' ' + rowData.sub_Last + '</a></td>'));
+        row.append($("<td>" + rowData.RateNumber + "</td>"));
+        row.append($("<td>" + rowData.physicalAddress.replace('000000000', '') + "</td>"));
+        //row.append($("<td>" + Approved.toString() + "</td>"));
+        //row.append($("<td>" + pending.toString() + "</td>"));
+        //row.append($("<td>" + transtype + "</td>"));
+        row.append($('<td>' + LoggedUser + '</td>'));
+        row.append($("<td>" + transtype + "</td>"));
+
+        const date = extractDate(rowData.ApplicationNumber);
+        row.append($('<td>' + date +'</td>' ));
+        //var myt = "";
+        //try {
+        //    var splittedString = endDate;
+        //    myt = splittedString;
+        //    row.append($("<td>" + splittedString+ "</td>"));
+        //} catch (e) {
+        //    var res = rowData.Timestamp.split('T');
+        //    myt = res[0];
+        //    row.append($("<td>" + res[0] + "</td>"));
+        //    console.log(e);
+        //}
+        row.append($("<td>" + status + "</td>"));
+        row.append($("<td><button type='button' id='" + rowData.ApplicationNumber + "' class='btn btn-primary btn-sm viewDAComments'>View </button></td>"));
+        row.append($("<td><button type='button' id='" + rowData.ApplicationNumber + "' class='btn btn-primary btn-sm viewDApprovals'>View </button></td>"));
+        totalbatchPerRow = parseInt(rowData.BadgeCountDep) + parseInt(rowData.BadgeCount);
+
+
+
+
+        row.append($('<td><button id="' + rowData.ApplicationNumber + ';' + attN + ';' + rowData.RateNumber + ';' + rowData.physicalAddress + ';' + LoggedUser + ';' + AttEmail + ';' + rowData.BadgeCount + ';' + rowData.BadgeCountDep + '" onClick="ReplyWithAppNum(this.id)" class="btn btn-sm btn-primary moreAP buttontext">More...<span id="tx' + rowData.ApplicationNumber + '" class="badge badge-danger">' + totalbatchPerRow + '</span></button></td>'));
+    }
+
+     var ServiceNo = "@Session["ServiceNo"]";
+
+     var currentApplicationNumber = '';
+var uploadedFiles = [];
+
+$(document).ready(function () {
+    initializeModals();m
+    setupEventHandlers();
+});
+    // Open Audit
+   function openAudit(appNumber) {
+
+    var url =
+        '@Url.Action("Audit", "BackOffice")' +
+        '?ApplicationNumber=' + appNumber;
+
+    window.location.href = url;
+
+}
+   // End
+
+function initializeModals() {
+    $('#UserPendingCommentModal').modal({ show: false, backdrop: 'static' });
+    $('#commentDialog').modal({ show: false, backdrop: 'static' });
+}
+
+function setupEventHandlers() {
+    // View comments modal
+    $(document).on("click", ".viewDAComments", function () {
+        currentApplicationNumber = $(this).attr('id');
+        sessionStorage.setItem("lastClickedAppID", currentApplicationNumber);
+        $('#UserPendingCommentModal').modal('show');
+        loadComments(currentApplicationNumber);
+    });
+
+    // Open add comment modal
+    $(document).on("click", "#addCommentDPending", function () {
+        currentApplicationNumber = sessionStorage.getItem("lastClickedAppID");
+        $("#appliccID").val(currentApplicationNumber);
+        $('#commentDialog').modal('show');
+        $('#UserPendingCommentModal').modal('hide');
+    });
+
+    // File input change
+    $('#sortpicture').change(function () {
+        var fileName = $(this).val().split('\\').pop();
+        $(this).next('.custom-file-label').html(fileName || 'Choose file');
+    });
+
+    // Upload attachment
+    $('#uploadBOATT').click(function () {
+        uploadAttachment();
+    });
+
+    // Remove attachment
+    $(document).on("click", ".deleteFile", function () {
+        var fileUrl = $(this).data('url');
+        removeAttachment(fileUrl);
+    });
+
+    // Submit comment
+    $('#btnAddComment').click(function () {
+        submitComment();
+    });
+}
+
+function loadComments(appNumber) {
+    $.ajax({
+        url: '@Url.Action("GetComment", "Attorneys")',
+        type: 'GET',
+        data: { app_number: appNumber },
+        beforeSend: function () {
+            $('#dpCommentsPending').html('<tr><td colspan="5" class="text-center"><div class="spinner-border text-primary"></div></td></tr>');
+        },
+        success: function (response) {
+            if (response.success && response.comments && response.comments.length > 0) {
+                renderComments(response.comments);
+            } else {
+                $('#dpCommentsPending').html('<tr><td colspan="5" class="text-center">No comments found</td></tr>');
+            }
+        },
+        error: function () {
+            $('#dpCommentsPending').html('<tr><td colspan="5" class="text-center text-danger">Error loading comments</td></tr>');
+        }
+    });
+}
+
+function renderComments(comments) {
+    var html = '';
+    $.each(comments, function (index, comment) {
+        var attachmentsHtml = 'No attachments';
+        if (comment.Attachments && comment.Attachments.length > 0) {
+            attachmentsHtml = '';
+            $.each(comment.Attachments, function (i, attachment) {
+                attachmentsHtml += `
+                    <a href="${attachment.SharepointLink}"
+                       target="_blank"
+                       class="btn btn-sm btn-outline-primary mr-1 mb-1">
+                        <i class="fas fa-paperclip"></i> ${attachment.FileName}
+                    </a>`;
+            });
+        }
+
+        html += `
+            <tr>
+                <td>${comment.Username || 'N/A'}</td>
+                <td>${comment.queryComm || ''}</td>
+                <td>${comment.Role || ''}</td>
+                <td>${comment.createdDate || ''}</td>
+                <td>${attachmentsHtml}</td>
+            </tr>`;
+    });
+    $('#dpCommentsPending').html(html);
+}
+ function uploadAttachment() {
+        var fileInput = $('#sortpicture')[0];
+        var docType = $('#DocType1').val();
+
+        if (!fileInput.files || fileInput.files.length === 0) {
+            Swal.fire('Error', 'Please select a file', 'error');
+            return;
+        }
+
+        if (!docType) {
+            Swal.fire('Error', 'Please select a document type', 'error');
+            return;
+        }
+
+        var file = fileInput.files[0];
+
+
+     var fileInfo = {
+         name: file.name,
+            file: file,
+            url: '',
+            type: docType
+        };
+
+        uploadedFiles.push(fileInfo);
+        renderUploadedFiles();
+        $('#sortpicture').val('').next('.custom-file-label').html('Choose file');
+    }
+
+
+function renderUploadedFiles() {
+    var html = '';
+    $.each(uploadedFiles, function (index, file) {
+        html += `
+            <tr>
+                <td>${file.name}</td>
+                <td>
+                    <a href="${file.url}" target="_blank" class="btn btn-sm btn-info">
+                        View
+                    </a>
+                </td>
+                <td>
+                    <button class="btn btn-sm btn-danger deleteFile" data-url="${file.url}">
+                        Delete
+                    </button>
+                </td>
+            </tr>`;
+    });
+    $('#uploadedFilesBody').html(html);
+}
+
+    function removeAttachment(fileUrl) {
+        Swal.fire({
+            title: 'Confirm Delete',
+            text: 'Are you sure you want to remove this attachment?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, remove it'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Filter out the file from uploadedFiles
+                uploadedFiles = uploadedFiles.filter(f => f.url !== fileUrl);
+
+                // Update the UI
+                renderUploadedFiles();
+
+                // Optional: Log the remaining files
+                console.log("Remaining files:", uploadedFiles);
+            }
+        });
+    }
+
+function submitComment() {
+    var commentText = $('#comment').val();
+    var appNumber = $('#appliccID').val();
+    var username = '@Session["Username"]';
+
+    //if (!commentText) {
+    //    Swal.fire('Error', 'Please enter a comment', 'error');
+    //    return;
+    //}
+
+    var formData = new FormData();
+    formData.append('comment', commentText);
+    formData.append('ApplicationNumber', appNumber);
+    formData.append('queryType', 'Comment');
+    formData.append('username', username);
+
+    $.ajax({
+        url: '@Url.Action("SaveComment", "Attorneys")',
+        type: 'POST',
+        data: formData,
+        contentType: false,
+        processData: false,
+        beforeSend: function () {
+            $('#btnAddComment').prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span> Saving');
+        },
+        success: function (response) {
+            if (response.success) {
+
+                var queryId = response.queryId;
+
+                // ✅ Now upload all pending files with queryId
+                if (uploadedFiles.length > 0) {
+                    uploadAttachmentsWithQueryId(queryId, appNumber);
+                } else {
+                    $('#uploadedFilesBody').empty(); // Clear UI
+                    uploadedFiles = []; // Reset list
+                }
+
+                Swal.fire('Success', response.message, 'success').then(() => {
+                    $('#commentDialog').modal('hide');
+                    $('#comment').val('');
+                    loadComments(appNumber);
+                    $('#UserPendingCommentModal').modal('show');
+                });
+
+            } else {
+                Swal.fire('Error', response.message || 'Failed to save comment', 'error');
+            }
+        },
+        error: function () {
+            Swal.fire('Error', 'An error occurred while saving', 'error');
+        },
+        complete: function () {
+            $('#btnAddComment').prop('disabled', false).text('Submit');
+        }
+    });
+}
+
+
+function uploadAttachmentsWithQueryId(queryId, appId) {
+    var filesToUpload = [...uploadedFiles];
+    uploadedFiles = [];
+
+    function uploadNext() {
+        if (filesToUpload.length === 0) {
+            $('#uploadedFilesBody').empty();
+        }
+
+        var fileObj = filesToUpload.shift();
+        var file = fileObj.file;
+        var docType = fileObj.type;
+
+        var formData = new FormData();
+        formData.append('file', file);
+        formData.append('folderName', appId);
+        formData.append('UploaderName', docType);
+        formData.append('queryId', queryId);
+
+        $.ajax({
+            url: '@Url.Action("AddFile", "Attorneys")',
+            type: 'POST',
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                if (response && response.destinationURL) {
+                    console.log("Uploaded:", file.name);
+                } else {
+                    Swal.fire('Error', 'Failed to upload file: ' + (response.message || 'Unknown error'), 'error');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Upload Error:", xhr.responseText);
+                Swal.fire('Error', 'An error occurred during upload.', 'error');
+            },
+            complete: function () {
+                uploadNext(); // Recursively upload next file
+            }
+        });
+    }
+
+    uploadNext(); // Start uploading
+}
+
+
+    //...end comment modal
+
+
+
+    // Print function
+    function printApplication(app_number) {
+        //alert(app_number);
+        if (app_number) {
+
+
+        $.ajax({
+            url: "@Url.Action("PrintApplication", "BackOffice")?app_number=" + app_number,
+            type: "GET",
+            xhrFields: {
+                responseType: 'blob' // Set response type to blob for file download
+            },
+            success: function (data, status, xhr) {
+
+
+                var blob = new Blob([data], { type: "application/pdf" });
+                var link = document.createElement("a");
+                link.href = window.URL.createObjectURL(blob);
+                link.download = app_number + ".pdf";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            },
+            error: function (xhr, status, error) {
+
+                alert("Error generating PDF: " + error);
+            }
+        });
+    } else {
+        alert("Application number is missing.");
+    }
+}
+
+    function extractDate(input) {
+        // Regular expression to match the date part (YYYYMMDD)
+        const regex = /RCS(\d{4})(\d{2})(\d{2})\d{6}/;
+        const match = input.match(regex);
+
+        if (match) {
+            // Extract year, month, and day from the match groups
+            const year = match[1];
+            const month = match[2];
+            const day = match[3];
+
+            // Format the date as YYYY-MM-DD
+            const formattedDate = `${year}-${month}-${day}`;
+            return formattedDate;
+        } else {
+            return null; // or handle the error as needed
+        }
+    }
+
+
+    function drawsDepartment(rowData) {
+
+        var btnID = rowData.id + ";" + rowData.DepartmentName1;
+
+        var row = $("<tr />")
+        $("#listDepartmentss").append(row);
+        row.append($('<td>' + rowData.DepartmentName1 + '</td>'));
+        row.append($("<td><button type='button' data-value=" + rowData.id + " class='btn btn-sm btn-info modal-trigger openCommunication ' value = '" + rowData.id + "' id='" + btnID + "'>Messages <span id='" + rowData.id + "badge' class='badge badge-danger' ></span></button></td>"));
+    }
+</script>

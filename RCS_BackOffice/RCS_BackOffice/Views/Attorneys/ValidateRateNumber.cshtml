@@ -1,0 +1,674 @@
+﻿
+@{
+    ViewBag.Title = "ValidateRateNumber";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<div class="page-section" id="validateRateNo">
+    <!-- .card -->
+    <div class="card card-fluid">
+        <!-- .card-header -->
+
+        <div class="container">
+            <!-- .modal-header -->
+            <div class="modal-header">
+                <h6 id="clientBillingEditModalLabel" class="modal-title inline-editable" style="font-size:24px;font-weight:bold;color:#4681e2;text-align:center;margin-bottom:-25px">
+                    <center>To Start The Application</center>
+                </h6>
+            </div><!-- /.modal-header -->
+            <!-- .modal-body -->
+            <br />
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <p>
+                            <center> Please enter a rate number below:</center>
+                        </p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4"></div>
+                    <div class="col-sm-4">
+                        <p class="form-group">
+                            <input type="text" class="form-control" onkeyup="this.value = this.value.replace(/[^0-9]/, '')" maxlength="8" id="RatesModel" style="margin-top:0px;" name="RatesModel" placeholder="Rates Number" />
+                        </p>
+                    </div>
+                    <div class="col-sm-4"></div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4"></div>
+                    <div class="col-sm-4">
+                        <button type="button" id="submitRateNumber" class="btn btn-primary btn-md btn-block">Ok</button>
+                        <button type="button" id="submitRateNumber" class="btn btn-secondary btn-md btn-block">Cancel</button>
+                    </div>
+                    <div class="col-sm-4"></div>
+                </div>
+            </div><!-- /.modal-body -->
+                <br />
+                <!-- .modal-footer -->
+                <div class="modal-footer">
+                    
+
+                </div><!-- /.modal-footer -->
+            </div>
+    </div>
+</div>
+
+<script src="/assets\vendor\jquery\jquery.min.js"></script>
+
+<script>
+    $(document).on("click", "#submitRateNumber", function () {
+
+
+     // $("#Rates").val($("#RatesModel").val());
+      var raNumber = $("#RatesModel").val();
+      var refAppNum = '@Session["ReferenceNo"].ToString()';
+      if (raNumber.length == 0) {
+          swal({
+			  title: "",
+			  text: "Rate Number cannot be empty",
+			  icon: "error",
+			  dangerMode: false,
+          })
+          return;
+      }
+
+      if (raNumber.length < 8) {
+          var diff = 8 - raNumber.length;
+          var leading = "";
+          for (var i = 0; i < diff; i++) {
+              leading = leading + "0";
+          }
+
+          raNumber = leading + raNumber;
+      }
+      $("#RatesModel").val(raNumber);
+      $("#Rates").val(raNumber);
+
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+
+
+
+		if(raNumber)  {
+
+
+          //  alert(refAppNum);
+        var settings = {
+          'cache': false,
+          'dataType': "jsonp",
+          "async": true,
+          "crossDomain": true,
+          "url": "@Url.Action("genericServ", "Attorneys")",
+            "data": "q=" + RCSEncryt("/GetFomatDetails?RateNumber=" + raNumber + "&AppNumber=" + refAppNum),
+          "method": "GET",
+          "headers": {
+              "accept": "application/json",
+              "Access-Control-Allow-Origin":"*"
+          }
+      }
+
+      $.ajax(settings).done(function (response) {
+          HoldOn.close();
+		  //console.log(response);
+            //  console.log(response.AllData.PropertyKey.proKey);
+          if (response["AllData"]["Needed"].RCScheck == 1){
+              if (!response.AllData.reMainDer) {
+
+                  var span = document.createElement("span");
+
+                  span.innerHTML = '<hr>A Revenue Clearance Application for this Rate Number may already be in progress.<br><hr><h3 style="font-color:red;"><b>Please Check that the Rate Number entered is correct.</b></h3>';
+                  swal({
+                      title: "Error",
+                      content: span,
+                      type: "success",
+                      icon: "warning",
+                      timer: 8000
+                  });
+		  return false;
+		  }
+          }
+
+
+		if(response.AllData.Needed.Status == "Rate Number is not Found"){
+		var span = document.createElement("span");
+		span.innerHTML='<hr>The Rate Number does not exist<br><hr><h3 style="font-color:red;"><b>Please Check that the Rate Number entered is correct.</b></h3>';
+			swal({
+			 title: "Error",
+			content: span,
+			 type: "success",
+			 icon: "warning",
+			 timer: 8000
+			 });
+
+		  return false;
+		  }
+          var volnum = response["AllData"]["reMainDer"].VolumeNumber;
+
+          var settingss = {
+          'cache': false,
+          'dataType': "jsonp",
+          "async": true,
+          "crossDomain": true,
+          "url": "@Url.Action("IRCAMAPIAdministratorIRCAM", "Attorneys")",
+          "data": "q=" + RCSEncryt("/IRCAMAPI/AdministratorIRCAM/CheckVolumeNumber.php?VolumeNo=" + volnum),
+          "method": "GET",
+          "headers": {
+              "accept": "application/json",
+              "Access-Control-Allow-Origin":"*"
+                }
+            }
+          $.ajax(settingss).done(function (data) {
+
+
+ if (data.length > 0) {
+
+   var StatusCheck = response["AllData"]["Needed"].Status;
+   var selectProType = response["AllData"]["Needed"].erfPropertiyChecker;
+if(response["AllData"]["Needed"].Status == "Rate Number is valid" && response["AllData"]["Needed"].RCScheck == 0 && response["AllData"]["Needed"].ownerCorrectionThere == 0)
+
+{
+  if (selectProType == "true"){
+
+ var value = "Sec";
+$("input[class=TpropChoice][value=" + value + "]").attr('checked', 'checked');
+$("#propertyTypeValue").val("Sec");
+$(".TinfoSec").show();
+
+$(".TinfoCon").hide();
+	$(".TinfoSec").show();
+
+ }
+ else {
+
+ var value = "Con";
+$("input[class=TpropChoice][value=" + value + "]").attr('checked', 'checked');
+$("#propertyTypeValue").val("Con");
+$(".TinfoSec").hide();
+$(".TinfoCon").show();
+	$(".TinfoSec").hide();
+ }
+
+	var compData = response["AllData"]["reMainDer"].PIN;
+
+	var compData2 = response["AllData"]["reMainDer"].VolumeNumber;
+	var compDatarevertasASDQW = response["AllData"]["reMainDer"].Usecode;
+
+	$("#volNum").val(compData2);
+	$("#useCodeing").val(compDatarevertasASDQW);
+
+	var compData13 = response["AllData"]["reMainDer"].RateNumber;
+
+    var compData21 = response["AllData"]["reMainDer"].MarketValue;
+	 var compData6 = response["AllData"]["reMainDer"].REM;
+
+ var compData23 = response["AllData"]["reMainDer"].PORTION;
+  var compData5 = response["AllData"]["reMainDer"].SchemeName;
+
+
+ var compDatarevertasSQWD = response["AllData"]["reMainDer"].Extent;
+  var compData1sdf8 = response["AllData"]["reMainDer"].Category;
+ var compData1zxc9 = response["AllData"]["reMainDer"].AssessmentRates;
+ var compData1ghj9 = response["AllData"]["reMainDer"].FarmTownship;
+ var compData1qwer9 = response["AllData"]["reMainDer"].RANs;
+ var compData19dsfsdf = response["AllData"]["reMainDer"].RatingCategory;
+ var compData19gh = response["AllData"]["reMainDer"].OECode;
+ var compData19nmbm = response["AllData"]["reMainDer"].ParentDescription;
+ var compData19jjhgggh = response["AllData"]["reMainDer"].Suburb;
+
+
+
+ $("#popky").val(response["AllData"]["PropertyKey"].proKey);
+ $("#PhyAdress2").val(response["AllData"]["UnitKey"].uniKey);
+
+    $("#ExtentDisc").val(response["AllData"]["reMainDer"].Extent );
+
+    $("#categoryTpye").val(response["AllData"]["reMainDer"].RatingCategory );
+    $("#idOfProper").val( response["AllData"]["reMainDer"].PIN );
+
+
+
+$("#hiddenTEXT").val(response["AllData"]["NotNeeded"].OwnerID );
+$("#testText").val(response["AllData"]["NotNeeded"].PIN );
+
+
+
+var im;
+  for(im = 0; im < response['AllData']['NotNeeded'].length; im++)
+	{
+if (response['AllData']['NotNeeded'][im].ERF  == null)
+{
+ response['AllData']['NotNeeded'][im].ERF  = "";
+}
+
+      $("#AppendAllInforForRepet").append("<tr><td><input style='text-transform:uppercase; width:100% ' placeholder='Physical Address L1' type='text' id='PhyAdress1' class='TBCDisabled' name='PhyAdress1' value = '" + response['AllData']['NotNeeded'][im].PhysicalAddress + "' readonly></td><td><input placeholder='ERF Description:' class='TBCDisabled' type='text' id='erfNum' name='erfNum' readonly disabled value = ' " + response['AllData']['NotNeeded'][im].Description + "' style='width:100%'></td><td>  <input class='TBCDisabled' placeholder='Subcode:' type='text' id='subCodeD' value = '" + response['AllData']['NotNeeded'][im].Subcode + "' name='subCodeD' readonly style='width:100%'></td></tr><br>");
+   if(response['AllData']['OwnersTB'] != null){
+   var Lm;
+	for(Lm = 0; Lm < response['AllData']['OwnersTB'].length; Lm++)
+	{
+
+
+        $("#ownerTbFullSet").append("<tr><td style='padding-top: 5px;padding-bottom: 2px;'><input class='TBCDisabled' style='font-size:  14px !important;' type='text'   value = '" + response['AllData']['OwnersTB'][Lm].Name + "' disabled/></td><td  style='padding-top: 5px;padding-bottom: 2px;'><input class='TBCDisabled' style='font-size:  14px !important;'  type='text'   value = '" + response['AllData']['OwnersTB'][Lm].IDNumber + "' disabled /></td><td style ='padding-top: 0px;padding-bottom: 2px;'><button id='" + response['AllData']['OwnersTB'][Lm].OwnerID + "'  type = 'button'   class='btn btn-sm theme waves-effect waves-light modal-trigger' onclick = 'reply_click(this.id)' data-toggle='modal' data-target='#ManageFirmModal'  >Add/Edit Contact details</button></td></tr>");
+   }
+   }
+
+   }
+
+if(response["AllData"]["Needed"].SendOrNotToVA == 1)
+ {
+
+       $.ajax({
+        url: "@Url.Action("VolumeNoEmail", "AttorneyServices")",
+           data: "q=" + RCSEncryt("/api/ValuationRollerror?rateNumber=" + $("#RatesModel").val() + "&Aname=" + $('#nameOfConva').html() + "&Aemail=" + $('#subUserEmail1').val()),
+        type: 'GET',
+        dataType: 'json',
+        success: function (res) {
+
+        }
+    });
+
+ swal("A Valuation Roll error has been detected for this rate number. This has been escalated to the Real Estates department for investigation . You will be notified via email as soon as this is resolved", {
+      icon: "error",
+
+   }).then (function(){
+
+
+
+
+
+
+
+var rateNumOfApp = $('#Rates').val();
+
+var properKey = $('#popky').val();
+var erfDec = $('#erfNum').val();
+var ExtentDetails = $('#ExtentDisc').val();
+var CatTypeAppend = $('#categoryTpye').val();
+var phyAdd1 = $('#PhyAdress1').val();
+var phyAdd2 = $('#PhyAdress2').val();
+
+
+var commient = "Data Error"
+
+
+
+
+
+
+  var settings = {
+          'cache': false,
+          'dataType': "jsonp",
+          "async": true,
+          "crossDomain": true,
+          "url": "@Url.Action("genericServ", "Attorneys")",
+          "data": "q=" + RCSEncryt("/VaCorrectionData?ratesNumber=" + rateNumOfApp + "&propertyKey=" + properKey + "&erfDescription=" + erfDec + "&extent=" + ExtentDetails + "&category=" + CatTypeAppend + "&physicalAddress=" + phyAdd1 + "&DoorNo=" + phyAdd2 + "&AppNumber=" + refAppNum + "&sub_AgentData=" + idNumberOfSuper + "&firm_owner=" + firmDetails + "&con_Com=Test&email_Send=" + EmailToSend),
+          "method": "GET",
+          "headers": {
+              "accept": "application/json",
+              "Access-Control-Allow-Origin":"*"
+          }
+      }
+
+      $.ajax(settings).done(function (response) {
+	 @* alert(JSON.stringify(response)); *@
+
+
+
+	 if (JSON.stringify(response) == "1"){
+	 //////////alert("Yes");
+
+ window.history.go(-1);
+
+
+	 }
+
+	 else if (JSON.stringify(response) == null){
+
+	 window.history.go(-1);
+
+
+	 }
+
+
+
+
+
+
+	  })
+
+
+
+
+ })	;
+
+
+ }
+
+if (response["AllData"]["Needed"].SendOrNotToVA == 0){
+  var settingsRates = {
+          'cache': false,
+          'dataType': "jsonp",
+          "async": true,
+      "crossDomain": true,
+          "url": "@Url.Action("genericServRate", "Attorneys")",
+          "data": "q=" + RCSEncryt("/esbapi/V1/RMS_RATE_EXIST?RateNumber="+raNumber),
+          "method": "GET",
+          "headers": {
+              "accept": "application/json",
+              "Access-Control-Allow-Origin":"*"
+          }
+      }
+
+      $.ajax(settingsRates).done(function (responseRates) {
+	  //////alert(JSON.stringify(responseRates));
+
+
+	var cusNumber = responseRates["resultSet"]["outputSet"].CUST_ACCT_NO;
+	var cusName = responseRates["resultSet"]["outputSet"].CUST_ACC_NAME;
+	var cusExisting = responseRates["resultSet"]["outputSet"].EXISTING_FLAG;
+	var cusError = responseRates["resultSet"]["outputSet"].ERROR_OUT;
+
+	 $("#placeholderCustomerNumber").val(responseRates["resultSet"]["outputSet"].CUST_ACCT_NO);
+	 $("#placeholderCustomerExisting").val(responseRates["resultSet"]["outputSet"].EXISTING_FLAG);
+
+
+	if(cusExisting == "1")
+    {
+        ///===Verified working==///
+swal({
+     title: "Verified",
+     text: "",
+     type: "success",
+     timer: 8000
+     });
+	//////////alert("Verified By RMS");
+	$('#whiteModal').hide();
+
+	}
+	else
+{
+
+
+		swal({
+     title: "Not Verified",
+     text: "",
+     type: "success",
+     timer: 8000
+     });
+
+
+}
+
+
+
+
+
+	  })
+
+	 }
+
+
+
+
+
+}
+
+else if(response["AllData"]["Needed"].Status == "Rate Number is valid" && response["AllData"]["Needed"].RCScheck == 0 && response["AllData"]["Needed"].ownerCorrectionThere == 1){
+
+	var compData = response["AllData"]["reMainDer"].PIN;
+	var compData2 = response["AllData"]["reMainDer"].VolumeNumber;
+	var compData13 = response["AllData"]["reMainDer"].RateNumber;
+
+    var compData21 = response["AllData"]["reMainDer"].MarketValue;
+	 var compData6 = response["AllData"]["reMainDer"].REM;
+
+ var compData23 = response["AllData"]["reMainDer"].PORTION;
+  var compData5 = response["AllData"]["reMainDer"].SchemeName;
+
+ var compDatarevertasASDQW = response["AllData"]["reMainDer"].Usecode;
+ var compDatarevertasSQWD = response["AllData"]["reMainDer"].Extent;
+  var compData1sdf8 = response["AllData"]["reMainDer"].Category;
+ var compData1zxc9 = response["AllData"]["reMainDer"].AssessmentRates;
+ var compData1ghj9 = response["AllData"]["reMainDer"].FarmTownship;
+ var compData1qwer9 = response["AllData"]["reMainDer"].RANs;
+ var compData19dsfsdf = response["AllData"]["reMainDer"].RatingCategory;
+ var compData19gh = response["AllData"]["reMainDer"].OECode;
+ var compData19nmbm = response["AllData"]["reMainDer"].ParentDescription;
+ var compData19jjhgggh = response["AllData"]["reMainDer"].Suburb;
+
+ $("#volNum").val(compData2);
+	$("#useCodeing").val(compDatarevertasASDQW);
+
+
+
+
+ $("#popky").val(response["AllData"]["PropertyKey"].proKey);
+ $("#PhyAdress2").val(response["AllData"]["UnitKey"].uniKey);
+
+    $("#ExtentDisc").val(response["AllData"]["reMainDer"].Extent );
+
+    $("#categoryTpye").val(response["AllData"]["reMainDer"].RatingCategory );
+    $("#idOfProper").val( response["AllData"]["reMainDer"].PIN );
+
+
+
+$("#hiddenTEXT").val(response["AllData"]["NotNeeded"].OwnerID );
+$("#testText").val(response["AllData"]["NotNeeded"].PIN );
+
+
+
+var im;
+  for(im = 0; im < response['AllData']['NotNeeded'].length; im++)
+	{
+if (response['AllData']['NotNeeded'][im].ERF  == null)
+{
+ response['AllData']['NotNeeded'][im].ERF  = "";
+}
+      $("#AppendAllInforForRepet").append("<tr><td><input style='text-transform:uppercase;width:100%' placeholder='Physical Address L1' type='text' id='PhyAdress1' class='TBCDisabled' name='PhyAdress1' value = '" + response['AllData']['NotNeeded'][im].PhysicalAddress + "' readonly></td><td><input placeholder='ERF Description:' class='TBCDisabled' type='text' id='erfNum' name='erfNum' readonly disabled value = '" + response['AllData']['NotNeeded'][im].ERF + " " + response['AllData']['NotNeeded'][im].Description + "' style='width:100%'></td><td>  <input class='TBCDisabled' placeholder='Subcode:' type='text' id='subCodeD' value = '" + response['AllData']['NotNeeded'][im].Subcode + "' name='subCodeD' readonly style='width:100%'></td></tr><br>");
+
+      //$("#AppendAllInforForRepet").append("<tr><td><input style='text-transform:uppercase;width:100%' placeholder='Physical Address L1' type='text' id='PhyAdress1' class='TBCDisabled' name='PhyAdress1' value = '" + response['AllData']['NotNeeded'][im].PhysicalAddress + "' readonly style='width:100%'></td><td><input placeholder='ERF Description:' class='TBCDisabled' type='text' id='erfNum' name='erfNum' readonly disabled value = '" + response['AllData']['NotNeeded'][im].Description + "'style:width:100%'></td><td>  <input class='TBCDisabled' placeholder='Subcode:' type='text' id='subCodeD' value = '" + response['AllData']['NotNeeded'][im].Subcode + "' name='subCodeD' readonly style:'width:100%'></td></tr><br>");
+   if(response['AllData']['OwnersTB'] != null){
+   var Lm;
+	for(Lm = 0; Lm < response['AllData']['OwnersTB'].length; Lm++)
+	{
+
+
+   $("#ownerTbFullSet").append("<tr><td style='padding-top: 5px;padding-bottom: 2px;'><input style='font-size:  11px !important;' type='text'   value = '" + response['AllData']['OwnersTB'][Lm].Name + "' disabled/></td><td  style='padding-top: 5px;padding-bottom: 2px;'><input style='font-size:  11px !important;'  type='text'   value = '" + response['AllData']['OwnersTB'][Lm].IDNumber + "' disabled /></td><td  style='padding-top: 5px;padding-bottom: 2px;'><input type='text' id ='Nationality'  placeholder = 'Nationality' disabled/></td><td  style='padding-top: 5px;padding-bottom: 2px;'><input type='text'   placeholder = 'Passport No' disabled/></td><td  style='padding-top: 5px;padding-bottom: 2px;'><input type='text'   placeholder = 'Company Reg. No' disabled/></td><td  style='padding-top: 5px;padding-bottom: 2px;'><input type='text'   placeholder = 'Cell No'disabled /></td><td  style='padding-top: 5px;padding-bottom: 2px;'><input type='text'   placeholder = 'Home No' disabled/> </td><td  style='padding-top: 5px;padding-bottom: 2px;'><input type='text'   placeholder = 'Work No' disabled/> </td><td  style='padding-top: 5px;padding-bottom: 2px;'><input type='text'   placeholder = 'Email Address' disabled/></td><td style ='padding-top: 0px;padding-bottom: 2px;'><button id='" + response['AllData']['OwnersTB'][Lm].OwnerID + "'  type = 'button'   class='btn btn-sm theme waves-effect waves-light modal-trigger' onclick = 'reply_click(this.id)' data-toggle='modal' data-target='#ManageFirmModal' >Edit</button></td></tr>");
+   }
+   }
+    var Cm;
+	for(Cm = 0; Cm < response['AllData']['OwnersCorrection'].length; Cm++)
+	{
+if(response['AllData']['OwnersCorrection'][Cm].nationality == "true")
+{
+response['AllData']['OwnersCorrection'][Cm].nationality = "";
+
+}
+
+if(response['AllData']['OwnersCorrection'][Cm].passportNo == "true")
+{
+response['AllData']['OwnersCorrection'][Cm].passportNo = "";
+
+}
+
+if(response['AllData']['OwnersCorrection'][Cm].companyRegNo == "true")
+{
+response['AllData']['OwnersCorrection'][Cm].companyRegNo = "";
+
+}
+if(response['AllData']['OwnersCorrection'][Cm].cellNo == "true")
+{
+response['AllData']['OwnersCorrection'][Cm].cellNo = "";
+
+}
+if(response['AllData']['OwnersCorrection'][Cm].homeNo == "true")
+{
+response['AllData']['OwnersCorrection'][Cm].homeNo = "";
+
+}
+if(response['AllData']['OwnersCorrection'][Cm].workNo == "true")
+{
+response['AllData']['OwnersCorrection'][Cm].workNo = "";
+
+}
+if(response['AllData']['OwnersCorrection'][Cm].emailAddress == "true")
+{
+response['AllData']['OwnersCorrection'][Cm].emailAddress = "";
+
+}
+
+
+   $("#ownerTbFullSet").append("<tr><td style='padding-top: 5px;padding-bottom: 2px;'><input style='font-size:  11px !important;' type='text'   value = '" + response['AllData']['OwnersCorrection'][Cm].ownerName + "' disabled/></td><td  style='padding-top: 5px;padding-bottom: 2px;'><input style='font-size:  11px !important;'  type='text'   value = '" + response['AllData']['OwnersCorrection'][Cm].idNumber + "' disabled /></td><td  style='padding-top: 5px;padding-bottom: 2px;'><input type='text' id ='Nationality'  placeholder = 'Nationality' disabled value= '" + response['AllData']['OwnersCorrection'][Cm].nationality + "'/></td><td  style='padding-top: 5px;padding-bottom: 2px;'><input type='text'   placeholder = 'Passport No' disabled value = '" + response['AllData']['OwnersCorrection'][Cm].passportNo + "'/></td><td  style='padding-top: 5px;padding-bottom: 2px;'><input type='text'   placeholder = 'Company Reg. No' disabled value = '" + response['AllData']['OwnersCorrection'][Cm].companyRegNo + "'/></td><td  style='padding-top: 5px;padding-bottom: 2px;'><input type='text'   placeholder = 'Cell No' disabled value = '" + response['AllData']['OwnersCorrection'][Cm].cellNo + "' /></td><td  style='padding-top: 5px;padding-bottom: 2px;'><input type='text'   placeholder = 'Home No' disabled value = '" + response['AllData']['OwnersCorrection'][Cm].homeNo + "'/> </td><td  style='padding-top: 5px;padding-bottom: 2px;'><input type='text'   placeholder = 'Work No' disabled value = '" + response['AllData']['OwnersCorrection'][Cm].workNo + "'/> </td><td  style='padding-top: 5px;padding-bottom: 2px;'><input type='text'   placeholder = 'Email Address' disabled value = '" + response['AllData']['OwnersCorrection'][Cm].emailAddress + "'/></td><td style ='padding-top: 0px;padding-bottom: 2px;'><button id='" + response['AllData']['OwnersCorrection'][Cm].Corr_id + "'  type = 'button'   class='btn btn-sm theme waves-effect waves-light modal-trigger' onclick = 'reply_click2Re(this.id)' data-toggle='modal' data-target='#ManageFirmModalForUpdate'  >Edit</button></td></tr>");
+   }
+
+
+
+   }
+
+
+
+
+
+
+  var settingsRates = {
+          'cache': false,
+          'dataType': "jsonp",
+          "async": true,
+          "crossDomain": true,
+          "url": "@Url.Action("genericServRate", "Attorneys")",
+      "data": "q=" + RCSEncryt("/esbapi/V1/RMS_RATE_EXIST?RateNumber=" + raNumber),
+          "method": "GET",
+          "headers": {
+              "accept": "application/json",
+              "Access-Control-Allow-Origin":"*"
+          }
+      }
+
+      $.ajax(settingsRates).done(function (responseRates) {
+	  //////alert(JSON.stringify(responseRates));
+
+
+	var cusNumber = responseRates["resultSet"]["outputSet"].CUST_ACCT_NO;
+	var cusName = responseRates["resultSet"]["outputSet"].CUST_ACC_NAME;
+	var cusExisting = responseRates["resultSet"]["outputSet"].EXISTING_FLAG;
+	var cusError = responseRates["resultSet"]["outputSet"].ERROR_OUT;
+
+	 $("#placeholderCustomerNumber").val(responseRates["resultSet"]["outputSet"].CUST_ACCT_NO);
+	 $("#placeholderCustomerExisting").val(responseRates["resultSet"]["outputSet"].EXISTING_FLAG);
+
+
+	if(cusExisting == "1")
+	{
+swal({
+     title: "Verified",
+     text: "",
+     type: "success",
+     timer: 8000
+     });
+	 	$('#whiteModal').hide();
+	//////////alert("Verified By RMS");
+	}
+	else
+{
+
+
+		swal({
+     title: "Not Verified",
+     text: "",
+     type: "success",
+     timer: 1500
+     });
+
+
+}
+
+	 @*  {"resultSet":{"outputSet":{"EXISTING_FLAG":1,"SERVICE_ADD":"51 SEVENTH AVENUE, ASHLEY(P), PINETOWN(P) Primary Address ","CUST_ACCT_NO":"83032639946","CUST_ACC_NAME":"MR ML ALLISON","ERROR_OUT":0},"UnresolvedResultsets":"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n<Resultsets/>"}} *@
+
+
+
+
+	  })
+
+
+
+
+
+}
+
+else if ( response["AllData"]["Needed"].RCScheck == 1) {
+var span = document.createElement("span");
+
+span.innerHTML='<hr>A Revenue Clearance Application for this Rate Number may already be in progress.<br><hr><h3 style="font-color:red;"><b>Please Check that the Rate Number entered is correct.</b></h3>';
+	swal({
+     title: "Error",
+    content: span,
+     type: "success",
+	 icon: "warning",
+     timer: 8000
+     });
+
+}
+else if(response["AllData"]["Needed"].Status != "Rate Number is valid")
+
+{
+var span = document.createElement("span");
+span.innerHTML='<hr>The Rate Number does not exist<br><hr><h3 style="font-color:red;"><b>Please Check that the Rate Number entered is correct.</b></h3>';
+	swal({
+     title: "Error",
+    content: span,
+     type: "success",
+	 icon: "warning",
+     timer: 8000
+     });
+
+}
+ else{
+
+ }
+
+ } else {
+
+
+     $.ajax({
+        url: "@Url.Action("VolumeNoEmail", "AttorneyServices")",
+         data: "q=" + RCSEncryt("/api/VolumeNo?VolNo=" + volnum + "&Aname=" + $('#nameOfConva').html() + "&Aemail=" + $('#subUserEmail1').val()),
+        type: 'GET',
+        dataType: 'json',
+        success: function (res) {
+
+        }
+     });
+
+
+            swal({
+              title: "Volume Number not mapped",
+              text: "A Volume Number mapping error has been detected for this rate number. This has been escalated to the Revenue Clearance department for investigation . You will be notified via email as soon as this is resolved",
+              type: "warning",
+             });
+            }
+
+	  });
+
+
+
+  })
+
+
+
+    //
+
+
+
+		}
+    });
+
+
+
+
+</script>
+
+
+

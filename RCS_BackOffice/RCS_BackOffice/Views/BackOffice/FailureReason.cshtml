@@ -1,0 +1,193 @@
+﻿
+@{
+    ViewBag.Title = "FailureReason";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<style>
+    .headCol {
+        color: #00a8df;
+    }
+</style>
+<p id="APP_REF" class="headCol"></p>
+<hr/>
+<table id="ticketsTableDF" class="table table-md mb-0 table-striped table-bordered">
+    <thead style="background: #245DAA; color: #ffffff;">
+        <tr>
+            <!--th>New Messages</th-->
+            <th>Failure Date</th>
+            <th>From Department</th>
+            <th>To Department</th>
+            <th>Failure Reason</th>
+            <th>Approved Date</th>
+         
+        </tr>
+    </thead>
+    <tbody class="list">
+    </tbody>
+</table>
+<script src="~/assets/jquery.min.js"></script>
+<!----SESSION---->
+<script src="~/assets/jquery.session.js"></script>
+<script src="~/assets/vendor/parsleyjs/parsley.min.js"></script>
+<script>
+    $(document).ready(function () {
+        var refAppNum = getUrlParameter('_q');
+        $('#APP_REF').html('<h5>' + refAppNum + '</h5>');
+        var W = null;
+        var El = null;
+        var S = null;
+        var A = null;
+        var R = null;
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+        //.promise().done(function () {
+        $.ajax({
+            url: "@Url.Action("GETDepartmentApprovals", "BackOffice")?APP_REF=" + refAppNum,
+            type: 'GET',
+            contentType: 'application/json;charset=utf-8',
+            dataType: 'json',
+            success: function (response) {
+
+                HoldOn.close();
+                console.log(response);
+                W = response[0].Water;
+                El = response[0].Electricity;
+                S = response[0].SIE;
+                A = response[0].Accounts;
+                R = response[0].RealEstates;  
+
+                if (W == 0) {
+                    display(2, refAppNum, "Water");
+                }
+                if (El == 0) {
+                    display(3, refAppNum, "Electricity");
+                }
+                if (S == 0) {
+                    display(4, refAppNum, "SIE");
+                }
+                if (A == 0) {
+
+                    display(5, refAppNum, "Accounts Management");
+                }
+                if (R == 0) {
+                    display(1, refAppNum, "Real Estate");
+                }
+            }
+        }).done(function (data) {
+            console.log('success callback 1', data);
+            displayDepartmentToDepartment(refAppNum);
+        });
+    });
+
+    function display(department, Ref, DepName) {
+
+        $.ajax({
+            url: "@Url.Action("FailurePerDepartment", "BackOffice")?DID=" + department + "&REF=" + Ref,
+            type: 'GET',
+            contentType: 'application/json;charset=utf-8',
+            dataType: 'json',
+            success: function (response) {
+                HoldOn.close();
+                console.log(response);
+                for (var i = 0; i < response.length; i++) {                    
+
+                    var failureDate = formatDateTime(response[i].APPROVAL_SUBMITTED_TIMESTAMP);
+                    var approveDate = formatDateTime(response[i].APPROVAL_RECEIVED_TIMESTAMP);
+
+                    $("#ticketsTableDF").append('<tr class="' + DepName + '">' +                  
+                        '<td>' + failureDate + '</td>' +
+                        '<td>System</td>' +
+                        '<td>' + DepName + '</td>' +                  
+                        '<td>' + response[i].REASON.replace(/,/g, '<br/>') + '</td>' +    
+                        '<td>' + approveDate + '</td>' + 
+                        '</tr>');
+                }
+
+                                
+            }
+        });
+    }
+
+    function displayDepartmentToDepartment(Ref) {
+    $.ajax({
+            url: "@Url.Action("DepartmentPerDepartment", "BackOffice")?REF=" + Ref,
+            type: 'GET',
+            contentType: 'application/json;charset=utf-8',
+            dataType: 'json',
+            success: function (response1) {
+                HoldOn.close();
+                console.log("===========response1=============");
+                console.log(response1);
+                for (var i = 0; i < response1.length; i++) {
+
+                    console.log(response1[i]);
+
+                    var thm = response1[i].AddedTime.date;
+                    var splittedString = thm.split(" ");
+
+                   
+                    var tym = splittedString[1].split(":");
+
+                    var dpSender = "";
+
+                    if (response1[i].senderDepartment == 1) {
+                        dpSender = "Real Estate";
+                    } else if (response1[i].senderDepartment == 2) {
+                        dpSender = "Water";
+                    } else if (response1[i].senderDepartment == 3) {
+                        dpSender = "Electricity";
+                    } else if (response1[i].senderDepartment == 4) {
+                        dpSender = "SIE";
+                    } else if (response1[i].senderDepartment == 5) {
+                        dpSender = "Accounts Management";
+                    }
+                    //==============================================================
+                    var dpReciever = "";
+
+                    if (response1[i].DepartmentID == 1) {
+                        dpReciever = "Real Estate";
+                    } else if (response1[i].DepartmentID == 2) {
+                        dpReciever = "Water";
+                    } else if (response1[i].DepartmentID == 3) {
+                        dpReciever = "Electricity";
+                    } else if (response1[i].DepartmentID == 4) {
+                        dpReciever = "SIE";
+                    } else if (response1[i].DepartmentID == 5) {
+                        dpReciever = "Accounts Management";
+                    }
+
+
+                    $("#ticketsTableDF").append('<tr class="BOATT">' +
+                        '<td>' + splittedString[0] + '</td>' +                      
+                        '<td>' + dpSender.split("%20").join(" ") + '</td>' +
+                        '<td>' + dpReciever.split("%20").join(" ") + '</td>' +
+                        '<td>' + response1[i].Msg.split("%20").join(" ") + '</td>' +
+                        '</tr>');
+                }
+
+              
+            }
+        });
+    }
+
+    function getUrlParameter(name) {
+        name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+        var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+        var results = regex.exec(location.search);
+        return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+    }
+
+    function formatDateTime(dateTimeStr) {
+        const year = dateTimeStr.substring(0, 4);
+        const month = dateTimeStr.substring(4, 6);
+        const day = dateTimeStr.substring(6, 8);
+        const hour = dateTimeStr.substring(9, 11);
+        const minute = dateTimeStr.substring(12, 14);
+
+        //return `${year}-${month}-${day} ${hour}:${minute}`;
+        return `${year}-${month}-${day}`;
+    }
+
+</script>

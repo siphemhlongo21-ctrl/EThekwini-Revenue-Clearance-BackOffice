@@ -1,0 +1,32 @@
+﻿@model IEnumerable<RCS_BackOffice.Mvc.ViewModels.InfoMation>
+@{
+    ViewBag.Title = "FAQ";
+    Layout = "~/Views/Shared/_BlankLayout.cshtml";
+}
+
+
+    <h2 class="section-title"> F.A.Q </h2>
+    <p class="text-muted"> </p><!-- grid row -->
+    <div class="row">
+        <!-- grid column -->
+        @*<div id="stepper" class="bs-stepper">*@           
+                <!-- #accordion -->
+                <div id="accordion" class="card-expansion">
+                    <!-- .card -->
+                    @foreach (var item in Model)
+                    {
+                        <div class="card card-expansion-item expanded">
+                            <div class="card-header border-0" id="heading_@item.FAQ_ID">
+                                <button class="btn btn-reset" data-toggle="collapse" data-target="#collapse_@item.FAQ_ID" aria-expanded="true" aria-controls="collapse_@item.FAQ_ID"><span class="collapse-indicator mr-2"><i class="fa fa-fw fa-caret-right"></i></span> <span><b> @item.FAQ_QUESTIONS </b></span></button>
+                            </div>
+                            <div id="collapse_@item.FAQ_ID" class="collapse show" aria-labelledby="heading_@item.FAQ_ID" data-parent="#accordion">
+                                <div class="card-body pt-0"> @item.FAQ_ANSWERS </div>
+                            </div>
+                        </div><!-- /.card -->
+                    }
+                    <!-- .card -->
+                </div><!-- /#accordion -->
+            @*</div>*@<!-- /grid column -->
+        </div><!-- /grid row -->
+
+

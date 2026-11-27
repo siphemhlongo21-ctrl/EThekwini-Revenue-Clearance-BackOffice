@@ -1,0 +1,628 @@
+﻿
+@{
+    ViewBag.Title = "assessmentPDFViewer";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<style>
+    @@media print {
+        table.gridtable {
+            font-family: verdana,arial,sans-serif;
+            font-size: 11px;
+            color: #333333;
+            border-width: 1px;
+            border-color: #666666;
+            width: 400px;
+        }
+    }
+
+</style>
+<div id="htmltoPDFV">
+    <div class="row">
+        <div class="col-sm-2">
+            <img src="~/assets/images/EThekwiniLogo.jpg" width="50%" title="Logo" />
+        </div>
+        <div class="col-sm-10">
+            <h3>
+                <p class="text-center">
+                    eThekwini Municipality<br />
+                    Rate Assessment Preparation
+                </p>
+            </h3>
+        </div>
+    </div>
+    <form id="wizard4" action="#" class="form">
+        <fieldset>
+            @*<label>Customer Name: &nbsp;&nbsp;<b><span id="C_Name"></span></b></label><br />*@
+            <br />
+            <div class="row">
+                <div class="col-sm-8">
+                    <table class="table table-sm">
+                        <thead></thead>
+                        <tbody>
+
+                            <tr>
+                                <td>Seller Name:</td>
+                                <td><b><span id="S_Name"></span></b></td>
+                            </tr>
+                            <tr>
+                                <td>Seller ID NO:</td>
+                                <td><b><span id="S_IDNO"></span></b></td>
+                            </tr>
+                            <tr>
+                                <td>Seller Cell NO:</td>
+                                <td><b><span id="S_CellNo"></span></b></td>
+                            </tr>
+                            <tr>
+                                <td>Property ERF Description:</td>
+                                <td><b><span id="ERF_desc"></span></b></td>
+                            </tr>
+                            <tr>
+                                <td>Application Number:</td>
+                                <td><b><span id="App_no"></span></b></td>
+                            </tr>
+                            <tr>
+                                <td>Rate Number:</td>
+                                <td><b><span id="rate_no"></span></b></td>
+                            </tr>
+                            <tr>
+                                <td>Payment Reference Number:</td>
+                                <td><b><span id="pay_in"></span></b></td>
+                            </tr>
+                            <tr>
+                                <td>Date of Report:</td>
+                                <td><b><span id="dt_Rt"></span></b></td>
+                            </tr>
+                            <tr>
+                                <td>Date of Validity:</td>
+                                <td><b><span id="dt_va"></span></b></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-sm-4"></div>
+            </div>
+            <br>
+            <hr>
+            <div class="row">
+                <div id="NoteBO" class="col-sm-12 highnote">
+                    <h2>Payment Instructions</h2>
+                    The unique Payment Reference Number <b><span id="pay_ins"></span></b> has been generated for this application. Please make payment of the exact amount quoted using this Payment Reference Number .
+                    NOTE – Payments using any other number, will result in a delay in issuing this Revenue Clearance Certificate .
+                    <br>
+                </div>
+            </div>
+            <hr>
+            <div class="col-sm-12">
+                <div class="table-responsive table-wrapper">
+                    <table id="AssessmentTable" class="table table-md mb-0 table-striped table-bordered">
+                        <thead style="background: #245DAA; color: #ffffff;">
+                            <tr>
+                                <td>No.</td>
+                                <td>Contracts</td>
+                                <td>Account No.</td>
+                                <td>Connection Number </td>
+                                <td>Current Charges</td>
+                                <td>Advanced Charges</td>
+                                <td>Arrears</td>
+                                <td>Interest</td>
+                                <td>Total</td>
+                            </tr>
+                        </thead>
+                        <tbody class="list assesmentList" id="Detailstable">
+                            <tr class="Sec118Info" style="display:none">
+                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                <td style="padding-top: 5px;padding-bottom: 2px; font-weight:700;font-size:large;">Sec 118 Amount Due: </td>
+                                <td style="padding-top: 5px;padding-bottom: 2px;font-weight:700;font-size:large; text-align: right" class="highnote">R 100 321.20</td>
+                            </tr>
+                            <tr class="Sec118Info" style="display:none">
+                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                <td style="padding-top: 5px;padding-bottom: 2px; font-weight:700;font-size:medium;">Note: </td>
+                                <td style="padding-top: 5px;padding-bottom: 2px;font-weight:500;font-size:medium; text-align: left">Sec 118 amount must be paid by "Date Here"</td>
+                            </tr>
+                            <tr class="Sec118Info">
+                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                <td style="padding-top: 5px;padding-bottom: 2px;"></td>
+                                <td style="padding-top: 5px;padding-bottom: 2px; font-weight:700;font-size:large;">Outstanding Amount: </td>
+                                <td style="padding-top: 5px;padding-bottom: 2px;font-weight:700;font-size:large; text-align: right"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <ul class="pagination no-arrows pull-right mr20 mt20"></ul>
+                </div>
+                <br>
+            </div>
+            <!-- /.col- -->
+        </fieldset>
+    </form>
+    <input type="button" class="btn btn-primary" id="create_pdf" value="Print">
+</div>
+<div id="elementH"></div>
+<script src="/assets\vendor\jquery\jquery.min.js"></script>
+<!-- Required to convert named colors to RGB -->
+<script src="~/assets/javascript/jspdf.min.js"></script>
+<script>
+    $(document).ready(function () {
+        var rAppNo = "@ViewBag.ApplicationNumber";
+        OpenAssessmentViewer(rAppNo);
+
+        var canvas = document.getElementById('wizard4');
+
+        $(document).on("click", "#create_pdf", function () {
+
+            //$("[id=print]").click(function (e) {
+                w = window.open();
+            w.document.write($('#wizard4').html());
+            var css = '@@page { size: landscape; }' +
+                '<style type="text/css">' +
+                'table {' +
+                'border-spacing: 0;' +
+                'border-collapse: collapse;' +
+                '}' +
+                'table tr {' +
+                'border-top: 1px solid gray !important;' +
+                '}',
+                head = document.head || document.getElementsByTagName('head')[0],
+                style = document.createElement('style');
+
+            style.type = 'text/css';
+            style.media = 'print';
+
+            if (style.styleSheet) {
+                style.styleSheet.cssText = css;
+            } else {
+                style.appendChild(document.createTextNode(css));
+            }
+
+            head.appendChild(style);
+            w.print();
+            w.close();
+
+            //});
+            /*
+            $('#htmltoPDFV').scrollTop(0);
+            var doc = new jsPDF({
+                orientation: 'l',
+                unit: 'pt',
+
+            });
+            doc.text(20, 20, 'Assessment Report')
+            var elementHTML = $('#wizard4').html();
+            var specialElementHandlers = {
+                '#ignorePDF': function (element, renderer) {
+                    return true;
+                }
+            };
+            doc.fromHTML(elementHTML, 15, 15, {
+                'width': 560,
+                'elementHandlers': specialElementHandlers
+            });
+
+            doc.save(rAppNo + '_Assessment.pdf');
+            */
+        });
+    });
+    function OpenAssessmentViewer(rAppNo) {
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+        var AP_O = rAppNo;
+            var settings = {
+                'cache': false,
+                'dataType': "jsonp",
+                "async": true,
+                "crossDomain": true,
+                url: "@Url.Action("IRCAMAPIAdministratorIRCAM", "Attorneys")",
+                data: "q=" + RCSEncryt("/IRCAMAPI/AdministratorIRCAM/AssessmentReport.php?DID=" + AP_O),
+                "method": "GET",
+                "headers": {
+                    "accept": "application/json",
+                    "Access-Control-Allow-Origin": "*"
+                }
+            }
+            $.ajax(settings).done(function (response) {
+                console.log(response);
+                HoldOn.close();
+                if (response != 0) {
+                    //AssessmentTable
+                    $('.assesmentList').empty();
+                    console.log()
+                    var reportDate = moment(response[0].CREATEDATE.date).format('YYYY-MM-DD');
+                    var expiryreportDate = moment(moment(response[0].CREATEDATE.date).add(1, 'months')).format("YYYY-MM-DD");
+
+
+                    var cstname = '@Session["FirstName"].ToString() ' + '@Session["LastName"].ToString()';
+
+                    if (response.length > 1 && response[0].PAYIN_NO === "") {                      
+                        $("#pay_in").html(response[1].PAYIN_NO);
+                        $("#pay_ins").html(response[1].PAYIN_NO);                  
+                    } else {                      
+                        $("#pay_in").html(response[0].PAYIN_NO);
+                        $("#pay_ins").html(response[0].PAYIN_NO);
+                    }
+
+                  
+                
+                    $("#rate_no").html(response[0].ratesNumber);
+                    $("#App_no").html(response[0].APPLICATION_NO);
+                    $("#C_Name").html(cstname);
+
+
+                    $.ajax({
+                        url: "/Attorneys/OwnerDetails",
+                        method: "GET",
+                        dataType: "jsonp",   
+                        async: true,
+                        crossDomain: true,
+
+                        data: {
+                            rateNumber: response[0].ratesNumber,
+                            appNumber: response[0].APPLICATION_NO
+                        },
+
+                        success: function (res) {
+
+                            console.log("OwnerDetails Response:", res);
+
+                            let sellerNames = "";
+                            let sellerIDs = "";
+                            let sellerCellNo = "";
+
+                     
+                            if (res && res.AllData && res.AllData.OwnersTB && res.AllData.OwnersTB.length > 0) {
+
+                                let owners = res.AllData.OwnersTB;
+
+                                $.each(owners, function (i, item) {
+
+                                    sellerNames += (i + 1) + ". " + (item.Name?.trim() || "N/A") + "<br/>";
+                                    sellerIDs += (i + 1) + ". " + (item.IDNumber || "N/A") + "<br/>";
+                                    sellerCellNo += (i + 1) + ". " + (item.Cell_No || "N/A") + "<br/>";
+                                });
+
+                            } else {
+                                sellerNames = "No owners found";
+                                sellerIDs = "No owners found";
+                                sellerCellNo = "No owners found";
+                            }
+
+                            $("#S_Name").html(sellerNames);
+                            $("#S_IDNO").html(sellerIDs);
+                            $("#S_CellNo").html(sellerCellNo);
+                        },
+
+                        error: function (err) {
+                            console.error("OwnerDetails ERROR:", err);
+
+                            $("#S_Name").html("Error loading data");
+                            $("#S_IDNO").html("Error loading data");
+                            $("#S_CellNo").html("Error loading data");
+                        }
+                    });
+
+                    $("#ERF_desc").html(response[0].erfDescription);
+                    $("#dt_va").html(expiryreportDate);
+                    $("#dt_Rt").html(reportDate);
+
+                    var settings = {
+                        'cache': false,
+                        'dataType': "jsonp",
+                        "async": true,
+                        "crossDomain": true,
+                        "url": "@Url.Action("genericServ", "Attorneys")",
+                        "data": "q=" + RCSEncryt("/rateAssOwnerOnly?APPLICATION_NO=" + AP_O),
+                        "method": "GET",
+                        "headers": {
+                            "accept": "application/json",
+                            "Access-Control-Allow-Origin": "*"
+                        }
+                    }
+
+                    $.ajax(settings).done(function (response) {
+                  
+
+                        var p;
+                        for (p = 0; p < response['rates']['customers'].length; p++) {
+                            response['rates']['customers'][p].Pur_First;
+                            response['rates']['customers'][p].Pur_Last;
+                            response['rates']['customers'][p].memberName;
+                            response['rates']['customers'][p].ccMemberName;
+                            response['rates']['customers'][p].directorsName;
+                            response['rates']['customers'][p].trusteeName;
+                            if (response['rates']['customers'][p].Pur_First == null || response['rates']['customers'][p].Pur_Last == null || response['rates']['customers'][p].memberName == null || response['rates']['customers'][p].ccMemberName == null || response['rates']['customers'][p].directorsName == null || response['rates']['customers'][p].trusteeName == null) {
+                                response['rates']['customers'][p].Pur_First == " ";
+                                response['rates']['customers'][p].Pur_Last == " ";
+                                response['rates']['customers'][p].memberName == " ";
+                                response['rates']['customers'][p].ccMemberName == " ";
+                                response['rates']['customers'][p].directorsName == " ";
+                                response['rates']['customers'][p].trusteeName == " ";
+                                var myn = "";
+                                var fllname = response['rates']['customers'][p].Pur_First + " " + response['rates']['customers'][p].Pur_Last + " " + response['rates']['customers'][p].memberName + " " + response['rates']['customers'][p].ccMemberName + " " + response['rates']['customers'][p].directorsName + " " + response['rates']['customers'][p].trusteeName;
+
+
+                                document.getElementById("C_Name").innerHTML = fllname.replace(/null/g, '');
+
+                            }
+
+
+                        }
+
+                    })
+                    var settings = {
+                        'cache': false,
+                        'dataType': "jsonp",
+                        "async": true,
+                        "crossDomain": true,
+                        "url": "@Url.Action("genericServ", "Attorneys")",
+                        "data": "q=" + RCSEncryt("/asseessmentReport?ApplicationNumber=" + AP_O),
+                        "method": "GET",
+                        "headers": {
+                            "accept": "application/json",
+                            "Access-Control-Allow-Origin": "*"
+                        }
+                    }
+
+                    $.ajax(settings).done(function (response) {
+
+                        document.getElementById("ERF_desc").innerHTML = response['rates']['headerInfo'].erfDescription;
+
+                    })
+
+
+                    //[PAY_IN_SLIP_AMOUNT]
+                    var count = 0;
+                    var Totalcount = 0;
+                    var CurrentCharges = 0;
+                    var ADVANCED_CHARGES = 0;
+                    var ARREARS = 0;
+                    for (var i = 0; i < response.length; i++) {
+                       
+                        if (response[i].DEPARTMENT != "") {
+                            count = count + 1;
+                       
+
+                            if (response[i].CURRENT_CHARGES == "") {
+                                CurrentCharges = 0;
+                            } else {
+                                CurrentCharges = response[i].CURRENT_CHARGES;
+                            }
+
+                            if (response[i].ADVANCED_CHARGES == "") {
+                                ADVANCED_CHARGES = 0;
+                            } else {
+                                ADVANCED_CHARGES = response[i].ADVANCED_CHARGES;
+                            }
+
+                            if (response[i].ARREARS == "") {
+                                ARREARS = 0;
+                            } else {
+                                ARREARS = response[i].ARREARS;
+                                
+                            }
+                            
+                            var excVAT = (parseFloat(CurrentCharges + ADVANCED_CHARGES + ARREARS)).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+                            var VAT = (((parseFloat(CurrentCharges + ADVANCED_CHARGES + ARREARS)).toFixed(2)) * 0.15).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+
+                            Totalcount = Totalcount + parseFloat(excVAT + VAT);
+                            drawAssessmentReport(response[i], count);
+                        }
+                    }
+                    $("#AssessmentTable").append('<tr >' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px;"></td>' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px;"></td>' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px;"></td>' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px;"></td>' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px;"></td>' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px;"></td>' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px;"></td>' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px; font-weight:700;font-size:large; color:#FF0000;">TOTAL RAISED: </td>' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px;font-weight:700;font-size:large; color:#FF0000; text-align: right">R ' + (parseFloat(response[0].PAY_IN_SLIP_AMOUNT)).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + '</td>' +
+                        '</tr>' +
+                        '<tr >' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px;"></td>' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px;"></td>' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px;"></td>' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px;"></td>' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px;"></td>' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px;"></td>' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px;"></td>' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px; font-weight:700;font-size:large; color:#006400;">TOTAL PAID: </td>' +
+                        '<td style="padding-top: 5px;padding-bottom: 2px;font-weight:700;font-size:large; color:#006400; text-align: right">R ' + (parseFloat(response[0].PAYMENT)).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + '</td>' +
+                        '</tr>');
+
+                   
+
+                } else {
+                   
+                    swal("No assesment report found", "", "error");
+                }
+            });
+        }
+    function drawAssessmentReport(rowData, position) {
+        var CurrentCharges = 0;
+        var ADVANCED_CHARGES = 0;
+        var ARREARS = 0;
+        var INTEREST = 0;
+       
+
+
+        if (rowData.CURRENT_CHARGES == "") {
+            CurrentCharges = 0.00;
+        } else {
+            CurrentCharges = rowData.CURRENT_CHARGES;
+        }
+
+       
+        if (rowData.ADVANCED_CHARGES == "") {
+        
+            ADVANCED_CHARGES = 0.00;
+        } else {
+         
+            ADVANCED_CHARGES = rowData.ADVANCED_CHARGES;
+        }
+            
+
+        if (rowData.ARREARS == "") {
+            ARREARS = 0.00;
+        } else {
+            ARREARS = rowData.ARREARS;
+
+        }
+
+        if (rowData.IOA == "") {
+            INTEREST = 0.00;
+        } else {
+            INTEREST = rowData.IOA;
+
+        }
+
+           
+
+        var row = $("<tr />");
+        $("#AssessmentTable").append(row);
+
+        // Parse numeric values from the raw strings
+        var c = parseNumber(CurrentCharges);
+        var a = parseNumber(ADVANCED_CHARGES);
+        var r = parseNumber(ARREARS);
+        var i = parseNumber(INTEREST);
+
+        // Calculate total
+        var total = c + a + r + i;
+
+        // Append table columns with formatted numbers
+        row.append($("<td>" + position + "</td>"));
+        row.append($('<td>' + rowData.DEPARTMENT + '</td>'));
+        row.append($('<td>' + rowData.CUST_ACC_NO + '</td>'));
+        row.append($('<td>' + rowData.POD_NO + '</td>'));
+
+        row.append($('<td style="text-align: right">R' + formatCurrency(c) + '</td>'));
+        row.append($('<td style="text-align: right">R' + formatCurrency(a) + '</td>'));
+        row.append($('<td style="text-align: right">R' + formatCurrency(r) + '</td>'));
+        row.append($('<td style="text-align: right">R' + formatCurrency(i) + '</td>'));
+        row.append($('<td style="text-align: right">R' + formatCurrency(total) + '</td>'));
+
+    }
+
+    function createPDF() {
+
+        var
+            form = $('.form'),
+            cache_width = form.width(),
+            a4 = [595.28, 841.89];
+        getCanvas(form, a4).then(function (canvas) {
+            var
+                img = canvas.toDataURL("image/png"),
+                doc = new jsPDF({
+                    unit: 'px',
+                    format: 'a4'
+                });
+            //doc.addImage(img, 'JPEG', 20, 20);
+            doc.save('bhavdip-html-to-pdf.pdf');
+            form.width(cache_width);
+        });
+    }
+    function getCanvas(form, a4) {
+
+        form.width((a4[0] * 1.33333) - 80).css('max-width', 'none');
+        return html2canvas(form, {
+            imageTimeout: 2000,
+            removeContainer: true
+        });
+    }
+
+       
+    function parseNumber(val) {
+        if (!val) return 0;
+        // Remove R, commas, spaces
+        let num = parseFloat(String(val).replace(/[^0-9.-]+/g, "")) || 0;
+        return num / 100; // divide by 100 to scale down if your data is in hundreds
+    }
+
+
+    function formatCurrency(num) {
+        if (!num) return "0.00";
+        return num.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+
+
+
+
+
+</script>
+<script>
+    (function ($) {
+        $.fn.html2canvas = function (options) {
+            var date = new Date(),
+                $message = null,
+                timeoutTimer = false,
+                timer = date.getTime();
+            html2canvas.logging = options && options.logging;
+            html2canvas.Preload(this[0], $.extend({
+                complete: function (images) {
+                    var queue = html2canvas.Parse(this[0], images, options),
+                        $canvas = $(html2canvas.Renderer(queue, options)),
+                        finishTime = new Date();
+
+                    $canvas.css({ position: 'absolute', left: 0, top: 0 }).appendTo(document.body);
+                    $canvas.siblings().toggle();
+
+                    $(window).click(function () {
+                        if (!$canvas.is(':visible')) {
+                            $canvas.toggle().siblings().toggle();
+                            throwMessage("Canvas Render visible");
+                        } else {
+                            $canvas.siblings().toggle();
+                            $canvas.toggle();
+                            throwMessage("Canvas Render hidden");
+                        }
+                    });
+                    throwMessage('Screenshot created in ' + ((finishTime.getTime() - timer) / 1000) + " seconds<br />", 4000);
+                }
+            }, options));
+
+            function throwMessage(msg, duration) {
+                window.clearTimeout(timeoutTimer);
+                timeoutTimer = window.setTimeout(function () {
+                    $message.fadeOut(function () {
+                        $message.remove();
+                    });
+                }, duration || 2000);
+                if ($message)
+                    $message.remove();
+                $message = $('<div ></div>').html(msg).css({
+                    margin: 0,
+                    padding: 10,
+                    background: "#000",
+                    opacity: 0.7,
+                    position: "fixed",
+                    top: 10,
+                    right: 10,
+                    fontFamily: 'Tahoma',
+                    color: '#fff',
+                    fontSize: 12,
+                    borderRadius: 12,
+                    width: 'auto',
+                    height: 'auto',
+                    textAlign: 'center',
+                    textDecoration: 'none'
+                }).hide().fadeIn().appendTo('body');
+            }
+
+         
+
+        };
+    })(jQuery);
+</script>
+

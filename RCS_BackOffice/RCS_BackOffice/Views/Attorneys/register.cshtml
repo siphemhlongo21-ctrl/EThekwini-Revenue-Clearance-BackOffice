@@ -1,0 +1,1253 @@
+﻿
+@{
+    ViewBag.Title = "register";
+    Layout = "~/Views/Shared/_BlankLayout.cshtml";
+}
+<link href="~/assets/HoldOn.min.css" rel="stylesheet" />
+<link href="~/assets/alert.min.css" rel="stylesheet" />
+<link href="~/assets/datatables.min.css" rel="stylesheet" />
+<style>
+    .headCol {
+        color: #00a8df;
+    }
+    #b1 {
+        display: none;
+    }
+</style>
+
+<center><h2>Sign Up</h2></center>
+@*<center>*@
+<div class="row">
+    <div class="col-sm">
+    </div>
+    <div id="stepper" class="bs-stepper" style="width: 60%">
+        <!-- .card -->
+        <div class="card">
+            <!-- .card-header -->
+            <div class="card-header">
+                <!-- .steps -->
+                <div class="steps steps-" role="tablist">
+                    <ul>
+                        <li class="step" data-target="#test-l-1" data-validate="fieldset01">
+                            <a href="#" class="step-trigger" tabindex="-1"><span class="step-indicator step-indicator-icon">1. </span> <span class="d-none d-sm-inline">Firm Details</span></a>
+                        </li>
+                        <li class="step checkfieldset01" data-target="#test-l-2" data-validate="fieldset02">
+                            <a href="#" id="testl2" class="step-trigger" tabindex="-1"><span class="step-indicator step-indicator-icon">2. </span> <span class="d-none d-sm-inline">Main Conveyancer Details</span></a>
+                        </li>
+                    </ul>
+                </div><!-- /.steps -->
+            </div><!-- /.card-header -->
+            <!-- .card-body -->
+            <div class="card-body">
+                <form id="stepper-form" data-parsley-required-message="<span class='badge badge-danger'>This value is required</span>" name="stepperForm" class="p-lg-1 p-sm-3 p-0">
+                    <!-- .content -->
+                    <div id="test-l-1" class="content dstepper-none fade">
+                        <!-- fieldset -->
+                        <fieldset>
+                            <legend><center>Firm Details</center></legend> <!-- .form-group -->
+                            <!-- .form-group -->
+                            <div class="form-group">
+                                <label for="lawName" style="text-align: left !important;"><font color="red">*</font> Law Firm Name</label> <!-- .input-group -->
+                                <div class="input-group">
+                                    <label class="input-group-prepend" for="lawName"><span class="input-group-text"><span class="fa fa-gavel"></span></span></label> <input type="text" class="form-control" id="lawName" placeholder="Law Firm Name" data-parsley-pattern="(?=.*[a-z])(?=.*[A-Z]).*" data-parsley-group="fieldset01" required="">
+                                </div><!-- /.input-group -->
+                                <div class="invalid-feedback"> Law Firm Name is required </div>
+                            </div><!-- /.form-group -->
+                            <br />
+                            <div class="row">
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <!-- .form-group -->
+                                    <div class="form-group">
+                                        <label for="MainOrHead"><font color="red">*</font> Contact Person First Name</label> <!-- .input-group -->
+                                        <div class="input-group">
+                                            <label class="input-group-prepend" for="MainOrHead"><span class="input-group-text"><span class="far fa-user"></span></span></label> <input type="text" class="form-control" id="MainOrHead" data-parsley-group="fieldset01" data-parsley-pattern-message="Contact Person Firstname is required" required="" placeholder="Contact Person First Name" onkeyup="this.value = this.value.replace(/[^a-z\s]/gi, '')">
+                                        </div><!-- /.input-group -->
+                                        <div class="invalid-feedback"> Contact Person is required </div>
+                                    </div><!-- /.form-group -->
+                                </div><!-- /grid column -->
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="MainOrHeadLastName"><font color="red">*</font> Contact Person Last Name</label> <!-- .input-group -->
+                                        <div class="input-group">
+                                            <label class="input-group-prepend" for="MainOrHeadLastName"><span class="input-group-text"><span class="far fa-user"></span></span></label> <input type="text" class="form-control" id="MainOrHeadLastName" data-parsley-group="fieldset01" required="" placeholder="Contact Person Last Name" data-parsley-pattern="^[a-zA-Z ]+$" onkeyup="this.value = this.value.replace(/[^a-z\s]/gi, '')">
+                                        </div><!-- /.input-group -->
+                                    </div>
+                                </div><!-- /grid column -->
+                            </div><!-- /grid row -->
+                            <br />
+                            <div class="row">
+                                <!-- grid column -->
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="MainCellNo"><font color="red">*</font> Cellphone Number</label> <!-- .input-group -->
+                                        <div class="input-group">
+                                            <label class="input-group-prepend" for="MainCellNo"><span class="input-group-text"><span class="fa fa-mobile-alt"></span></span></label> <input type="text" class="form-control" id="MainCellNo"  data-parsley-group="fieldset01" required="" placeholder="Cellphone Number" data-parsley-type="digits" onkeyup="this.value = this.value.replace(/[^0-9]/, '')" data-parsley-maxlength="10" data-parsley-minlength="10" maxlength="10">
+                                        </div><!-- /.input-group -->
+                                    </div>
+                                </div><!-- /grid column -->
+                                <div class="col-md-4">
+                                    <!-- .form-group -->
+                                    <div class="form-group">
+                                        <label for="MainWork"><font color="red">*</font> Work Number</label> <!-- .input-group -->
+                                        <div class="input-group">
+                                            <label class="input-group-prepend" for="MainWork"><span class="input-group-text"><span class="fa fa-fax"></span></span></label> <input type="text" class="form-control" id="MainWork"  data-parsley-group="fieldset01" required="" placeholder="Work Number" data-parsley-type="digits" onkeyup="this.value = this.value.replace(/[^0-9]/, '')" data-parsley-maxlength="10" data-parsley-minlength="10" maxlength="10">
+                                        </div><!-- /.input-group -->
+                                    </div><!-- /.form-group -->
+                                </div><!-- /grid column -->
+                                <!-- grid column -->
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="MainEmail"><font color="red">*</font> Email Address</label> <!-- .input-group -->
+                                        <div class="input-group">
+                                            <label class="input-group-prepend" for="MainEmail"><span class="input-group-text"><span class="fa fa-envelope"></span></span></label> <input type="text" class="form-control" id="MainEmail"  data-parsley-group="fieldset01" required="" placeholder="Email Address" data-parsley-type="email" onkeyup="ValidateEmail(this)">
+                                        </div><!-- /.input-group -->
+                                    </div>
+                                </div><!-- /grid column -->
+                            </div><!-- /grid row -->
+                            <br />
+                            <legend><center>Physical Address</center></legend>
+                            <div class="row">
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <!-- .form-group -->
+                                    <div class="form-group">
+                                        <label for="AddOfP1"><font color="red">*</font> Street Address</label> <!-- .input-group -->
+                                        <div class="input-group">
+                                            <label class="input-group-prepend" for="AddOfP1"><span class="input-group-text"><span class="fa fa-home"></span></span></label> <input type="text" class="form-control"  data-parsley-group="fieldset01" required="" id="AddOfP1" placeholder="Street Address">
+                                        </div><!-- /.input-group -->
+                                    </div><!-- /.form-group -->
+                                </div><!-- /grid column -->
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="sel2">
+                                            <font color="red">*</font> Select Suburb/Postal Area
+                                        </label> <select class="custom-select" id="selectCityOfP"  data-parsley-group="fieldset01" data-parsley-required-message="<span class='badge badge-danger'>Suburb/Postal Area is required.</span>" required="">
+                                            <option value="">Select Suburb/Postal Area </option>
+                                            @*<option> loading... </option>*@
+                                        </select>
+                                    </div>
+                                </div><!-- /grid column -->
+                            </div><!-- /grid row -->
+                            <br/>
+                            <div class="row" id="address-rest">
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <!-- .form-group -->
+                                    <div class="form-group">
+                                        <label for="selectSubOfP"> City/Town</label> <!-- .input-group -->
+                                        <div>
+                                            <input type="text" class="form-control" id="selectSubOfP" placeholder="Postal Code" disabled>
+                                        </div><!-- /.input-group -->
+                                        @*<select class="custom-select" id="selectSubOfP" required="">
+                        <option value=""> Select City/Tow</option>
+                    </select>*@
+                                    </div><!-- /.form-group -->
+                                </div><!-- /grid column -->
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="PostCodeOfP">
+                                            <font color="red">*</font> Postal Code
+                                        </label>
+                                        <div>
+                                            <input type="text"  required="" class="form-control" id="PostCodeOfP" placeholder="Postal Code" disabled>
+                                        </div><!-- /.input-group -->
+                                    </div>
+                                </div><!-- /grid column -->
+                            </div><!-- /grid row -->
+
+                            <div class="form-group">
+                                <label class="d-block">Law Firm Address Type</label>
+                                <div class="custom-control custom-control-inline custom-radio">
+                                    <input type="radio" checked class="custom-control-input" name="buldingTog" id="radiof7" value="radiof7"> <label class="custom-control-label" for="radiof7">Free Standing</label>
+                                </div>
+                                <div class="custom-control custom-control-inline custom-radio">
+                                    <input type="radio" class="custom-control-input" name="buldingTog" id="radiof8" value="radiof8"> <label class="custom-control-label" for="radiof8">Complex/Building</label>
+                                </div>
+                            </div><!-- /.form-group -->
+
+                            <div class="row" id="complexBuilding">
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <!-- .form-group -->
+                                    <div class="form-group">
+                                        <label for="floorAdd"><font color="red">*</font> Floor/Unit</label> <!-- .input-group -->
+                                        <div class="input-group">
+                                            <label class="input-group-prepend" for="floorAdd"><span class="input-group-text"><span class="fa fa-building"></span></span></label> <input type="text" class="form-control" id="floorAdd" placeholder="Floor/Unit">
+                                        </div><!-- /.input-group -->
+                                    </div><!-- /.form-group -->
+                                </div><!-- /grid column -->
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="buildName"><font color="red">*</font> Building/Complex</label> <!-- .input-group -->
+                                        <div class="input-group">
+                                            <label class="input-group-prepend" for="buildName"><span class="input-group-text"><span class="fa fa-building"></span></span></label> <input type="text" class="form-control" id="buildName" placeholder="Building/Complex">
+                                        </div><!-- /.input-group -->
+                                    </div>
+                                </div><!-- /grid column -->
+                            </div><!-- /grid row -->
+
+                            <div class="d-flex">
+                                <p> </p><button type="button" data-validate="fieldset01" class="next btn btn-info ml-auto checkfieldset01">NEXT</button>
+                            </div><!-- /.d-flex -->
+
+                        </fieldset><!-- /fieldset -->
+                    </div><!-- /.content -->
+                    <!-- .content -->
+                    <div id="test-l-2" class="content dstepper-none fade">
+                        <div class="custom-control custom-control-inline custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" name="SameAsConv" id="sameAsCon"> <label class="custom-control-label" for="sameAsCon"> Tick if the main conveyancer details are the same as the contact person </label>
+                        </div>
+                        <!-- fieldset -->
+                        <fieldset>
+                            <legend></legend> <!-- .row -->
+                            <div class="row">
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <!-- .form-group -->
+                                    <div class="form-group">
+                                        <label for="selectSubOfP"><font color="red">*</font> Title</label> <!-- .input-group -->
+                                        <select class="custom-select thisparsley-validate" name="ConUserTitle" id="ConUserTitle" data-parsley-group="fieldset02" required="">
+                                            <option value=""> Select Title </option>
+                                            <option value="DR">Dr</option>
+                                            <option value="MISS">Miss</option>
+                                            <option value="MR">Mr</option>
+                                            <option value="MRS">Mrs</option>
+                                            <option value="MS">Ms</option>
+                                            <option value="PROF">Prof.</option>
+                                        </select>
+                                    </div><!-- /.form-group -->
+                                </div><!-- /grid column -->
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="conFirst"><font color="red">*</font> First Name</label> <!-- .input-group -->
+                                        <div class="input-group">
+                                            <label class="input-group-prepend" for="conFirst"><span class="input-group-text"><span class="fa fa-user"></span></span></label> <input type="text" class="form-control thisparsley-validate" id="conFirst" data-parsley-pattern="^[a-zA-Z ]+$" placeholder="First Name" data-parsley-group="fieldset02" required="">
+                                        </div><!-- /.input-group -->
+                                    </div>
+                                </div><!-- /grid column -->
+                            </div><!-- /grid row -->
+                            <br />
+                            <div class="row">
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <!-- .form-group -->
+                                    <div class="form-group">
+                                        <label for="conLast"><font color="red">*</font> Last Name</label> <!-- .input-group -->
+                                        <div class="input-group">
+                                            <label class="input-group-prepend" for="conLast"><span class="input-group-text"><span class="fa fa-user"></span></span></label> <input type="text" name="conLast" class="form-control" id="conLast" placeholder="Last Name" data-parsley-pattern="^[a-zA-Z ]+$" onkeyup="this.value = this.value.replace(/[^a-z\s]/gi, '')" data-parsley-group="fieldset02" required="">
+                                        </div><!-- /.input-group -->
+                                    </div><!-- /.form-group -->
+                                </div><!-- /grid column -->
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="MpIDnoTxt"><font color="red">*</font> ID No</label> <!-- .input-group -->
+                                        <div class="input-group">
+                                            <label class="input-group-prepend" for="MpIDnoTxt"><span class="input-group-text"><span class="fa fa-user"></span></span></label> <input type="text" class="form-control" id="MpIDnoTxt" placeholder="ID Number" data-parsley-maxlength="13" data-parsley-minlength="13" maxlength="13" data-parsley-type="digits" onkeyup="this.value = this.value.replace(/[^0-9]/, '')" data-parsley-group="fieldset02" required="">
+                                        </div><!-- /.input-group -->
+                                    </div>
+                                </div><!-- /grid column -->
+                            </div><!-- /grid row -->
+                            <br />
+                            <div class="row">
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <!-- .form-group -->
+                                    <div class="form-group">
+                                        <label for="MpCelnoTxt"><font color="red">*</font> Cellphone Number</label> <!-- .input-group -->
+                                        <div class="input-group">
+                                            <label class="input-group-prepend" for="MpCelnoTxt"><span class="input-group-text"><span class="fa fa-user"></span></span></label> <input type="text" name="MpCelnoTxt" class="form-control" id="MpCelnoTxt" placeholder="Cellphone Number" data-parsley-type="digits" onkeyup="this.value = this.value.replace(/[^0-9]/, '')"  data-parsley-maxlength="10" data-parsley-minlength="10" maxlength="10" data-parsley-group="fieldset02" required="">
+                                        </div><!-- /.input-group -->
+                                    </div><!-- /.form-group -->
+                                </div><!-- /grid column -->
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="MpWorknoTxt"><font color="red">*</font> Work No</label> <!-- .input-group -->
+                                        <div class="input-group">
+                                            <label class="input-group-prepend" for="MpWorknoTxt"><span class="input-group-text"><span class="fa fa-user"></span></span></label> <input type="text" class="form-control" id="MpWorknoTxt" placeholder="Work No" maxlength="10" data-parsley-maxlength="10" data-parsley-minlength="10" data-parsley-type="digits" onkeyup="this.value = this.value.replace(/[^0-9]/, '')" data-parsley-group="fieldset02" required="">
+                                        </div><!-- /.input-group -->
+                                    </div>
+                                </div><!-- /grid column -->
+                            </div><!-- /grid row -->
+                            <br />
+                            <div class="row">
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <!-- .form-group -->
+                                    <div class="form-group">
+                                        <label for="MpEmailTxt"><font color="red">*</font> Email Address</label> <!-- .input-group -->
+                                        <div class="input-group">
+                                            <label class="input-group-prepend" for="MpEmailTxt"><span class="input-group-text"><span class="fa fa-user"></span></span></label> <input type="text" name="MpEmailTxt" class="form-control" id="MpEmailTxt" placeholder="Email Address" onkeyup="ValidateEmail(this)" data-parsley-type="email" data-parsley-group="fieldset02" required="">
+                                        </div><!-- /.input-group -->
+                                    </div><!-- /.form-group -->
+                                </div><!-- /grid column -->
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="MpEmailTxt2"><font color="red">*</font> Confirm Email Address</label> <!-- .input-group -->
+                                        <div class="input-group">
+                                            <label class="input-group-prepend" for="MpEmailTxt2"><span class="input-group-text"><span class="fa fa-user"></span></span></label> <input type="text" class="form-control" id="MpEmailTxt2" placeholder="Confirm Email Address" onkeyup="ValidateEmail(this)" oncopy="return false" data-parsley-type="email" data-parsley-equalto="#MpEmailTxt" data-parsley-trigger="keyup" onpaste="return false" data-parsley-group="fieldset02" required="">
+                                        </div><!-- /.input-group -->
+                                    </div>
+                                </div><!-- /grid column -->
+                            </div><!-- /grid row -->
+                            <br />
+                            <div class="row">
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                </div><!-- /grid column -->
+                                <!-- grid column -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="MpFccTxt"><font color="red">*</font> Conveyancer FFC No</label> <!-- .input-group -->
+                                        <div class="input-group">
+                                            <label class="input-group-prepend" for="MpFccTxt"><span class="input-group-text"><span class="fa fa-user"></span></span></label> <input type="text" class="form-control" id="MpFccTxt" name="MpFccTxt" placeholder="10101" style="text-transform:uppercase" maxlength="5" data-parsley-type="digits" data-parsley-group="fieldset02" required=""  data-parsley-maxlength="5" data-parsley-minlength="5" onkeyup="this.value = this.value.replace(/[^0-9]/, '')">
+                                        </div><!-- /.input-group -->
+                                    </div>
+                                </div><!-- /grid column -->
+                            </div><!-- /grid row -->
+                            <hr />
+                            <div class="row" id="uploadFeatures">
+                                <div class="col-sm-5">
+                                    <div class="custom-file">
+                                        <input class="custom-file-input" id="sortpicture" type="file" name="sortpic" />
+                                        <label class="custom-file-label" for="sortpicture"> Select file</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <span></span>
+                                </div>
+                                <div class="col-sm-5">
+                                    <button type="button" class="btn btn-sm btn-success" id="uploadBOATT">Upload</button>
+                                </div>
+                            </div>
+                            <p />
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <table id="fileTable" class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>Document</th>
+                                                <th>View</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+
+                                </div>
+                            </div><!-- /grid row -->
+                            <!-- .form-group -->
+                            <div class="custom-control custom-control-inline custom-checkbox">
+                                <center><input type="checkbox" name="Pre-Paid4" data-validate="fieldset02" class="custom-control-input" id="Pre-Paid4"> <label class="custom-control-label" for="Pre-Paid4"> Tick to Acknowledge that The Conveyancer(s) will be responsible for maintaining all User Accounts. </label></center>
+                            </div>
+                            <p />
+                            <div class="d-flex">
+                                <button id="b1" type="button" data-validate="fieldset02" class="prev btn btn-default"></button>
+                                <button type="button" id="prevFirst" class="prev btn btn-secondary">Previous</button> <button type="button" id="sinToReg" class="next btn btn-primary ml-auto" data-validate="fieldset02">Sign Up</button>
+                            </div>
+                        </fieldset><!-- /fieldset -->
+                    </div><!-- /.content -->
+                    <!-- .content -->
+                </form><!-- /form -->
+            </div><!-- /.card-body -->
+        </div><!-- /.card -->
+    </div><!-- /.bs-stepper -->
+    @*</center>*@
+    <div class="col-sm">
+    </div>
+</div>
+
+<div id="addressModal" class="modal" tabindex="-1" role="dialog" style=" opacity: 1;width: 50%;margin-left: 25%;">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title headCol"><center>Address Search</center></h5>
+            </div><!-- /.modal-header -->
+            <div class="modal-body">
+                <div id="textarea" class="section">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <table id="addressTable" class="table table-sm mb-0 table-striped table-bordered dt-responsive nowrap display" style="width:100%">
+                                <thead>
+                                    <tr>
+                                        <th>Suburb/Postal Area</th>
+                                        <th>City</th>
+                                        <th>Postal Code</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div><!-- /.col- -->
+                    </div><!-- /.row -->
+                </div><!-- /.modal-body -->
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="closeDelete" data-dismiss="modal">Close</button>
+                </div><!-- /.modal-footer -->
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+</div><!-- /.col- -->
+<script src="~/assets/jquery.min.js"></script>
+<!--Crypto-->
+<script src="~/assets/crypto-js.js"></script>
+<script src="~/ImportedContents/crypto-js-develop/src/aes.js"></script>
+<script src="~/assets/HoldOn.min.js"></script>
+<script src="~/assets/javascript/RCSEncrytIndex.js"></script>
+<script src="~/assets/sweet.js"></script>
+
+<script src="~/assets/javascript\pages\dataTables.bootstrap.js"></script>
+<script src="~/assets/javascript\pages\datatables-demo.js"></script>
+
+<script>
+    var arrPA = [];
+    var arrSUB = [];
+    function myFunction() {
+        return false;
+    }
+    $(document).ready(function () {
+        $("#sinToReg").hide();
+
+        $(document).on("click", ".checkfieldset01", function () {
+
+            var icityTown = $("#selectSubOfP option:selected").text();
+            var iPostalArea = $("#selectCityOfP option:selected").text();
+            var ipostalCodeN = $('#PostCodeOfP').val();
+
+            //|| icityTown.length < 2
+            //
+
+            if ($("#lawName").val().length < 1 || $("#MainOrHead").val().length < 2 || $("#MainCellNo").val().length < 10 || $("#MainWork").val().length < 10 || $("#MainEmail").val().length < 2 || $("#AddOfP1").val().length < 2 || $("#AddOfP1").val().length < 2 || iPostalArea.length < 2 || ipostalCodeN.length < 2) {
+                document.getElementById("prevFirst").click();
+                swal({
+                    title: "Form Incomplete.",
+                    text: "Please fill all required fields.",
+                    icon: "error",
+                    dangerMode: false,
+                });
+            }
+
+            //return false;
+
+        });
+
+        //checkfieldset01
+        $(document).on("click", "#Pre-Paid4", function () {
+
+            if (!$('#stepper-form').parsley().validate("fieldset02")) {
+                return false;
+            }
+
+            $("#testl2")[0].click();
+            document.getElementById("testl2").click();
+            //$('.thisparsley-validate').parsley();
+        });
+
+        $("#Pre-Paid4").change(function () {
+
+            if ($(this).is(":checked")) {
+                $("#testl2").click();
+                var iConUserTitle = $("#ConUserTitle option:selected").text();
+
+                if (iConUserTitle == ' Select Title ' || $("#conFirst").val().length < 2 || $("#conLast").val().length < 2 || $("#MpIDnoTxt").val().length != 13 || $("#MpCelnoTxt").val().length < 10 || $("#MpWorknoTxt").val().length < 10 || $("#MpEmailTxt").val().length < 2 || $("#MpEmailTxt2").val().length < 2 || $("#MpFccTxt").val().length !=5) {
+                    $("#sinToReg").hide();
+                    $('#Pre-Paid4').prop('checked', false);
+                    document.getElementById("testl2").click();
+
+                    swal({
+                        title: "Form Incomplete.",
+                        text: "Please fill all Fields and then agree to the Terms to continue.",
+                        icon: "error",
+                        dangerMode: false,
+                    });
+
+                } else {
+                    $("#testl2")[0].click();
+                    document.getElementById("testl2").click();
+                    var span = document.createElement("span");
+                    span.innerHTML = '<hr><i>The Municipality has the right to hold the Conveyancer responsible for ensuring the accuracy and integrity of information furnished either by him/her or by any para conveyancer nominated by him/her to access RCS.<br><br>Where prima facie evidence exists that the Conveyancer or any nominated para conveyancer has engaged directly or indirectly in any of illegal, dishonest or fraudulent activity in relation to the revenue clearance process, the CFO reserves the right, in his sole discretion, subject to 5 days written notice, to terminate continued access to RCS. Such decision shall remain in force until overturned in terms of the statutory appeal process contemplated in Section 62 of Act No 32 of 2000, or by order of a court of law.<br><br> The Municipality shall have the right to immediately terminate right of access to RCS by the conveyancer and his/her nominated para conveyancers should the Conveyancer cease to hold a fidelity fund certificate in terms of Act No 28 of 2014. </i><br><hr><h5 style="font-color:red;"><b>Do you agree to these terms?</b></h5>';
+                    swal({
+                        title: "Terms and Conditions",
+                        content: span,
+                        icon: "warning",
+                        buttons: true,
+                        buttons: ['I Disagree', 'I Agree'],
+                        closeOnClickOutside: false,
+                        closeOnEsc: false,
+                    }).then((willDelete) => {
+                        if (willDelete) {
+                            $("#sinToReg").show();
+                        } else {
+                            $('#Pre-Paid4').prop('checked', false);
+                            $("#sinToReg").hide();
+                        }
+                    });
+
+
+                }
+            } else {
+                $("#sinToReg").hide();
+            }
+        });
+
+        $("#uploadFeatures").hide();
+        $("#fileTable").hide();
+
+        $('#MpFccTxt').bind("cut copy paste", function (e) {
+            e.preventDefault();
+        });
+
+        $("#address-rest").hide();
+        $("#complexBuilding").hide();
+
+        /*
+        //============PULL ADDRESS INFORMATION===========
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+        $.ajax({
+            url: "/Attorneys/GetAllAddresses",
+            type: "post",
+            dataType: "json",
+            contentType: "application/json",
+            success: function (data) {
+                HoldOn.close();
+
+                //(data.length);
+
+
+                if (data.length > 0) {
+                    for (var j = 0; j < data.length; j++) {
+                        $("#selectCityOfP").append("<option  value='" + data[j].id + "'>" + data[j].POSTAL_AREA + " </option> ");
+                    }
+                }
+
+            },
+            error: function (errodata) {
+                HoldOn.close();
+                console.log(errodata);
+                //$('#ManageUserEditModal').modal('show');
+            }
+        });
+        //selectCityOfP
+        //===============================================
+        */
+        /*
+        let dropdown = $('#selectCityOfP');
+
+        dropdown.empty();
+
+        dropdown.append('<option selected="true" disabled>Select Suburb/Postal Area:</option>');
+        dropdown.prop('selectedIndex', 0);
+
+        const url = 'dataAddress.json';
+
+        // Populate dropdown with list of provinces
+        $.getJSON(url, function (data) {
+
+            $.each(data, function (key, entry) {
+                dropdown.append($('<option></option>').attr('value', entry.POSTAL_AREA).text(entry.POSTAL_AREA));
+            })
+        });
+        */
+
+        $(document).on("click", ".selectedData", function () {
+            var id = $(this).attr('id');
+            var arr = id.split(',');
+            $('#addressModal').modal('hide');
+           // alert(id);
+            let dropdown = $('#selectCityOfP');
+            dropdown.empty();
+            dropdown.append('<option selected="true" disabled value="' + arr[1] + '">' + arr[1] +'</option>');
+            dropdown.prop('selectedIndex', 0);
+
+            $('#selectCityOfP').removeAttr('required');
+            $('#selectCityOfP').removeClass('parsley-error');
+            $('#selectCityOfP').removeAttr('data-parsley-required-message');
+            //"data-parsley-errors-messages-disabled"
+            //let dropdown1 = $('#selectSubOfP');
+            //dropdown1.empty();
+            //dropdown1.append('<option selected="true" disabled value="' + arr[2] + '">' + arr[2] + '</option>');
+            //dropdown1.prop('selectedIndex', 0);
+
+            $('#selectSubOfP').val(arr[2]);
+
+            $('#PostCodeOfP').val(arr[0]);
+            $("#address-rest").show();
+        });
+
+        $.getJSON("/assets/dataAddress.json", function (obj) {
+            var dataSet = new Array;
+            if (!('error' in obj)) {
+                $.each(obj, function (index, value) {
+                    var tempArray = new Array;
+                    for (var o in value) {
+                        tempArray.push(value[o]);
+                    }
+                    dataSet.push(tempArray);
+                });
+                $('#addressTable').DataTable({
+                    data: dataSet,
+                    // paging: false,
+                    // searching: false,
+                    columns: [
+                        { title: "POSTAL_CODE" },
+                        { title: "POSTAL_AREA" },
+                        { title: "CITY" },
+                        {
+                            "data": "id",
+                            "bSearchable": false,
+                            "bSortable": false,
+                            "mRender": function (data, type, row) {
+                                // var idx = row.POSTAL_CODE + ";" + row.POSTAL_AREA + ";" + row.CITY;
+                                return '<button type="button" id="' + row + '" class="btn btn-primary btn-xs selectedData">Select</button>';
+                            }
+                        }
+                    ]
+                });
+
+            }
+            else {
+                alert(obj.error);
+            }
+        });
+
+        $("#selectCityOfP").click(function () {
+
+            $('#addressModal').modal('show');
+
+        });
+
+
+        $("input:radio[name=buldingTog]").click(function () {
+            var val = $('input:radio[name=buldingTog]:checked').val();
+            if (val == "radiof8") {
+                $("#complexBuilding").show();
+                //floorAdd
+                $('#floorAdd').attr('required', 'true');
+                $('#floorAdd').attr('data-parsley-group', 'fieldset01');
+                $('#buildName').attr('required', 'true');
+                $('#buildName').attr('data-parsley-group', 'fieldset01');
+            } else {
+                $("#complexBuilding").hide();
+                $('#floorAdd').attr('required', 'false');
+                $("#floorAdd").removeAttr("data-parsley-group");
+                $('#buildName').attr('required', 'false');
+                $("#buildName").removeAttr("data-parsley-group");
+            }
+        });
+
+        $("input:checkbox[name=SameAsConv]").click(function () {
+            var val = $('input:checkbox[name=SameAsConv]:checked').val();
+            if (val) {
+                var strF = $("#MainOrHead").val();
+                var strL = $("#MainOrHeadLastName").val();
+                //var rest = str.substring(0, str.lastIndexOf(" ") + 1);
+                //var last = str.substring(str.lastIndexOf(" ") + 1, str.length);
+
+
+                $("#conFirst").val(strF);
+                $("#conLast").val(strL);
+
+                $("#MpCelnoTxt").val($("#MainCellNo").val());
+                $("#MpWorknoTxt").val($("#MainWork").val());
+                $("#MpEmailTxt").val($("#MainEmail").val());
+            } else {
+                $("#conFirst").val("");
+                $("#conLast").val("");
+                $("#MpCelnoTxt").val("");
+                $("#MpWorknoTxt").val("");
+                $("#MpEmailTxt").val("");
+            }
+        });
+
+  $(document).on("click", "#sinToReg", function (){
+
+
+
+    //MpEmailTxt
+    //MpEmailTxt2
+
+      if ($("#MpEmailTxt").val() != $("#MpEmailTxt2").val()) {
+          swal({
+              title: "Email Address Mismatch.",
+              text: "Email addresses you have entered don't match",
+              icon: "error",
+              dangerMode: false,
+          });
+          return false;
+      }
+
+    HoldOn.open({
+        message: 'Loading..Please Wait',
+        textColor: "white"
+    });
+
+
+
+	var law_Firm_NameZ = $('#lawName').val();
+	var contactPersonD = $('#MainOrHead').val();
+	var contactPersonCell = $('#MainCellNo').val();
+	var contactPersonWork = $('#MainWork').val();
+	var contactPersonEmail = $('#MainEmail').val();
+
+
+	var PhysicalAddressStreetAdd = $('#AddOfP1').val();
+    var cityTown = $("#selectSubOfP").val();
+    var PostalArea = $("#selectCityOfP option:selected").text();
+	var postalCodeN = $('#PostCodeOfP').val();
+	var PhysicalAddressBuilding = $('#buildName').val();
+	var PhysicalAddressfloor = $('#floorAdd').val();
+	var phycial_Adress = 0;
+
+	if(PhysicalAddressBuilding.length > 0 && PhysicalAddressfloor.length > 0)
+	{
+        phycial_Adress = PhysicalAddressStreetAdd+","+cityTown+","+PostalArea+","+postalCodeN+","+PhysicalAddressBuilding+","+PhysicalAddressfloor;
+	}
+	else if (PhysicalAddressBuilding.length == 0 && PhysicalAddressfloor.length == 0){
+	    phycial_Adress = PhysicalAddressStreetAdd+","+cityTown+","+PostalArea+","+postalCodeN;
+	}
+	else{
+	phycial_Adress = "NULL";
+	}
+
+
+	var law_Firm_Name = encodeURI(law_Firm_NameZ);
+      var titleS = $("#ConUserTitle option:selected").text();// $('#titleData').val();
+
+
+    var Status = "active"
+    var url = window.location.href.split("=");
+    var subAct12 = "Nothing";
+	var encryptData = url[1];
+	var encryptValue = encodeURI(encryptData);
+
+      $("#sinToReg").hide();
+    var text = "sub_Email=" + $("#MpEmailTxt").val();
+
+    $.ajax({
+        type: "GET",
+        contentType: "application/json; charset=utf-8",
+        url: "@Url.Action("VerifyMyEmail", "Attorneys")",
+        data: "q=" + $("#MpEmailTxt").val(),
+        success: function (data) {
+            debugger;
+            HoldOn.close();
+            if (data == 1) {
+                $("#sinToReg").show();
+                swal("Email is already in use")
+            } else {
+    var secret = "René Über";
+    var encrypted = CryptoJS.AES.encrypt(text, secret);
+    encrypted = encrypted.toString();
+    var encoded = escape(encrypted);
+    var D = encoded.replace("%3D", "=");
+    var G = D.split('=')[0]
+	var Ecrypt = encodeURI(G);
+
+        var settings = {
+          'cache': false,
+          'dataType': "jsonp",
+          "async": true,
+          "crossDomain": true,
+          "url": "@Url.Action("genericServ", "Attorneys")",
+          "data": "q=" + RCSEncryt("/userExsitsVerification?u=" + Ecrypt),
+          "method": "GET",
+          "headers": {
+              "accept": "application/json",
+              "Access-Control-Allow-Origin":"*"
+          }
+      }
+
+      $.ajax(settings).done(function (response) {
+
+	    var mainStatus = response['allData']['statusOfPerson'].Status;
+        var FirstNameMp = $("#conFirst").val();
+        var LastNameMp = $("#conLast").val();
+	  if(mainStatus == "User Not Entered")
+	  {
+	    if(law_Firm_Name.length > 2 && $("#conFirst").val().length >= 2&& $("#conLast").val().length >= 2&& $("#MpIDnoTxt").val().length >= 2&& $("#MpFccTxt").val().length >= 2&& $("#MpEmailTxt").val().length >= 2&& $("#MpCelnoTxt").val().length >= 2 && phycial_Adress.length >= 2 && contactPersonD.length >= 2 && contactPersonCell.length >= 2 && contactPersonWork.length >= 2 && contactPersonEmail.length >= 2)
+	  {
+	    $("#sinToReg").hide();
+
+	      $.ajax({
+          type:'GET',
+          url: "@Url.Action("RegisterCompany", "AttorneyServices")",
+	      async:true,
+          dataType : 'jsonp',
+	      contentType:"application/json; charset=utf-8",
+          crossDomain:true,
+              data: "q=" + RCSEncryt("law_Firm_Name=" + encodeURIComponent(law_Firm_Name) + '&contactPerson=' + contactPersonD + '&cell_no=' + contactPersonCell + '&work_no=' + contactPersonWork + '&email_no=' + contactPersonEmail + '&Physical_address=' + phycial_Adress + '&Status=' + Status),
+         success: function (data, status, xhr) {
+           var glacier = data;
+           var idOfCompany = glacier.code;
+           var dayya = "Conveyancer";
+           var subAct1 = 'active';
+           var lawF = "0";
+    if(law_Firm_Name.length > 2 && $("#conFirst").val().length >= 2&& $("#conLast").val().length >= 2&& $("#MpIDnoTxt").val().length >= 2&& $("#MpFccTxt").val().length >= 2&& $("#MpEmailTxt").val().length >= 2&& $("#MpCelnoTxt").val().length >= 2 )
+  {
+
+        var text1 = "sub_Last=" + $("#conLast").val() + "&sub_First=" + $("#conFirst").val() + "&Sub_IdNum=" + $("#MpIDnoTxt").val() + "&sub_Fcc=" + $("#MpFccTxt").val() + "&sub_CellNum=" + $("#MpCelnoTxt").val() + "&sub_WorkNum=" + $("#MpWorknoTxt").val() + "&sub_Email=" + $("#MpEmailTxt").val() + "&sub_Role=" + dayya + "&sub_firmOwner=" + idOfCompany + '&sub_Status=' + subAct1 + '&sub_Pass=' + subAct12 + '&lawCheck=' + lawF + '&sub_title=' + titleS + '&FFC_ValidedOrNot=' + $("#GoToFirmChangeOrNot").val() +'&sub_PractNum=1';
+        var secret1 = "René Über";
+        var encrypted1 = CryptoJS.AES.encrypt(text1, secret1);
+        encrypted1 = encrypted1.toString();
+        var encoded1 = escape(encrypted1);
+        var D1 = encoded1.replace("%3D", "=");
+        var G1 = D1.split('=')[0]
+	    var Ecrypt1 = encodeURI(G1);
+
+       var settings33 = {
+              'cache': false,
+              'dataType': "jsonp",
+              "async": true,
+              "crossDomain": true,
+              "url": "@Url.Action("genericServ", "Attorneys")",
+              "data": "q=" + RCSEncryt("/regCon?u=" + Ecrypt1),
+              "method": "GET",
+              "headers": {
+                  "accept": "application/json",
+                  "Access-Control-Allow-Origin":"*"
+              }
+          }
+
+        $.ajax(settings33).done(function (response33) {
+            HoldOn.close();
+            if (response33["SetInfo"].AwatingInsert == 1 || response33["SetInfo"].EservicesOn == 1) {
+                //	$('#dfaultModalLoad').modal('hide');
+                swal("Your message has been successfully sent. Please log into your email to verify your email address.", {
+                    icon: "success",
+                }).then(function () {
+                    location.replace("/");
+
+                });
+
+            }
+            else {
+                swal("An error Has Ocurred ", {
+                    icon: "error",
+                }).then(function () {
+                    location.replace("/");
+                    //$('#dfaultModalLoad').modal('hide');
+
+                });
+
+                }
+        });
+
+ }
+  else{
+        swal("Please fill all Fields and then agree to the Terms to continue.", {
+            icon: "error",
+        });
+
+  }
+   }});
+   } else{
+
+            swal({
+                title: "Form Incomplete.",
+                text: "Please fill all Fields and then agree to the Terms to continue.",
+                icon: "error",
+                dangerMode: false,
+            });
+
+
+
+ }
+	  }
+
+	  else{
+          $('#dfaultModalLoad').modal('hide');
+          HoldOn.close();
+	  swal("user: "+FirstNameMp+" "+LastNameMp +" cannot be added "+"user already exists with Email of " + $("#MpEmailTxt").val(), {
+      icon: "warning",
+    });
+
+	   $("#sinToReg").show();
+	  }
+
+	})
+            }
+
+        },
+        error: function (data) {
+            HoldOn.close();
+                swal("Service Unavailable, Please try again later!")
+
+        }
+    });
+});
+
+
+
+var CityOfPPA="";
+
+$('#selectCityOfP').on('change', function() {
+    //$('#CityOfP').val($("#selectCityOfP option:selected").text());
+
+    $("#address-rest").show();
+
+    //alert($("#selectCityOfP option:selected").text());
+
+    //CityOfPPA = $("#selectCityOfP option:selected").text();
+  $('#selectSubOfP')
+    .find('option')
+    .remove()
+    .end().append('<option value="Select City/Town:">Select City/Town:</option>').val('Select City/Town:');
+
+
+    HoldOn.open({
+        message: 'Loading..Please Wait',
+        textColor: "white"
+    });
+
+     var settingsSubOfPPA = {
+          'cache': false,
+          'dataType': "jsonp",
+          "async": true,
+          "crossDomain": true,
+          "url": "@Url.Action("IRCAMAPIAdministratorIRCAM", "Attorneys")",
+         "data": "q=" + RCSEncryt("/IRCAMAPI/MasterdataAPIs/PostalSuburbs/FilterSearch.php?CITY=&POSTAL_AREA=" + $("#selectCityOfP option:selected").text()),
+
+          "method": "GET",
+          "headers": {
+              "accept": "application/json",
+              "Access-Control-Allow-Origin":"*"
+
+          }
+
+      }
+    $.ajax(settingsSubOfPPA).done(function (response) {
+
+
+        var array = [];
+        if (response['AddressData'].length != null) {
+
+            console.log(response['AddressData'][0].CITY);
+
+            for (var J = 0; J < response['AddressData'].length; J++) {
+
+                    $('#selectSubOfP').append("<option class='" + response['AddressData'][J].CITY + "' value='" + response['AddressData'][J].CITY + "'>" + response['AddressData'][J].CITY + "</option>");
+
+            }
+            HoldOn.close();
+        } else {
+            HoldOn.close();
+                alert("error");
+            }
+           // $('#selectSubOfPdiv').show();
+           // $('#PostCodeOfPdiv').show();
+           // $('#dfaultModalLoad').modal('hide');
+        });
+
+
+});
+
+//get Postal Code
+$('#selectSubOfP').on('change', function() {
+  $('#subOfP').val( this.value );
+    var SubOfPPAC = $("#selectSubOfP option:selected").text();
+          $('#PostCodeOfP').val('');
+    HoldOn.open({
+        message: 'Loading..Please Wait',
+        textColor: "white"
+    });
+
+     var settingsSubOfPPAC = {
+          'cache': false,
+          'dataType': "jsonp",
+          "async": true,
+          "crossDomain": true,
+          "url": "@Url.Action("IRCAMAPIAdministratorIRCAM", "Attorneys")",
+         //"data": "q=" + RCSEncryt("/IRCAMAPI/MasterdataAPIs/PostalSuburbs/FilterSearch.php?CITY=" + CityOfPPA + "&POSTAL_AREA=" + SubOfPPAC),
+         "data": "q=" + RCSEncryt("/IRCAMAPI/MasterdataAPIs/PostalSuburbs/FilterSearch.php?CITY=" + SubOfPPAC + "&POSTAL_AREA=" + $("#selectCityOfP option:selected").text()),
+          "method": "GET",
+          "headers": {
+              "accept": "application/json",
+              "Access-Control-Allow-Origin":"*"
+          }
+
+      }
+ $.ajax(settingsSubOfPPAC).done(function (response) {
+
+     HoldOn.close();
+ if (response['AddressData'].length != null){
+
+	  if(response['AddressData'][0].POSTAL_AREA!=null)
+	  {
+
+	  $('#PostCodeOfP').val(response['AddressData'][0].POSTAL_CODE);
+	  }
+	  else if (response['AddressData'].length == 0){
+	  alert("error");
+	  //location.reload();
+	  }}
+
+	  })
+
+
+});
+
+$("#MpFccTxt").focusout(function(){
+    var noSpecial = $("#MpFccTxt").val();
+    debugger;
+    //========
+
+
+    if (noSpecial.length != 5) {
+        return;
+    }
+
+     var obj = {
+         "ffc": escape(noSpecial)
+    };
+
+
+var settings = {
+          'cache': false,
+          'dataType': "jsonp",
+          "async": true,
+          "crossDomain": true,
+          "url": "@Url.Action("CheckFFC", "Attorneys")",
+          "data": obj,
+          "method": "GET",
+          "headers": {
+              "accept": "application/json",
+              "Access-Control-Allow-Origin":"*"
+          }
+      }
+    $.ajax(settings).done(function (response) {
+        console.log(response.response);
+        if (response.response == 1) {
+            swal("FFC number already in use!", {
+                icon: "warning",
+            });
+
+        } else {
+            var settings = {
+                'cache': false,
+                'dataType': "jsonp",
+                "async": true,
+                "crossDomain": true,
+                "url": "@Url.Action("checkAttoneryFFCNumber", "AttorneyServices")",
+                "data": "q=" + RCSEncryt(noSpecial),
+                "method": "GET",
+                "headers": {
+                    "accept": "application/json",
+                    "Access-Control-Allow-Origin": "*"
+                }
+            }
+
+
+            $.ajax(settings).done(function (response) {
+                if ($("#MpFccTxt").val().length >= 4) {
+                    if (response["FfcCheck"].Status == 1) {
+
+                        $("#GoToFirmChangeOrNot").val(1);
+                        $("#uploadFeatures").hide();
+                        $("#Pre-Paid4").prop("checked", false);
+                        $("#Pre-Paid4").prop("disabled", false);
+                    }
+
+                    else if (response["FfcCheck"].Status == 0) {
+
+                        $("#GoToFirmChangeOrNot").val(0);
+                        swal("FFC Number: " + $("#MpFccTxt").val() + "  is not registered as a Conveyancer in Kwa- Zulu Natal . \n" + "\n If you are a registered KwaZulu-Natal Conveyancer , your FFC number entered maybe incorrect.  Please re-capture. \n \n If the problem persist , then please upload your Fidelity Fund Certificate for verification.  \n" + "\n If you are a Conveyancer outside of Kwa Zulu Natal please upload your Fidelity Fund Certificate for verification \n Once this has been approved , an email will be sent to the address provided, advising on the status of your application.", {
+                            icon: "warning",
+
+                        })
+
+                        $("#Pre-Paid4").prop("checked", false);
+                        $("#Pre-Paid4").prop("disabled", true);
+                        $("#uploadFeatures").show();
+
+                    }
+                }
+                else {
+                }
+            })
+
+
+        }
+
+    });
+
+
+});
+
+
+//===========================START==============================//
+$('#uploadBOATT').on('click', function () {
+    var optVal = $('#MpIDnoTxt').val();
+            if (!optVal) {
+                swal("Please enter ID Number before uploading your Fidelity Fund Certificate for verification.");
+                return false;
+            }
+
+        var file_data = $('#sortpicture').prop('files')[0];
+
+        if (!file_data) {
+            swal("Please select a file!");
+            return;
+        }
+
+        HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+
+
+    var form_data = new FormData();
+    form_data.append('files', file_data);
+
+    
+
+    
+
+    var ref = optVal;
+	$.ajax({
+        url: '@Url.Action("AddFile", "Attorneys")?folderName=' + ref + '&UploaderName=' + escape("ID_doc"),
+        dataType: 'text',
+        cache: false,
+        contentType: false,
+        processData: false,
+        data: form_data,
+        type: 'post',
+        success: function (php_script_response) {
+            HoldOn.close();
+            console.log("============HERE=========");
+
+            var jsonData = JSON.parse(JSON.parse(php_script_response));
+            console.log(jsonData);
+
+            console.log("==========AFTER PARSE========");
+
+
+            if (php_script_response) {
+
+                console.log(jsonData);
+                var url = jsonData["destinationURL"];
+                var filename = jsonData["UpladDetails"]["UploadResult"]["name"];
+                console.log(filename);
+                console.log(url);
+			var res = url.split("=");
+             //new
+			var row = $("<tr id='rowtr"+res[1]+"' />") //new
+			$("#fileTable").append(row);
+                row.append($("<td>" + jsonData["UpladDetails"]["UploadResult"]["name"] + "</td>"));
+                row.append($('<td><a href="' + jsonData["destinationURL"]+'"  class="btn btn-sm btn-primary" target="_blank">View</a></td>'));
+                row.append($('<td><button id="' + jsonData["UpladDetails"]["UploadResult"]["object_ID"]+'" type="button" class="btn btn-sm waves-effect btn-danger deleteFile"><font color="white">Delete</font></button></td>')); //new
+
+                $('#dfaultModalLoad').hide();
+                $("#Pre-Paid4").prop("checked", false);
+                $("#Pre-Paid4").prop("disabled", false);
+			}
+			else{
+			swal("Please select a file!") //new
+			}
+        },error: function(php_script_response){
+		console.log(php_script_response);
+            if (php_script_response) {
+                alert(JSON.stringify(php_script_response));
+                var jsonData = JSON.parse(JSON.parse(php_script_response));
+
+                var row = $("<tr />")
+                $("#fileTable").append(row);
+                row.append($("<td>" + jsonData["UpladDetails"]["UploadResult"]["name"] + "</td>"));
+                row.append($('<td><a href="' + jsonData["destinationURL"]+'" class="btn btn-sm theme waves-effect waves-theme" target="_blank">View</a></td>'));
+			$('#dfaultModalLoad').hide();
+			}
+        }
+
+	 });
+	 $("#fileTable").show();
+     clearFileInput("sortpicture");
+});
+
+$(document).on("click",".deleteFile",function() {
+    var id = $(this).attr('id');
+    var restox = id.split("objectID=");
+
+    swal({
+        title: "Are you sure?",
+        text: "This document will be deleted",
+        icon: "warning",
+        buttons: true,
+        buttons: ['NO', 'YES'],
+        dangerMode: true,
+    }).then((result) => {
+        if (result) {
+            HoldOn.open({
+                message: 'Loading..Please Wait',
+                textColor: "white"
+            });
+             $.ajax({
+                url: "@Url.Action("RemoveDocs", "AttorneyServices")",
+                data: "q=" + RCSEncryt(id),
+                type: 'GET',
+                dataType: 'json',
+                success: function (res) {
+                    debugger;
+                    HoldOn.close();
+                    if (res = 200) {
+                        $('#rowtr' + restox[0] + '').remove();
+                    }
+                    else if (res = "Error") {
+                        swal("Something Went Wrong")
+
+                    }
+
+                }
+            });
+        }
+    });
+});
+//===========================END==============================//
+
+});
+    function blockSpecialChar(e) {
+        var k;
+        document.all ? k = e.keyCode : k = e.which;
+        return ((k > 64 && k < 91) || (k > 96 && k < 123) || k == 8 || k == 32 || (k >= 48 && k <= 57));
+    }
+
+    function ValidateEmail(inputText) {
+
+        //	$("#Pre-Paid4").removeClass("filled");
+
+        var intext = inputText.id;
+        var errtext = inputText.id + "-error";
+        //alert(errtext);
+        var mailformat = /^\w+([\.-]?\w+)*@@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+        if (inputText.value.match(mailformat)) {
+            //document.getElementById(intext).focus();
+
+            //document.getElementById(errtext).style.display = 'none';
+            return true;
+        }
+        else {
+            //document.getElementById(errtext).innerHTML = "<span style='font-size: 14px;font-weight: 500; color:#8a1f11;'>Please enter a valid email address.</p>";
+            //document.getElementById(errtext).style.display = 'block';
+
+
+            return false;
+        }
+    }
+    function drawDatas(rowData) {
+        var row = $("<tr />")
+        $("#addressTable").append(row);
+
+        row.append($("<td>" + rowData.POSTAL_AREA + "</td>"));
+        row.append($("<td>" + rowData.CITY + "</td>"));
+        row.append($("<td>" + rowData.POSTAL_CODE + "</td>"));
+
+    }
+</script>

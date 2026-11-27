@@ -1,0 +1,117 @@
+﻿
+@{
+    ViewBag.Title = "ArchivedView";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<table id="ticketsTableDF" class="table table-md mb-0 table-striped table-bordered">
+    <thead style="background: #245DAA; color: #ffffff;">
+        <tr>
+            <!--th>New Messages</th-->
+            <th>Application No.</th>
+            <th>Attorney</th>
+            <th>Rate No.</th>
+            <th>Property Address</th>
+            <th>Transfer Type</th>
+            <th>Property Type</th>
+            <th>App. Status</th>
+
+        </tr>
+    </thead>
+    <tbody class="list">
+    </tbody>
+</table>
+<script src="~/assets/jquery.min.js"></script>
+<!----SESSION---->
+<script src="~/assets/jquery.session.js"></script>
+<script src="~/assets/vendor/parsleyjs/parsley.min.js"></script>
+<!--END SESSION-->
+<script>
+    $(document).ready(function () {
+
+ HoldOn.open({
+            message: 'Loading..Please Wait',
+            textColor: "white"
+        });
+        $.ajax({
+                url: "@Url.Action("displayAllArchivedApps", "BackOffice")?id=" + @Session["DepartmentID"],
+                type: 'GET',
+                contentType: 'application/json;charset=utf-8',
+                dataType: 'json',
+                success: function (response) {
+                    HoldOn.close();
+                    console.log(response);
+                    if (response.length > 0) {
+
+                        for (var i = 0; i < response.length; i++) {
+                            drawSearchAddressRow(response[i]);
+                        }
+                        $("#ticketsTableDF").fancyTable({
+                            sortColumn: 0,
+                            sortable: true,
+                            perPage: 7,
+                            pagination: true, // default: false
+                            paginationClass: "btnTBC btn-lightTBC",
+                            paginationClassActive: "activeTBC",
+                            searchable: true,
+                            globalSearch: true
+                        });
+                    }
+          }
+        });
+    });
+
+    var totalBadgeCount = 0;
+    function drawSearchAddressRow(rowData) {
+
+        var status = rowData.App_Status;
+        var pending = [];
+        var Approved = [];
+        var addr = rowData.physicalAddress.replace('000000000', '');
+        var Attorney = rowData.sub_Last + " " + rowData.sub_First;
+        //
+        var transtype = "";
+        var proptype = "";
+        if (rowData.transferType == 'NM') {
+            transtype = "Normal";
+        } else if (rowData.transferType == 'H_HS') {
+            transtype = "Housing/Human Settlements";
+        } else if (rowData.transferType == 'LAI') {
+            transtype = "Liquidations And Insolvency";
+        } else if (rowData.transferType == 'FOL') {
+            transtype = "Follow On Linked";
+        } else if (rowData.transferType == 'S45') {
+            transtype = "Sec 45";
+        } else if (rowData.transferType == 'DevRights') {
+            transtype = "Developer Rights";
+        } else if (rowData.transferType == 'RT') {
+            transtype = "Rectification";
+        } else if (rowData.transferType == 'NSD') {
+            transtype = "New Sub Division";
+        } else {
+            transtype = rowData.transferType;
+        }
+
+        if (rowData.propertyType == 'Con') {
+            proptype = "Conventional";
+        } else {
+            proptype = "Sectional";
+        }
+
+
+        var row = $("<tr />")
+        $("#ticketsTableDF").append(row);
+        row.append($('<td class="id"><a href="/Attorneys/ViewDetails?_q=' + rowData.AppNumber + '" id="' + rowData.AppNumber + '" class="modal-trigger openApp">' + rowData.AppNumber + '</a></td>'));
+        row.append($('<td>' + Attorney + '</a></td>'));
+        row.append($("<td>" + rowData.ratesNumber + "</td>"));
+        row.append($("<td>" + addr + "</td>"));
+        row.append($("<td>" + transtype + "</td>"));
+        //row.append($("<td>" + pending.toString() + "</td>"));
+        //row.append($("<td>Normal</td>"));
+        row.append($("<td>" + proptype + "</td>"));
+        row.append($("<td>" + rowData.App_Status + "</td>"));
+
+        //row.append($('<td><button id="' + rowData.ApplicationNumber + ';' + attN + ';' + rowData.RateNumber + ';' + rowData.physicalAddress + ';' + LoggedUser + ';' + AttEmail + ';' + rowData.BadgeCount + ';' + rowData.BadgeCountDep + '" onClick="ReplyWithAppNum(this.id)" class="btn btn-sm btn-primary moreAP">More...<span id="tx' + rowData.ApplicationNumber + '" class="badge badge-danger">' + totalbatchPerRow + '</span></button></td>'));
+    }
+</script>
+

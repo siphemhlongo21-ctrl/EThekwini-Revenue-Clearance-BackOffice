@@ -1,0 +1,258 @@
+﻿@*@model RCS_BackOffice.Models.IRCAMDBModels.DepartmentApproval*@
+@model RCS_BackOffice.Controllers.EscalationsViewModel
+@{
+    ViewBag.Title = "Escalations";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<link href="~/assets/HoldOn.min.css" rel="stylesheet" />
+<link href="~/assets/alert.min.css" rel="stylesheet" />
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-1.10.24/datatables.min.css" />
+<style>
+    .headCol {
+        color: #00a8df;
+    }
+</style>
+<div class="modal fade" id="overrideModal" role="dialog">
+    <div class="modal-dialog modal-md">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header btn-success">
+                <h4 class="modal-title">Comment</h4>
+            </div>
+            <div class="modal-body">
+
+                <textarea id="userComment" onfocusout="checkCommentSubmit()" class="form-control" rows="4" placeholder="Enter your comment here..."></textarea>
+                <input type="hidden" id="applicationNumberString">
+                <input type="hidden" id="departmentIdString">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-success" id="btnDoApprove" onclick="DoOverride()" disabled><font color="white">Yes, Approve</font></button>
+            </div>
+        </div>
+
+    </div>
+</div>
+<h3>Department Escalations</h3>
+
+<div class="table-responsive">
+    <!-- .table -->
+    <table class="table table-sm mb-0 table-borderless">
+        <!-- thead -->
+        <!-- tbody -->
+        <tbody>
+            <!-- tr -->
+            <tr>
+                <td><b>Application Number</b>:</td>
+                <td> @ViewBag.ApplicationNumber </td>
+            </tr><!-- /tr -->
+            <!-- tr -->
+            <tr>
+                <td><b>Rate Number</b>:</td>
+                <td> @ViewBag.rateNumber </td>
+            </tr><!-- /tr -->
+            <!-- tr -->
+            <tr>
+                <td><b>ERF Description</b>:</td>
+                <td> @ViewBag.ERFDescription </td>
+            </tr><!-- /tr -->
+            <!-- tr -->
+            <tr>
+                <td><b>Attorney</b>:</td>
+                <td> @ViewBag.Attorney </td>
+            </tr><!-- /tr -->
+
+            <tr>
+                <td><b>Assigned To</b>:</td>
+                <td> @ViewBag.AssignedTo </td>
+            </tr><!-- /tr -->
+        </tbody><!-- /tbody -->
+    </table><!-- /.table -->
+    <hr />
+    <div class="section-block">
+        <h2 class="section-title"> Pending Departments </h2><!-- .board -->
+    </div><!-- /.section-block -->
+    <table class="table" class="table table-sm table-bordered">
+        <thead style="background: #245DAA; color: #ffffff;">
+            <tr>
+                <th>Departments</th>
+                <th>Escalations</th>
+                <th>Number Of Days</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var department in Model.Departments)
+            {
+                <tr>
+                    <td>@department.DepartmentName</td>
+                    <td>@department.EscLevel</td>
+                    <td>@department.EscDays</td>
+                    @if (department.IsApprovalPending)
+                    {
+                        using (Html.BeginForm("OverrideFailures", "BackOffice"))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" id="departmentName" name="departmentName" value="@department.DepartmentId" />
+                            <input type="hidden" id="ApplicationNumber" name="ApplicationNumber" value="@Model.ApplicationNumber" />
+                            <td>
+                                <button type="button"
+                                        onclick="callOverrideModal('@Model.ApplicationNumber', '@department.DepartmentId')"
+                                        class="btn btn-primary btn-sm"
+                                        @(department.EscLevel != 3 ? "disabled" : "")>
+                                    Override
+                                </button>
+                            </td>
+                        }
+                    }
+                    else
+                    {
+
+                        <td><button type="button" disabled class="btn btn-success btn-sm">Approved</button></td>
+                    }
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div><!-- /.table-responsive -->
+<script src="~/assets/jquery.min.js"></script>
+<script src="https://cdn.datatables.net/1.10.23/js/jquery.dataTables.min.js" defer></script>
+<!--Crypto-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/3.1.9-1/crypto-js.js"></script>
+<script src="~/ImportedContents/crypto-js-develop/src/aes.js"></script>
+<script src="~/assets/HoldOn.min.js"></script>
+<script src="~/assets/javascript/RCSEncrytIndex.js"></script>
+<script src="~/assets/sweet.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="~/assets/javascript\pages\dataTables.bootstrap.js"></script>
+<script src="~/assets/javascript\pages\datatables-demo.js"></script>
+<script>
+    function checkCommentSubmit() {
+        var comment = $("#userComment").val();
+        if (!comment.trim()) {
+            $("#btnDoApprove").prop("disabled", true);
+        }
+        else {
+            $("#btnDoApprove").prop("disabled", false);
+        }
+    }
+    function saveCommentAjax(comment, applicationNumber, queryType, username) {
+        debugger;
+            var saveCommentSettings = {
+                'cache': false,
+                "async": true,
+                "url": "@Url.Action("SaveComment", "Attorneys")", // Update with the correct controller
+                "method": "POST",
+                "data": {
+                    comment: comment,
+                    ApplicationNumber: applicationNumber,
+                    queryType: queryType,
+                    username: username
+
+                },
+                "headers": {
+                    "accept": "application/json",
+                    "Access-Control-Allow-Origin": "*"
+                }
+            };
+
+            $.ajax(saveCommentSettings).done(function (response) {
+                if (response.success) {
+                    // Comment saved successfully
+                    console.log("Comment saved successfully:", response.message);
+                    location.reload();
+                } else {
+                    // Error saving comment
+                    console.error("Error saving comment:", response.message);
+                }
+            }).fail(function (error) {
+                // Handle failure
+                console.error("Failed to save comment:", error);
+            });
+        }
+    $(document).ready(function () {
+
+    });
+    function callOverrideModal(applicationNumber, departmentID) {
+        debugger;
+        $("#applicationNumberString").val(applicationNumber);
+        $("#departmentIdString").val(departmentID);
+        $('#overrideModal').modal('show');
+    }
+    function DoOverride() {
+        debugger;
+        swal({
+            title: "Are you sure?",
+            text: "",
+            icon: "warning",
+            buttons: true,
+            buttons: ['NO', 'YES'],
+            dangerMode: true,
+        }).then(function (willDelete) {
+            if (willDelete) {
+                var id = $("#applicationNumberString").val();
+                var comment = $("#userComment").val();
+                var val = 1;
+                var ddi = $("#departmentIdString").val();
+                 var username = "@Session["Username"]";
+                $('#approveDialog').modal('hide');
+                HoldOn.open({
+                    message: 'Loading..Please Wait',
+                    textColor: "white"
+                });
+                var settings = {
+                    'cache': false,
+                    'dataType': "jsonp",
+                    "async": true,
+                    "crossDomain": true,
+                    "url": "@Url.Action("IRCAMAPIAdministratorIRCAM", "Attorneys")",
+                    "data": "q=" + RCSEncryt("/IRCAMAPI/AdministratorIRCAM/MANAGERoundRobinApproved.php?id=" + id + "&val=" + val + "&DID=" + ddi),
+                    "method": "GET",
+                    "headers": {
+                        "accept": "application/json",
+                        "Access-Control-Allow-Origin": "*"
+                    }
+                }
+                $.ajax(settings).done(function (response) {
+                   // saveCommentAjax(comment, id, "Override", username);
+                    if (response == 1) {                     
+                        swal({
+                            title: "",
+                            text: "Successfully Approved",
+                            icon: "success",
+                        }).then((willDelete) => {
+                            //if (willDelete) {
+
+                                $("#var1ApplicationNo").val('@ViewBag.ApplicationNumber');
+                                $("#var1RateNo").val('@ViewBag.rateNumber');
+                                $("#var1ERFDesc").val('@ViewBag.ERFDescription');
+                                $("#var1Attorney").val('@ViewBag.Attorney');
+                                $("#var1AssignedTo").val('@ViewBag.AssignedTo');
+                                $("#toEscalations").submit();
+
+                            @*} else {
+                                $("#var1ApplicationNo").val(@ViewBag.ApplicationNumber);
+                                $("#var1RateNo").val(@ViewBag.rateNumber);
+                                $("#var1ERFDesc").val(@ViewBag.ERFDescription);
+                                $("#var1Attorney").val(@ViewBag.Attorney);
+                                $("#var1AssignedTo").val(@ViewBag.AssignedTo);
+                                $("#toEscalations").submit();
+                            }*@
+                        });
+                    }
+                });
+            } else {
+
+            }
+        });
+
+        }
+</script>
+<form style="display: none" action="/BackOffice/Escalations" method="POST" id="toEscalations">
+    <input type="hidden" id="var1ApplicationNo" name="var1ApplicationNo" value="" />
+    <input type="hidden" id="var1RateNo" name="var1RateNo" value="" />
+    <input type="hidden" id="var1ERFDesc" name="var1ERFDesc" value="" />
+    <input type="hidden" id="var1Attorney" name="var1Attorney" value="" />
+    <input type="hidden" id="var1AssignedTo" name="var1AssignedTo" value="" />
+</form>
